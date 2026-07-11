@@ -254,6 +254,7 @@
   }
   .pc-back {
     transform: rotateY(180deg);
+    text-align: left;
   }
   /* Carta sin flip (About): cara en flujo normal */
   .pc-static {
