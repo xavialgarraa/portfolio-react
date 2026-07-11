@@ -12,7 +12,6 @@ import { useLanguage } from "../context/LanguageContext";
 import { translationshero } from "../translations/TranslationHero";
 import { GlassCard } from "./GlassCard";
 import { StatusCard } from "./StatusCard";
-import { TerminalCard } from "./TerminalCard";
 
 /* ─────────────────────────────────────────────────────────────
    1. BACKGROUNDS: Partículas, Grid técnico y palabras gigantes
@@ -185,11 +184,6 @@ export const HeroSection = () => {
   const { scrollY } = useScroll();
   const parallaxY = useTransform(scrollY, [0, 500], [0, -50]);
 
-  // Última palabra del claim con gradiente (deporte./esport./sports.)
-  const claimWords = t.claim.split(" ");
-  const claimLast = claimWords.pop();
-  const claimRest = claimWords.join(" ");
-
   return (
     <section
       id="hero"
@@ -217,30 +211,22 @@ export const HeroSection = () => {
             </span>
           </motion.div>
 
-          {/* CLAIM principal */}
+          {/* NOMBRE protagonista */}
           <motion.h1
             variants={item}
-            className="font-display text-[clamp(2.4rem,5vw,4.6rem)] font-bold leading-[1.06] tracking-tight text-foreground mb-6"
+            className="font-display text-[clamp(3rem,7vw,5.8rem)] font-bold leading-[0.98] tracking-tight text-foreground mb-6"
           >
-            {claimRest}{" "}
+            Xavi{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-              {claimLast}
+              Algarra
             </span>
           </motion.h1>
-
-          {/* Nombre como firma */}
-          <motion.p
-            variants={item}
-            className="font-display text-3xl md:text-4xl font-bold text-foreground/90 mb-4"
-          >
-            Xavi Algarra
-          </motion.p>
 
           <motion.p
             variants={item}
             className="text-base md:text-lg text-muted-foreground/80 max-w-xl leading-relaxed mb-8"
           >
-            {t.subtext}
+            {t.description}
           </motion.p>
 
           {/* Skills */}
@@ -333,9 +319,6 @@ export const HeroSection = () => {
             </GlassCard>
           </div>
           <StackCard />
-          <div className="col-span-2">
-            <TerminalCard />
-          </div>
         </motion.div>
       </div>
     </section>
