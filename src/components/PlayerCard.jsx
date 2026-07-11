@@ -1,0 +1,145 @@
+import { useState } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { Github, ExternalLink, Radio, PlayCircle, RefreshCw } from "lucide-react";
+
+const SPRING = { stiffness: 160, damping: 18 };
+
+/**
+ * Carta de jugador (estilo FUT/Panini) para un proyecto.
+ * - Tilt magnético hacia el cursor en hover
+ * - Flip 3D al hacer click / Enter / Espacio
+ * - Rareza gold | silver | bronze (clases .pc-face.*)
+ */
+export const PlayerCard = ({ proj, index, total, t }) => {
+  const [flipped, setFlipped] = useState(false);
+
+  // Tilt + atracción magnética (0..1 relativos a la carta)
+  const mx = useMotionValue(0.5);
+  const my = useMotionValue(0.5);
+  const rotateY = useSpring(useTransform(mx, [0, 1], [-7, 7]), SPRING);
+  const rotateX = useSpring(useTransform(my, [0, 1], [7, -7]), SPRING);
+  const x = useSpring(useTransform(mx, [0, 1], [-5, 5]), SPRING);
+  const y = useSpring(useTransform(my, [0, 1], [-5, 5]), SPRING);
+
+  const handleMove = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    mx.set((e.clientX - r.left) / r.width);
+    my.set((e.clientY - r.top) / r.height);
+  };
+  const handleLeave = () => {
+    mx.set(0.5);
+    my.set(0.5);
+  };
+
+  const flip = () => setFlipped((f) => !f);
+  const collection = `${String(index + 1).padStart(2, "0")}/${String(
+    total
+  ).padStart(2, "0")}`;
+
+  const links = [
+    proj.github && { href: proj.github, Icon: Github, label: t.linkGithub },
+    proj.live && { href: proj.live, Icon: Radio, label: t.linkLive },
+    proj.website && { href: proj.website, Icon: ExternalLink, label: t.linkWebsite },
+    proj.demo && { href: proj.demo, Icon: PlayCircle, label: t.linkDemo },
+  ].filter(Boolean);
+
+  return (
+    <motion.div
+      className="pc-scene"
+      style={{ rotateX, rotateY, x, y }}
+      whileHover={{ scale: 1.03 }}
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+    >
+      <motion.div
+        className="pc-inner"
+        animate={{ rotateY: flipped ? 180 : 0 }}
+        transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
+        role="button"
+        tabIndex={0}
+        aria-pressed={flipped}
+        aria-label={`${proj.cardName} — ${t.flipHint}`}
+        onClick={flip}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            flip();
+          }
+        }}
+      >
+        {/* ── ANVERSO ── */}
+        <div className={`pc-face pc-front ${proj.rarity}`}>
+          <div className="pc-top">
+            <div className="pc-idblock">
+              <span className="pc-rating">{proj.rating}</span>
+              <span className="pc-position">{proj.position}</span>
+            </div>
+            <span className="pc-collection">{collection}</span>
+          </div>
+
+          <div className="pc-portrait" aria-hidden>
+            <span className="pc-monogram">{proj.monogram}</span>
+            {proj.year && <span className="pc-year">{proj.year}</span>}
+          </div>
+
+          <h3 className="pc-name">{proj.cardName}</h3>
+
+          <dl className="pc-stats">
+            {Object.entries(proj.stats).map(([key, value]) => (
+              <div key={key} className="pc-stat">
+                <dd className={value >= 90 ? "pc-stat-hot" : ""}>{value}</dd>
+                <dt>{key}</dt>
+              </div>
+            ))}
+          </dl>
+
+          <ul className="pc-tags">
+            {proj.tags.slice(0, 5).map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+
+          <span className="pc-fliphint">
+            <RefreshCw size={9} /> {t.flipHint}
+          </span>
+        </div>
+
+        {/* ── REVERSO ── */}
+        <div className={`pc-face pc-back ${proj.rarity}`}>
+          <div className="pc-top">
+            <span className="pc-position">{proj.position}</span>
+            <span className="pc-collection">{collection}</span>
+          </div>
+
+          <h3 className="pc-back-title">{proj.title}</h3>
+          <p className="pc-back-subtitle">{proj.subtitle}</p>
+          <p className="pc-back-desc">{proj.description}</p>
+
+          {proj.grade && (
+            <div className="pc-grade">
+              <span className="pc-grade-n">{proj.grade}</span>
+              <span className="pc-grade-l">/10 · {t.gradeLabel}</span>
+            </div>
+          )}
+
+          <span className="pc-type">{proj.type}</span>
+
+          <div className="pc-links">
+            {links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <link.Icon size={14} />
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+};

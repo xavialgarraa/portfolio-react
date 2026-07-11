@@ -236,6 +236,287 @@
     pointer-events: none;
   }
 
+  /* ══════════════════════════════════════════
+     PLAYER CARDS — cartas de jugador (FUT/Panini)
+     Las cartas son oscuras SIEMPRE (autocontenidas),
+     también en modo claro.
+  ══════════════════════════════════════════ */
+  .pc-scene {
+    perspective: 1200px;
+    width: min(300px, 100%);
+    aspect-ratio: 3 / 4;
+  }
+  .pc-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    cursor: pointer;
+    border-radius: 18px;
+    outline-offset: 4px;
+  }
+  .pc-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 1.1rem 1.2rem 0.9rem;
+    color: #f5f5f4;
+    border: 1px solid transparent;
+  }
+  .pc-back {
+    transform: rotateY(180deg);
+  }
+
+  /* ── Rarezas ── */
+  .pc-face.gold {
+    --rarity: var(--color-gold);
+    background: linear-gradient(150deg, #1a1200 0%, #3d2b00 45%, #241a00 100%);
+    border-color: rgb(245 158 11 / 0.6);
+    box-shadow:
+      0 0 30px rgb(245 158 11 / 0.22),
+      inset 0 0 60px rgb(245 158 11 / 0.06);
+  }
+  .pc-face.silver {
+    --rarity: var(--color-silver);
+    background: linear-gradient(150deg, #101216 0%, #272d36 45%, #14171c 100%);
+    border-color: rgb(156 163 175 / 0.55);
+    box-shadow:
+      0 0 24px rgb(156 163 175 / 0.15),
+      inset 0 0 60px rgb(156 163 175 / 0.05);
+  }
+  .pc-face.bronze {
+    --rarity: var(--color-bronze);
+    background: linear-gradient(150deg, #180e05 0%, #3a2413 45%, #1d1207 100%);
+    border-color: rgb(205 127 50 / 0.55);
+    box-shadow:
+      0 0 24px rgb(205 127 50 / 0.15),
+      inset 0 0 60px rgb(205 127 50 / 0.05);
+  }
+
+  /* Barrido holográfico solo en la carta gold */
+  .pc-face.gold::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      120deg,
+      transparent 25%,
+      rgb(255 215 130 / 0.16) 45%,
+      rgb(245 158 11 / 0.08) 55%,
+      transparent 75%
+    );
+    background-size: 250% 250%;
+    animation: holographic 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes holographic {
+    0%, 100% { background-position: 0% 0%; opacity: 0.35; }
+    50%      { background-position: 100% 100%; opacity: 1; }
+  }
+
+  /* ── Anverso ── */
+  .pc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .pc-idblock {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+  .pc-rating {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 2.3rem;
+    color: var(--rarity);
+  }
+  .pc-position {
+    font-family: var(--font-mono-brand);
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    color: rgb(255 255 255 / 0.65);
+    margin-top: 0.2rem;
+  }
+  .pc-collection {
+    font-family: var(--font-mono-brand);
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    color: rgb(255 255 255 / 0.4);
+  }
+
+  .pc-portrait {
+    position: relative;
+    display: grid;
+    place-items: center;
+    margin: 0.5rem -0.4rem 0.6rem;
+    height: 32%;
+    border-radius: 10px;
+    background:
+      radial-gradient(ellipse at 50% 120%, color-mix(in srgb, var(--rarity) 22%, transparent), transparent 70%),
+      repeating-linear-gradient(0deg, transparent 0 14px, rgb(255 255 255 / 0.025) 14px 15px);
+  }
+  .pc-monogram {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 3.2rem;
+    letter-spacing: 0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px color-mix(in srgb, var(--rarity) 80%, white);
+  }
+  .pc-year {
+    position: absolute;
+    bottom: 0.4rem;
+    right: 0.6rem;
+    font-family: var(--font-mono-brand);
+    font-size: 0.55rem;
+    color: rgb(255 255 255 / 0.35);
+  }
+
+  .pc-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.02rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.45rem 0;
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+    border-bottom: 1px solid rgb(255 255 255 / 0.14);
+  }
+
+  .pc-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem 0.3rem;
+    padding: 0.6rem 0.2rem 0.4rem;
+  }
+  .pc-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.15;
+  }
+  .pc-stat dd {
+    font-family: var(--font-mono-brand);
+    font-weight: 700;
+    font-size: 1.02rem;
+  }
+  .pc-stat dd.pc-stat-hot {
+    color: var(--rarity);
+  }
+  .pc-stat dt {
+    font-family: var(--font-mono-brand);
+    font-size: 0.52rem;
+    letter-spacing: 0.22em;
+    color: rgb(255 255 255 / 0.45);
+  }
+
+  .pc-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3rem;
+    margin-top: auto;
+  }
+  .pc-tags li {
+    font-family: var(--font-mono-brand);
+    font-size: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgb(255 255 255 / 0.6);
+    border: 1px solid rgb(255 255 255 / 0.18);
+    border-radius: 4px;
+    padding: 0.14rem 0.4rem;
+  }
+
+  .pc-fliphint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    margin-top: 0.55rem;
+    font-family: var(--font-mono-brand);
+    font-size: 0.5rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.3);
+  }
+
+  /* ── Reverso ── */
+  .pc-back-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.25;
+    margin-top: 0.6rem;
+  }
+  .pc-back-subtitle {
+    font-family: var(--font-mono-brand);
+    font-size: 0.6rem;
+    color: var(--rarity);
+    margin: 0.35rem 0 0.6rem;
+  }
+  .pc-back-desc {
+    font-size: 0.74rem;
+    line-height: 1.55;
+    color: rgb(255 255 255 / 0.75);
+  }
+  .pc-grade {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    margin-top: 0.7rem;
+  }
+  .pc-grade-n {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.7rem;
+    color: var(--rarity);
+    line-height: 1;
+  }
+  .pc-grade-l {
+    font-family: var(--font-mono-brand);
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.55);
+  }
+  .pc-type {
+    margin-top: auto;
+    font-family: var(--font-mono-brand);
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.45);
+  }
+  .pc-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+  }
+  .pc-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono-brand);
+    font-size: 0.68rem;
+    color: color-mix(in srgb, var(--rarity) 85%, white);
+    text-decoration: none;
+  }
+  .pc-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
   /* Enlace de navegación con subrayado animado */
   .nav-link {
     position: relative;
