@@ -10,7 +10,7 @@ import { Footer } from "../components/Footer";
 // Home.jsx
 export function Home() {
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div className="min-h-screen bg-background tech-grid text-foreground overflow-x-hidden">
 
     {/* Background */}
     <StarBackground />
