@@ -8,7 +8,7 @@ export const translationsExperience = {
       {
         role: "Sports Broadcaster & Graphics Operator",
         company: "Fitel Televisión",
-        period: "Mar 2021 – Feb 2024",
+        period: "Mar 2021 – Feb 2025",
         description:
           "Retransmissió de futbol en directe, implementació de grafismes en temps real amb OBS i Uno Overlays, i edició de vídeo amb Adobe Premiere.",
         tags: ["OBS", "Uno Overlays", "Adobe Premiere", "Live Broadcast"],
@@ -41,7 +41,7 @@ export const translationsExperience = {
       {
         role: "Sports Broadcaster & Graphics Operator",
         company: "Fitel Televisión",
-        period: "Mar 2021 – Feb 2024",
+        period: "Mar 2021 – Feb 2025",
         description:
           "Retransmisión de fútbol en directo, implementación de grafismos en tiempo real con OBS y Uno Overlays, y edición de vídeo con Adobe Premiere.",
         tags: ["OBS", "Uno Overlays", "Adobe Premiere", "Live Broadcast"],
@@ -74,7 +74,7 @@ export const translationsExperience = {
       {
         role: "Sports Broadcaster & Graphics Operator",
         company: "Fitel Televisión",
-        period: "Mar 2021 – Feb 2024",
+        period: "Mar 2021 – Feb 2025",
         description:
           "Live football broadcasting, real-time on-air graphics with OBS and Uno Overlays, and video editing with Adobe Premiere.",
         tags: ["OBS", "Uno Overlays", "Adobe Premiere", "Live Broadcast"],

@@ -583,7 +583,7 @@ export const HeroSection = () => {
           </div>
           <div className="hstudent">
             <span className="hstudent-dot" />
-            STUDENT DEV
+            OPEN TO WORK · SEP 2026
           </div>
         </div>
 
@@ -689,12 +689,12 @@ export const HeroSection = () => {
               style={{ animation: "wUp 0.8s 0.95s both" }}
             >
               <div className="hctr">
-                <span className="hctr-n">10<sup>+</sup></span>
+                <span className="hctr-n">3</span>
                 <span className="hctr-l">Projects</span>
               </div>
               <div className="hctr">
-                <span className="hctr-n">1<sup>yr</sup></span>
-                <span className="hctr-l">Experience</span>
+                <span className="hctr-n">2026</span>
+                <span className="hctr-l">UPF Graduate</span>
               </div>
               <div className="hctr">
                 <span className="hctr-n">∞</span>

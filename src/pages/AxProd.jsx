@@ -159,8 +159,22 @@ export const AxProd = () => {
           </div>
         </div>
         <div className="bg-card border border-border rounded-lg p-6 shadow-sm">
-          <h3 className="font-semibold text-lg">Desenvolupament web esportiu</h3>
-          <p className="text-muted-foreground mt-2">**EN PROCÉS** Projecte personal de plataforma per a anàlisi de partits de futbol: detecció d’accions destacades, generació d’estadístiques i mapes de calor mitjançant visió per computador i Python.</p>
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-semibold text-lg">Anàlisi de partits amb IA</h3>
+            <span className="text-[10px] uppercase tracking-[0.2em] text-primary bg-primary/10 border border-primary/30 rounded-full px-2.5 py-1 shrink-0">
+              Completat
+            </span>
+          </div>
+          <p className="text-muted-foreground mt-2">Plataforma d’anàlisi de partits de futbol des de la càmera VEO: detecció d’accions destacades, generació d’estadístiques i mapes de calor mitjançant visió per computador i Python. Desenvolupat com a TFG.</p>
+          <a
+            href="https://github.com/xavialgarraa/analisis_veocam"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 mt-3 text-sm text-primary hover:underline underline-offset-4"
+          >
+            <Github className="w-4 h-4" />
+            Codi al GitHub
+          </a>
         </div>
       </div>
     </section>
