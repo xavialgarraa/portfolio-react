@@ -243,7 +243,7 @@
   ══════════════════════════════════════════ */
   .pc-scene {
     perspective: 1200px;
-    width: min(300px, 100%);
+    width: min(300px, 86vw);
     aspect-ratio: 3 / 4;
   }
   .pc-inner {
