@@ -239,18 +239,26 @@
     border-radius: 18px;
     outline-offset: 4px;
   }
+  /* La cara es la capa de "borde": color de rareza + drop-shadow
+     que sigue la silueta de escudo; la skin lleva fondo y contenido. */
   .pc-face {
     position: absolute;
     inset: 0;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
-    border-radius: 18px;
+    clip-path: url(#fut-shape);
+    padding: 2px;
+    color: #f5f5f4;
+  }
+  .pc-skin {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    clip-path: url(#fut-shape);
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    padding: 1.1rem 1.2rem 0.9rem;
-    color: #f5f5f4;
-    border: 1px solid transparent;
+    padding: 2.5rem 1.5rem 2.6rem;
   }
   .pc-back {
     transform: rotateY(180deg);
@@ -266,8 +274,8 @@
 
   /* Foto de la carta personal */
   .pcx-photo {
-    margin: 0.5rem -0.4rem 0.6rem;
-    height: 40%;
+    margin: 0.4rem -0.2rem 0.5rem;
+    height: 32%;
     border-radius: 10px;
     overflow: hidden;
     flex-shrink: 0;
@@ -288,34 +296,37 @@
     padding-top: 0.4rem;
   }
 
-  /* ── Rarezas ── */
+  /* ── Rarezas: borde (face) + fondo (skin) ── */
   .pc-face.gold {
     --rarity: var(--color-gold);
+    background: rgb(245 158 11 / 0.6);
+    filter: drop-shadow(0 0 14px rgb(245 158 11 / 0.28));
+  }
+  .pc-skin.gold {
     background: linear-gradient(150deg, #1a1200 0%, #3d2b00 45%, #241a00 100%);
-    border-color: rgb(245 158 11 / 0.6);
-    box-shadow:
-      0 0 30px rgb(245 158 11 / 0.22),
-      inset 0 0 60px rgb(245 158 11 / 0.06);
+    box-shadow: inset 0 0 60px rgb(245 158 11 / 0.06);
   }
   .pc-face.silver {
     --rarity: var(--color-silver);
+    background: rgb(156 163 175 / 0.55);
+    filter: drop-shadow(0 0 12px rgb(156 163 175 / 0.18));
+  }
+  .pc-skin.silver {
     background: linear-gradient(150deg, #101216 0%, #272d36 45%, #14171c 100%);
-    border-color: rgb(156 163 175 / 0.55);
-    box-shadow:
-      0 0 24px rgb(156 163 175 / 0.15),
-      inset 0 0 60px rgb(156 163 175 / 0.05);
+    box-shadow: inset 0 0 60px rgb(156 163 175 / 0.05);
   }
   .pc-face.bronze {
     --rarity: var(--color-bronze);
+    background: rgb(205 127 50 / 0.55);
+    filter: drop-shadow(0 0 12px rgb(205 127 50 / 0.18));
+  }
+  .pc-skin.bronze {
     background: linear-gradient(150deg, #180e05 0%, #3a2413 45%, #1d1207 100%);
-    border-color: rgb(205 127 50 / 0.55);
-    box-shadow:
-      0 0 24px rgb(205 127 50 / 0.15),
-      inset 0 0 60px rgb(205 127 50 / 0.05);
+    box-shadow: inset 0 0 60px rgb(205 127 50 / 0.05);
   }
 
   /* Barrido holográfico solo en la carta gold */
-  .pc-face.gold::after {
+  .pc-skin.gold::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -370,8 +381,8 @@
     position: relative;
     display: grid;
     place-items: center;
-    margin: 0.5rem -0.4rem 0.6rem;
-    height: 32%;
+    margin: 0.4rem -0.4rem 0.5rem;
+    height: 24%;
     border-radius: 10px;
     background:
       radial-gradient(ellipse at 50% 120%, color-mix(in srgb, var(--rarity) 22%, transparent), transparent 70%),
@@ -439,6 +450,8 @@
     justify-content: center;
     gap: 0.32rem;
     margin-top: auto;
+    margin-inline: auto;
+    max-width: 88%; /* evita el recorte del taper inferior del escudo */
   }
   .pc-tags li {
     font-family: var(--font-mono-brand);
@@ -496,6 +509,15 @@
       width: min(680px, 92vw);
       aspect-ratio: auto;
       height: 426px;
+    }
+    /* La carta abierta deja de ser escudo: rectángulo con más área útil */
+    .pc-expanded .pc-face,
+    .pc-expanded .pc-skin {
+      clip-path: none;
+      border-radius: 18px;
+    }
+    .pc-expanded .pc-skin {
+      padding: 1.4rem 1.75rem;
     }
     .pc-expanded .pc-backbody {
       flex-direction: row;
@@ -609,30 +631,7 @@
     50%      { border-color: rgb(34 197 94 / 0.8); }
   }
 
-  /* ── Match history (Experience) ── */
-  .match-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 1.1rem;
-    padding: 1.1rem 1.25rem;
-    border: 1px solid hsl(var(--border));
-    border-radius: 12px;
-    background: hsl(var(--card) / 0.6);
-    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-  }
-  .match-row:hover {
-    border-color: hsl(var(--primary) / 0.45);
-    transform: translateX(4px);
-    box-shadow: -4px 0 0 0 hsl(var(--primary) / 0.7);
-  }
-  .match-day {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.6rem;
-    line-height: 1;
-    color: hsl(var(--primary) / 0.55);
-    padding-top: 0.15rem;
-  }
+  /* ── Chip de duración (Experience) ── */
   .match-score {
     font-family: var(--font-mono-brand);
     font-size: 0.62rem;
@@ -646,16 +645,6 @@
     white-space: nowrap;
     align-self: flex-start;
   }
-  @media (max-width: 640px) {
-    .match-row {
-      flex-wrap: wrap;
-    }
-    .match-score {
-      order: 3;
-      margin-left: auto;
-    }
-  }
-
   /* Enlace de navegación con subrayado animado */
   .nav-link {
     position: relative;

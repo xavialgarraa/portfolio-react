@@ -24,7 +24,7 @@ export const GlassCard = ({ children, className = "" }) => {
         reduce
           ? undefined
           : {
-              scale: 1.02,
+              y: -4,
               boxShadow: "0 0 30px rgba(34, 197, 94, 0.15)",
               transition: { type: "spring", stiffness: 400, damping: 25 },
             }

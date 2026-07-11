@@ -9,6 +9,8 @@ const CARD_TFG = {
   stats: { PAC: 88, TEC: 96, IMP: 90, VIS: 98, INV: 95, DES: 85 },
   grade: "8.9",
   github: "https://github.com/xavialgarraa/analisis_veocam",
+  linkedin:
+    "https://www.linkedin.com/in/xavialgarra/overlay/Project/761420320/treasury/?profileId=ACoAAFfxGM8BI3iTt-Fd8_dYPAZQ1vfXUttSjRU",
   year: "2026",
   tags: ["Python", "YOLO", "OpenCV", "scikit-learn", "Streamlit", "LLM", "GLSL"],
 };
@@ -19,6 +21,7 @@ const CARD_KARAOKE = {
   position: "FS",
   monogram: "KTV",
   stats: { PAC: 90, TEC: 78, IMP: 85, VIS: 70, INV: 72, DES: 88 },
+  github: "https://github.com/xavialgarraa/karaoke-bar",
   live: "http://142.93.172.224/",
   year: "2024",
   tags: ["React", "Node.js", "WebSockets", "JavaScript", "DigitalOcean"],
@@ -56,6 +59,7 @@ export const translationsProjects = {
     linkDemo: "Veure demostració",
     linkWebsite: "Visitar el web",
     linkLive: "Veure en directe",
+    linkLinkedin: "Més info i fotos",
     flipHint: "Clica per girar",
     gradeLabel: "Nota TFG",
     items: [
@@ -108,6 +112,7 @@ export const translationsProjects = {
     linkDemo: "Ver demostración",
     linkWebsite: "Visitar la web",
     linkLive: "Ver en vivo",
+    linkLinkedin: "Más info y fotos",
     flipHint: "Haz clic para girar",
     gradeLabel: "Nota TFG",
     items: [
@@ -159,6 +164,7 @@ export const translationsProjects = {
     linkDemo: "Watch demo",
     linkWebsite: "Visit website",
     linkLive: "View live",
+    linkLinkedin: "More info & photos",
     flipHint: "Click to flip",
     gradeLabel: "Thesis grade",
     items: [

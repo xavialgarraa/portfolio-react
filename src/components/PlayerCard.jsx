@@ -5,7 +5,14 @@ import {
   useTransform,
   useReducedMotion,
 } from "framer-motion";
-import { Github, ExternalLink, Radio, PlayCircle, RefreshCw } from "lucide-react";
+import {
+  Github,
+  ExternalLink,
+  Radio,
+  PlayCircle,
+  RefreshCw,
+  Linkedin,
+} from "lucide-react";
 
 const SPRING = { stiffness: 160, damping: 18 };
 const HOVER_SPRING = { type: "spring", stiffness: 400, damping: 20 };
@@ -42,6 +49,11 @@ export const PlayerCard = ({ proj, index, total, t, flipped, onFlip }) => {
 
   const links = [
     proj.github && { href: proj.github, Icon: Github, label: t.linkGithub },
+    proj.linkedin && {
+      href: proj.linkedin,
+      Icon: Linkedin,
+      label: t.linkLinkedin,
+    },
     proj.live && { href: proj.live, Icon: Radio, label: t.linkLive },
     proj.website && { href: proj.website, Icon: ExternalLink, label: t.linkWebsite },
     proj.demo && { href: proj.demo, Icon: PlayCircle, label: t.linkDemo },
@@ -53,7 +65,7 @@ export const PlayerCard = ({ proj, index, total, t, flipped, onFlip }) => {
       className={`pc-scene${flipped ? " pc-expanded" : ""}`}
       style={reduce || flipped ? undefined : { rotateX, rotateY }}
       whileHover={
-        reduce ? undefined : { y: -12, scale: 1.02, transition: HOVER_SPRING }
+        reduce ? undefined : { y: -12, transition: HOVER_SPRING }
       }
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
@@ -77,6 +89,7 @@ export const PlayerCard = ({ proj, index, total, t, flipped, onFlip }) => {
       >
         {/* ── ANVERSO ── */}
         <div className={`pc-face pc-front ${proj.rarity}`}>
+          <div className={`pc-skin ${proj.rarity}`}>
           <div className="pc-top">
             <div className="pc-idblock">
               <span className="pc-rating">{proj.rating}</span>
@@ -110,10 +123,12 @@ export const PlayerCard = ({ proj, index, total, t, flipped, onFlip }) => {
           <span className="pc-fliphint">
             <RefreshCw size={10} /> {t.flipHint}
           </span>
+          </div>
         </div>
 
         {/* ── REVERSO ── */}
         <div className={`pc-face pc-back ${proj.rarity}`}>
+          <div className={`pc-skin ${proj.rarity}`}>
           <div className="pc-top">
             <div className="pc-idblock">
               <span className="pc-rating pc-rating-sm">{proj.rating}</span>
@@ -160,6 +175,7 @@ export const PlayerCard = ({ proj, index, total, t, flipped, onFlip }) => {
                 ))}
               </div>
             </div>
+          </div>
           </div>
         </div>
       </motion.div>

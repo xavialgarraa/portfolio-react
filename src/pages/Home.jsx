@@ -6,6 +6,7 @@ import { Experience } from "../components/Experience";
 import { Contact } from "../components/Contact";
 import { Projects } from "../components/Projects";
 import { Footer } from "../components/Footer";
+import { FutClipPath } from "../components/FutClipPath";
 
 // Home.jsx
 export function Home() {
@@ -13,6 +14,7 @@ export function Home() {
     <div className="min-h-screen bg-background tech-grid text-foreground overflow-x-hidden">
 
     {/* Background */}
+    <FutClipPath />
     <StarBackground />
 
     {/* Navbar */}
