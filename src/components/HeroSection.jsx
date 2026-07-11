@@ -1,6 +1,6 @@
 import { ArrowDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import Icono from "../assets/xavi.jpg";
+import CV from "../assets/cv.pdf";
 import { translationshero } from "../translations/TranslationHero";
 import { useLanguage } from "../context/LanguageContext";
 
@@ -163,7 +163,9 @@ export const HeroSection = () => {
 
   const [glitching, setGlitching]   = useState(false);
   const [scanY, setScanY]           = useState(-10);
-  const [hoverImg, setHoverImg]     = useState(false);
+
+  const [nameFirst, ...nameRest] = t.name.split(" ");
+  const nameLast = nameRest.join(" ");
 
   // Glitch aleatorio
   useEffect(() => {
@@ -203,17 +205,6 @@ export const HeroSection = () => {
         @keyframes wUp    { from{opacity:0;transform:translateY(26px)} to{opacity:1;transform:translateY(0)} }
         @keyframes wLeft  { from{opacity:0;transform:translateX(34px)} to{opacity:1;transform:translateX(0)} }
         @keyframes wFadeIn{ from{opacity:0} to{opacity:1} }
-
-        /* ── Imagen flotando ── */
-        @keyframes imgFloat {
-          0%,100%{ transform:translateY(0) rotate(-0.6deg); }
-          50%    { transform:translateY(-15px) rotate(0.6deg); }
-        }
-        /* ── Glow de la imagen con color del tema ── */
-        @keyframes imgGlow {
-          0%,100%{ box-shadow: 0 0 0 0 hsl(var(--primary)/0), 0 24px 60px hsl(var(--background)); }
-          50%    { box-shadow: 0 0 0 16px hsl(var(--primary)/0.1), 0 24px 80px hsl(var(--primary)/0.2); }
-        }
 
         /* ── Glitch del nombre ── */
         @keyframes gClip {
@@ -281,16 +272,37 @@ export const HeroSection = () => {
            CLASES COMPONENTE
         ══════════════════════════════════════ */
 
-        /* Nombre con glitch */
+        /* Nombre con glitch — oversized, ancho completo */
         .hnw {
           font-family: var(--font-display);
-          font-weight: 800;
-          font-size: clamp(2.8rem, 7.5vw, 5.8rem);
-          line-height: 1;
+          font-weight: 700;
+          font-size: clamp(3.4rem, 14.5vw, 13rem);
+          line-height: 0.9;
+          text-transform: uppercase;
           color: hsl(var(--foreground));
           position: relative;
-          display: inline-block;
-          letter-spacing: 0.01em;
+          display: block;
+          letter-spacing: -0.015em;
+        }
+        .hnw-line { display: block; }
+
+        /* Divisor y taglines mono */
+        .hxl-divider {
+          height: 1px;
+          background: linear-gradient(90deg, hsl(var(--primary) / 0.55), hsl(var(--primary) / 0.08), transparent);
+          margin: 1.7rem 0 1.2rem;
+        }
+        .htag {
+          font-family: var(--font-mono-brand);
+          font-size: clamp(0.66rem, 1.15vw, 0.85rem);
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: hsl(var(--muted-foreground));
+          line-height: 2;
+        }
+        .htag b {
+          font-weight: 500;
+          color: hsl(var(--primary));
         }
         .hnw.glitch { animation: gClip 0.26s steps(1) both; }
         .hnw .gr, .hnw .gg {
@@ -460,45 +472,6 @@ export const HeroSection = () => {
           animation: dotPulse 1.8s ease-in-out infinite;
         }
 
-        /* Imagen contenedor */
-        .himg-wrap {
-          flex-shrink: 0;
-          animation:
-            wLeft 1s 0.4s both,
-            imgFloat 5.5s 1.4s ease-in-out infinite,
-            imgGlow 3s 1.4s ease-in-out infinite;
-        }
-        .himg-inner {
-          position: relative;
-          overflow: hidden;
-          border-radius: 1rem;
-          width: clamp(185px, 20vw, 265px);
-          aspect-ratio: 3/4;
-        }
-        .himg-inner img { width:100%; height:100%; object-fit:cover; display:block; }
-
-        /* Corner brackets */
-        .hc { position:absolute; width:20px; height:20px; border-color:hsl(var(--primary)); border-style:solid; z-index:4; }
-        .hc.tl { top:-7px; left:-7px;  border-width:2px 0 0 2px; }
-        .hc.tr { top:-7px; right:-7px; border-width:2px 2px 0 0; }
-        .hc.bl { bottom:-7px; left:-7px;  border-width:0 0 2px 2px; }
-        .hc.br { bottom:-7px; right:-7px; border-width:0 2px 2px 0; }
-
-        /* Scanlines encima de imagen */
-        .himg-scan {
-          position: absolute; inset: 0; pointer-events: none; z-index: 3;
-          background: repeating-linear-gradient(
-            0deg, transparent, transparent 3px,
-            rgba(0,0,0,0.06) 3px, rgba(0,0,0,0.06) 4px
-          );
-        }
-        /* Borde glow imagen */
-        .himg-border {
-          position: absolute; inset: -1px; border-radius: inherit;
-          border: 1px solid hsl(var(--primary) / 0.35);
-          z-index: 5; pointer-events: none;
-        }
-
         /* Ghost texto fondo */
         .hghost {
           position: absolute; bottom: 0; left: 0;
@@ -588,130 +561,83 @@ export const HeroSection = () => {
         </div>
 
         {/* ═══════════════════════════════════════════════════════
-            CONTENIDO PRINCIPAL — misma estructura que el original
+            CONTENIDO PRINCIPAL — tipografía oversized, sin foto
         ═══════════════════════════════════════════════════════ */}
-        <div className="z-10 relative max-w-5xl mx-auto w-full flex flex-col md:flex-row items-center justify-center gap-12 pt-24 md:py-12">
+        <div className="z-10 relative max-w-6xl mx-auto w-full pt-24 md:py-12 text-left">
 
-          {/* ── IMAGEN — mismo slot que el original ── */}
-          <div
-            className="himg-wrap"
-            onMouseEnter={() => setHoverImg(true)}
-            onMouseLeave={() => setHoverImg(false)}
+          {/* Label mono + typewriter */}
+          <div className="hlabel" style={{ animation: "wUp 0.8s 0.3s both" }}>
+            <Typewriter text="PORTFOLIO — 2026" delay={650} />
+          </div>
+
+          {/* NOMBRE oversized con glitch + scramble */}
+          <h1
+            className={`hnw mt-4${glitching ? " glitch" : ""}`}
+            style={{ animation: "wUp 0.9s 0.5s both" }}
           >
-            <div className="himg-inner">
-              {/* Corner brackets del tema */}
-              <div className="hc tl" /><div className="hc tr" />
-              <div className="hc bl" /><div className="hc br" />
+            <span className="gr" aria-hidden>
+              <span className="hnw-line">{nameFirst}</span>
+              <span className="hnw-line">{nameLast}</span>
+            </span>
+            <span className="gg" aria-hidden>
+              <span className="hnw-line">{nameFirst}</span>
+              <span className="hnw-line">{nameLast}</span>
+            </span>
+            <span className="hnw-line">
+              <ScrambleText text={nameFirst} trigger={glitching} />
+            </span>
+            <span className="hnw-line">
+              <ScrambleText text={nameLast} trigger={glitching} />
+            </span>
+          </h1>
 
-              {/* Imagen real de Xavi */}
-              <img
-                src={Icono}
-                alt="Xavi"
-                style={{
-                  filter: hoverImg
-                    ? "grayscale(0%) contrast(1) brightness(1)"
-                    : "grayscale(30%) contrast(1.1) brightness(0.95)",
-                  transition: "filter 0.5s ease",
-                }}
-              />
+          <div className="hxl-divider" style={{ animation: "wFadeIn 0.8s 0.75s both" }} />
 
-              {/* Clones RGB durante glitch */}
-              {glitching && (
-                <>
-                  <img src={Icono} alt="" style={{
-                    position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover",
-                    opacity:0.5, mixBlendMode:"screen",
-                    filter:"hue-rotate(155deg) saturate(5)",
-                    transform:"translateX(-5px)", pointerEvents:"none",
-                  }} />
-                  <img src={Icono} alt="" style={{
-                    position:"absolute", inset:0, width:"100%", height:"100%", objectFit:"cover",
-                    opacity:0.4, mixBlendMode:"screen",
-                    filter:"hue-rotate(295deg) saturate(5)",
-                    transform:"translateX(5px)", pointerEvents:"none",
-                  }} />
-                </>
-              )}
+          {/* Taglines mono */}
+          <div style={{ animation: "wUp 0.8s 0.85s both" }}>
+            <p className="htag"><b>{t.tagline1}</b></p>
+            <p className="htag">{t.tagline2}</p>
+          </div>
 
-              <div className="himg-scan" />
-              <div className="himg-border" />
+          {/* Descripción corta */}
+          <p
+            className="hdesc max-w-xl mt-4"
+            style={{ animation: "wUp 0.8s 0.95s both" }}
+          >
+            {t.description}
+          </p>
 
-              {/* Caption inferior */}
-              <div style={{
-                position:"absolute", bottom:0, left:0, right:0, zIndex:10,
-                padding:"0.5rem 0.75rem",
-                background:"linear-gradient(transparent, rgba(0,0,0,0.7))",
-                fontFamily:"var(--font-mono-brand)", fontSize:"0.5rem",
-                letterSpacing:"0.26em", color:"rgba(255,255,255,0.3)", textTransform:"uppercase",
-              }}>
-                BCN — ES / FULL STACK DEV
-              </div>
+          {/* Contadores + CTAs */}
+          <div
+            className="flex flex-wrap items-center gap-3 mt-8"
+            style={{ animation: "wUp 0.8s 1.1s both" }}
+          >
+            <div className="hctr">
+              <span className="hctr-n">3</span>
+              <span className="hctr-l">Projects</span>
+            </div>
+            <div className="hctr">
+              <span className="hctr-n">2026</span>
+              <span className="hctr-l">UPF Graduate</span>
+            </div>
+            <div className="hctr">
+              <span className="hctr-n">∞</span>
+              <span className="hctr-l">Learning</span>
             </div>
           </div>
 
-          {/* ── BLOQUE DE TEXTO — mismo slot que el original ── */}
-          <div className="text-center md:text-left space-y-4">
-
-            {/* Label mono + typewriter */}
-            <div
-              className="hlabel justify-center md:justify-start"
-              style={{ animation: "wUp 0.8s 0.3s both" }}
-            >
-              <Typewriter text="PORTFOLIO — 2026" delay={650} />
-            </div>
-
-            {/* NOMBRE con glitch + scramble */}
-            <h1
-              className={`hnw${glitching ? " glitch" : ""}`}
-              style={{ animation: "wUp 0.9s 0.5s both" }}
-            >
-              <span className="gr" aria-hidden>{t.name}</span>
-              <span className="gg" aria-hidden>{t.name}</span>
-              <ScrambleText text={t.name} trigger={glitching} />
-            </h1>
-
-            {/* TÍTULO gradiente — mismo slot que original */}
-            <div className="htitle" style={{ animation: "wUp 0.8s 0.7s both" }}>
-              {t.title}
-            </div>
-
-            {/* DESCRIPCIÓN — mismo slot que original */}
-            <p
-              className="hdesc text-center md:text-left max-w-xl"
-              style={{ animation: "wUp 0.8s 0.85s both" }}
-            >
-              {t.description}
-            </p>
-
-            {/* Contadores */}
-            <div
-              className="flex gap-3 justify-center md:justify-start"
-              style={{ animation: "wUp 0.8s 0.95s both" }}
-            >
-              <div className="hctr">
-                <span className="hctr-n">3</span>
-                <span className="hctr-l">Projects</span>
-              </div>
-              <div className="hctr">
-                <span className="hctr-n">2026</span>
-                <span className="hctr-l">UPF Graduate</span>
-              </div>
-              <div className="hctr">
-                <span className="hctr-n">∞</span>
-                <span className="hctr-l">Learning</span>
-              </div>
-            </div>
-
-            {/* BOTÓN CTA — mismo slot que original */}
-            <div
-              className="pt-2"
-              style={{ animation: "wUp 0.8s 1.1s both" }}
-            >
-              <a href="#projects" className="hbtn">
-                <span>{t.button}</span>
-                <span style={{ fontSize:"0.62rem", opacity:0.55 }}>↗</span>
-              </a>
-            </div>
+          <div
+            className="flex flex-wrap gap-3 mt-6"
+            style={{ animation: "wUp 0.8s 1.25s both" }}
+          >
+            <a href={CV} download className="hbtn">
+              <span>{t.ctaCV}</span>
+              <span style={{ fontSize:"0.62rem", opacity:0.55 }}>↓</span>
+            </a>
+            <a href="#projects" className="hbtn">
+              <span>{t.button}</span>
+              <span style={{ fontSize:"0.62rem", opacity:0.55 }}>↗</span>
+            </a>
           </div>
         </div>
 
