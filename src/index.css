@@ -467,8 +467,8 @@
     gap: 0.3rem;
     margin-top: 0.45rem;
     font-family: var(--font-mono-brand);
-    font-size: 0.56rem;
-    letter-spacing: 0.1em;
+    font-size: 0.52rem;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     color: rgb(255 255 255 / 0.4);
   }
@@ -500,20 +500,22 @@
 
   /* Carta expandida (≥640px): al girar ocupa el ancho de dos columnas
      y el reverso pasa a dos columnas internas con toda la info */
+  /* La carta girada deja de ser escudo: rectángulo con más área útil
+     (en cualquier tamaño de pantalla) */
+  .pc-expanded .pc-face,
+  .pc-expanded .pc-skin {
+    clip-path: none;
+    border-radius: 18px;
+  }
+  .pc-expanded .pc-skin {
+    padding: 1.4rem 1.75rem;
+  }
+
   @media (min-width: 640px) {
     .pc-scene.pc-expanded {
       width: min(680px, 92vw);
       aspect-ratio: auto;
       height: 426px;
-    }
-    /* La carta abierta deja de ser escudo: rectángulo con más área útil */
-    .pc-expanded .pc-face,
-    .pc-expanded .pc-skin {
-      clip-path: none;
-      border-radius: 18px;
-    }
-    .pc-expanded .pc-skin {
-      padding: 1.4rem 1.75rem;
     }
     .pc-expanded .pc-backbody {
       flex-direction: row;
