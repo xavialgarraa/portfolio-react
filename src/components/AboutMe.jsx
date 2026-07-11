@@ -1,12 +1,72 @@
-import { Briefcase, Code, Mic } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import CV from "../assets/cv.pdf";
+import Foto from "../assets/xavi.jpg";
 import { translationsAboutMe } from "../translations/TranslationAboutMe";
 import { useLanguage } from "../context/LanguageContext";
-import { handleSpotlight } from "../lib/spotlight";
+
+const PLAYER_STATS = [
+  { key: "CV", value: 92 },
+  { key: "ML", value: 88 },
+  { key: "WEB", value: 80 },
+  { key: "DATA", value: 85 },
+  { key: "COM", value: 90 },
+  { key: "PRES", value: 88 },
+];
+
+// Contador animado al entrar en viewport
+function CountUp({ to, duration = 1400 }) {
+  const ref = useRef(null);
+  const [val, setVal] = useState(0);
+
+  useEffect(() => {
+    const el = ref.current;
+    let raf;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        const t0 = performance.now();
+        const tick = (now) => {
+          const p = Math.min((now - t0) / duration, 1);
+          setVal(Math.round(to * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      },
+      { threshold: 0.4 }
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [to, duration]);
+
+  return <span ref={ref}>{val}</span>;
+}
+
+const SPRING = { stiffness: 160, damping: 18 };
 
 export const AboutMe = () => {
   const { language } = useLanguage();
   const t = translationsAboutMe[language];
+
+  // Tilt magnético como las cartas de proyecto
+  const mx = useMotionValue(0.5);
+  const my = useMotionValue(0.5);
+  const rotateY = useSpring(useTransform(mx, [0, 1], [-6, 6]), SPRING);
+  const rotateX = useSpring(useTransform(my, [0, 1], [6, -6]), SPRING);
+
+  const handleMove = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    mx.set((e.clientX - r.left) / r.width);
+    my.set((e.clientY - r.top) / r.height);
+  };
+  const handleLeave = () => {
+    mx.set(0.5);
+    my.set(0.5);
+  };
 
   return (
     <section id="about" className="py-24 px-4 relative">
@@ -40,42 +100,45 @@ export const AboutMe = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6" data-reveal style={{ "--reveal-delay": "0.2s" }}>
-            <div className="gradient-border spotlight-card p-6" onMouseMove={handleSpotlight}>
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-full bg-primary/10">
-                  <Code className="h-6 w-6 text-primary" />
+          {/* ── Carta de jugador personal ── */}
+          <div data-reveal style={{ "--reveal-delay": "0.2s" }}>
+            <motion.div
+              className="pc-scene mx-auto"
+              style={{ rotateX, rotateY, width: "min(330px, 100%)" }}
+              whileHover={{ scale: 1.02 }}
+              onMouseMove={handleMove}
+              onMouseLeave={handleLeave}
+            >
+              <div className="pc-face pc-static gold">
+                <div className="pc-top">
+                  <div className="pc-idblock">
+                    <span className="pc-rating">
+                      <CountUp to={95} />
+                    </span>
+                    <span className="pc-position">ENG</span>
+                  </div>
+                  <span className="pc-collection">CAPTAIN</span>
                 </div>
-                <div className="text-left">
-                  <h4 className="font-semibold text-lg">{t.skills.web.title}</h4>
-                  <p className="text-muted-foreground">{t.skills.web.description}</p>
-                </div>
-              </div>
-            </div>
 
-            <div className="gradient-border spotlight-card p-6" onMouseMove={handleSpotlight}>
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-full bg-primary/10">
-                  <Mic className="h-6 w-6 text-primary" />
+                <div className="pcx-photo" aria-hidden>
+                  <img src={Foto} alt="" loading="lazy" />
                 </div>
-                <div className="text-left">
-                  <h4 className="font-semibold text-lg">{t.skills.streaming.title}</h4>
-                  <p className="text-muted-foreground">{t.skills.streaming.description}</p>
-                </div>
-              </div>
-            </div>
 
-            <div className="gradient-border spotlight-card p-6" onMouseMove={handleSpotlight}>
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-full bg-primary/10">
-                  <Briefcase className="h-6 w-6 text-primary" />
-                </div>
-                <div className="text-left">
-                  <h4 className="font-semibold text-lg">{t.skills.project.title}</h4>
-                  <p className="text-muted-foreground">{t.skills.project.description}</p>
-                </div>
+                <h3 className="pc-name">Xavi Algarra</h3>
+                <p className="pcx-sub">Computer Engineer · UPF Barcelona</p>
+
+                <dl className="pc-stats">
+                  {PLAYER_STATS.map(({ key, value }) => (
+                    <div key={key} className="pc-stat">
+                      <dd className={value >= 90 ? "pc-stat-hot" : ""}>
+                        <CountUp to={value} />
+                      </dd>
+                      <dt>{key}</dt>
+                    </div>
+                  ))}
+                </dl>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>
