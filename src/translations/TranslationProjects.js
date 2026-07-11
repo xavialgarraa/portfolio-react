@@ -35,6 +35,17 @@ const CARD_RESACA = {
   tags: ["Directo", "Redacción", "YouTube", "Redes"],
 };
 
+const CARD_UPF = {
+  rating: 70,
+  rarity: "bronze",
+  position: "DEV",
+  monogram: "UPF",
+  stats: { PAC: 80, TEC: 75, IMP: 65, VIS: 72, INV: 78, DES: 85 },
+  github: "https://github.com/xavialgarraa",
+  year: "2020-2026",
+  tags: ["C++", "Java", "Python", "Algorithms", "OOP"],
+};
+
 export const translationsProjects = {
   ca: {
     heading: "Projectes",
@@ -75,6 +86,15 @@ export const translationsProjects = {
           "Presentador i redactor d'un programa setmanal sobre l'actualitat esportiva comarcal. Difusió en directe i per xarxes socials.",
         type: "Comunicació esportiva",
         tags: ["Directe", "Redacció", "YouTube", "Xarxes"],
+      },
+      {
+        ...CARD_UPF,
+        cardName: "Projectes Universitaris",
+        title: "Projectes universitaris a la UPF",
+        subtitle: "Grau en Enginyeria Informàtica · UPF Barcelona",
+        description:
+          "Col·lecció de projectes acadèmics construïts durant el grau en Enginyeria Informàtica a la UPF Barcelona (2022–2026). Cobreix estructures de dades, algorismes, sistemes operatius, gràfics per computador i enginyeria del programari en múltiples llenguatges i paradigmes.",
+        type: "Acadèmic · UPF Barcelona",
       },
     ],
   },
@@ -118,6 +138,15 @@ export const translationsProjects = {
           "Presentador y redactor de un programa semanal sobre la actualidad deportiva comarcal. Difusión en directo y por redes sociales.",
         type: "Comunicación deportiva",
       },
+      {
+        ...CARD_UPF,
+        cardName: "Proyectos Universitarios",
+        title: "Proyectos universitarios en la UPF",
+        subtitle: "Grado en Ingeniería Informática · UPF Barcelona",
+        description:
+          "Colección de proyectos académicos construidos durante el grado en Ingeniería Informática en la UPF Barcelona (2022–2026). Cubre estructuras de datos, algoritmos, sistemas operativos, gráficos por computador e ingeniería del software en múltiples lenguajes y paradigmas.",
+        type: "Académico · UPF Barcelona",
+      },
     ],
   },
 
@@ -160,6 +189,15 @@ export const translationsProjects = {
           "Host and writer of a weekly show covering local sports news. Broadcast live and shared on social media.",
         type: "Sports communication",
         tags: ["Live", "Writing", "YouTube", "Social"],
+      },
+      {
+        ...CARD_UPF,
+        cardName: "University Projects",
+        title: "University projects at UPF",
+        subtitle: "Computer Engineering degree · UPF Barcelona",
+        description:
+          "A collection of academic projects built during the Computer Engineering degree at UPF Barcelona (2022–2026). Covers data structures, algorithms, operating systems, computer graphics and software engineering across multiple languages and paradigms.",
+        type: "Academic · UPF Barcelona",
       },
     ],
   },

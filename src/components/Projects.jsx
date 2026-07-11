@@ -20,7 +20,7 @@ export const Projects = () => {
           {t.description}
         </p>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10 justify-items-center">
+        <div className="flex flex-wrap justify-center gap-10">
           {t.items.map((proj, idx) => (
             <div
               key={proj.monogram}
