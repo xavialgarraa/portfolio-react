@@ -1,9 +1,17 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import {
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+  useReducedMotion,
+} from "framer-motion";
 import CV from "../assets/cv.pdf";
 import Foto from "../assets/xavi.jpg";
 import { translationsAboutMe } from "../translations/TranslationAboutMe";
 import { useLanguage } from "../context/LanguageContext";
+import { MotionSection } from "./MotionSection";
+import { SplitWords } from "./SplitWords";
 
 const PLAYER_STATS = [
   { key: "CV", value: 92 },
@@ -51,6 +59,7 @@ const SPRING = { stiffness: 160, damping: 18 };
 export const AboutMe = () => {
   const { language } = useLanguage();
   const t = translationsAboutMe[language];
+  const reduce = useReducedMotion();
 
   // Tilt magnético como las cartas de proyecto
   const mx = useMotionValue(0.5);
@@ -69,17 +78,15 @@ export const AboutMe = () => {
   };
 
   return (
-    <section id="about" className="py-24 px-4 relative">
+    <MotionSection id="about" className="py-24 px-4 relative">
       <div className="container mx-auto max-w-5xl">
-        <h2
+        <SplitWords
           className="section-title text-3xl md:text-5xl mb-12 text-center"
-          data-reveal
-        >
-          {t.heading}
-        </h2>
+          segments={[{ text: t.heading }]}
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6" data-reveal style={{ "--reveal-delay": "0.1s" }}>
+          <div className="space-y-6">
             <h3 className="text-2xl font-semibold">{t.subtitle}</h3>
 
             <p className="text-muted-foreground">{t.paragraph1}</p>
@@ -101,11 +108,23 @@ export const AboutMe = () => {
           </div>
 
           {/* ── Carta de jugador personal ── */}
-          <div data-reveal style={{ "--reveal-delay": "0.2s" }}>
+          <div>
             <motion.div
               className="pc-scene mx-auto"
-              style={{ rotateX, rotateY, width: "min(330px, 100%)" }}
-              whileHover={{ scale: 1.02 }}
+              style={
+                reduce
+                  ? { width: "min(330px, 100%)" }
+                  : { rotateX, rotateY, width: "min(330px, 100%)" }
+              }
+              whileHover={
+                reduce
+                  ? undefined
+                  : {
+                      y: -12,
+                      scale: 1.02,
+                      transition: { type: "spring", stiffness: 400, damping: 20 },
+                    }
+              }
               onMouseMove={handleMove}
               onMouseLeave={handleLeave}
             >
@@ -142,6 +161,6 @@ export const AboutMe = () => {
           </div>
         </div>
       </div>
-    </section>
+    </MotionSection>
   );
 };

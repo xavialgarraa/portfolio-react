@@ -3,6 +3,8 @@ import { Linkedin, Instagram, Github, MessageCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { translationsContact } from "../translations/TranslationContact";
+import { MotionSection } from "./MotionSection";
+import { SplitWords } from "./SplitWords";
 
 
 export const Contact = () => {
@@ -19,19 +21,22 @@ export const Contact = () => {
   }, []);
 
   return (
-    <section id="contact" className="py-24 px-4">
+    <MotionSection id="contact" className="py-24 px-4">
       <div className="container max-w-3xl mx-auto text-center space-y-10">
         {/* Título */}
-        <h2 className="section-title text-3xl sm:text-5xl" data-reveal>
-          {t.heading.split(" ")[0]} <span className="text-primary">{t.heading.split(" ").slice(1).join(" ")}</span>
-        </h2>
+        <SplitWords
+          className="section-title text-3xl sm:text-5xl"
+          segments={[
+            { text: t.heading.split(" ")[0] },
+            {
+              text: t.heading.split(" ").slice(1).join(" "),
+              className: "text-primary",
+            },
+          ]}
+        />
 
         {/* Intro */}
-        <p
-          className="text-muted-foreground max-w-xl mx-auto"
-          data-reveal
-          style={{ "--reveal-delay": "0.1s" }}
-        >
+        <p className="text-muted-foreground max-w-xl mx-auto">
           {t.intro}
         </p>
 
@@ -40,8 +45,6 @@ export const Contact = () => {
           action="https://formspree.io/f/mrbkovvn"
           method="POST"
           className="space-y-6 text-left"
-          data-reveal
-          style={{ "--reveal-delay": "0.2s" }}
         >
           {/* Nombre */}
           <div className="flex flex-col gap-2">
@@ -96,7 +99,7 @@ export const Contact = () => {
         </form>
 
         {/* Email directo */}
-        <div className="pt-6 text-muted-foreground text-sm" data-reveal>
+        <div className="pt-6 text-muted-foreground text-sm">
           {t.direct.text}{" "}
           <a
             href="mailto:xavialgarraperez@gmail.com"
@@ -107,7 +110,7 @@ export const Contact = () => {
         </div>
 
         {/* Redes sociales */}
-        <div className="pt-6 flex justify-center gap-6" data-reveal style={{ "--reveal-delay": "0.1s" }}>
+        <div className="pt-6 flex justify-center gap-6">
           <a
             href="https://www.linkedin.com/in/xavialgarra/"
             target="_blank"
@@ -149,6 +152,6 @@ export const Contact = () => {
           </a>
         </div>
       </div>
-    </section>
+    </MotionSection>
   );
 };

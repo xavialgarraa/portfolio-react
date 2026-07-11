@@ -81,12 +81,15 @@ try {
     await page.waitForSelector("#hero", { timeout: 10000 });
 
     const html = await page.evaluate(() => {
-      // El HTML estático no debe conservar el estado del reveal-on-scroll:
-      // sin JS, "reveal-ready" dejaría el contenido con opacity 0.
-      document.documentElement.classList.remove("reveal-ready");
-      document
-        .querySelectorAll("[data-reveal].is-revealed")
-        .forEach((el) => el.classList.remove("is-revealed"));
+      // El HTML estático no debe conservar elementos ocultos por
+      // framer-motion (whileInView pendiente bajo el fold): limpiar
+      // los estilos inline opacity/transform de todo lo invisible.
+      document.querySelectorAll("[style]").forEach((el) => {
+        if (el.style.opacity && getComputedStyle(el).opacity === "0") {
+          el.style.opacity = "";
+          el.style.transform = "";
+        }
+      });
       return "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
     });
 

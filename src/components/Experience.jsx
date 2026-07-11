@@ -1,33 +1,30 @@
 import { translationsExperience } from "../translations/TranslationExperience";
 import { useLanguage } from "../context/LanguageContext";
+import { MotionSection } from "./MotionSection";
+import { SplitWords } from "./SplitWords";
 
 export const Experience = () => {
   const { language } = useLanguage();
   const t = translationsExperience[language];
 
   return (
-    <section id="experience" className="py-24 px-6">
+    <MotionSection id="experience" className="py-24 px-6">
       <div className="max-w-5xl mx-auto text-center space-y-12">
-        <h2 className="section-title text-4xl md:text-5xl" data-reveal>
-          {t.heading} <span className="text-primary">{t.highlight}</span>
-        </h2>
-        <p
-          className="text-muted-foreground max-w-2xl mx-auto"
-          data-reveal
-          style={{ "--reveal-delay": "0.1s" }}
-        >
+        <SplitWords
+          className="section-title text-4xl md:text-5xl"
+          segments={[
+            { text: t.heading },
+            { text: t.highlight, className: "text-primary" },
+          ]}
+        />
+        <p className="text-muted-foreground max-w-2xl mx-auto">
           {t.description}
         </p>
 
         {/* Historial de partidos */}
         <ol className="text-left space-y-6">
           {t.items.map((item, idx) => (
-            <li
-              key={idx}
-              data-reveal
-              style={{ "--reveal-delay": `${0.1 + idx * 0.1}s` }}
-              className="match-row group"
-            >
+            <li key={idx} className="match-row group">
               {/* Jornada */}
               <span className="match-day" aria-hidden>
                 {String(idx + 1).padStart(2, "0")}
@@ -72,6 +69,6 @@ export const Experience = () => {
           ))}
         </ol>
       </div>
-    </section>
+    </MotionSection>
   );
 };

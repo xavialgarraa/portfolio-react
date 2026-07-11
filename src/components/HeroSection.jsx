@@ -1,5 +1,6 @@
 import { ArrowDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import CV from "../assets/cv.pdf";
 import { translationshero } from "../translations/TranslationHero";
 import { useLanguage } from "../context/LanguageContext";
@@ -166,6 +167,11 @@ export const HeroSection = () => {
 
   const [nameFirst, ...nameRest] = t.name.split(" ");
   const nameLast = nameRest.join(" ");
+
+  // Parallax sutil: el nombre se mueve más lento que el scroll
+  const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+  const parallaxY = useTransform(scrollY, [0, 500], [0, -80]);
 
   // Glitch aleatorio
   useEffect(() => {
@@ -570,7 +576,8 @@ export const HeroSection = () => {
             <Typewriter text="PORTFOLIO — 2026" delay={650} />
           </div>
 
-          {/* NOMBRE oversized con glitch + scramble */}
+          {/* NOMBRE oversized con glitch + scramble + parallax */}
+          <motion.div style={reduce ? undefined : { y: parallaxY }}>
           <h1
             className={`hnw mt-4${glitching ? " glitch" : ""}`}
             style={{ animation: "wUp 0.9s 0.5s both" }}
@@ -590,6 +597,7 @@ export const HeroSection = () => {
               <ScrambleText text={nameLast} trigger={glitching} />
             </span>
           </h1>
+          </motion.div>
 
           <div className="hxl-divider" style={{ animation: "wFadeIn 0.8s 0.75s both" }} />
 

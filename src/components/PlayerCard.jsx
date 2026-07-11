@@ -1,25 +1,31 @@
 import { useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import {
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+  useReducedMotion,
+} from "framer-motion";
 import { Github, ExternalLink, Radio, PlayCircle, RefreshCw } from "lucide-react";
 
 const SPRING = { stiffness: 160, damping: 18 };
+const HOVER_SPRING = { type: "spring", stiffness: 400, damping: 20 };
 
 /**
  * Carta de jugador (estilo FUT/Panini) para un proyecto.
- * - Tilt magnético hacia el cursor en hover
+ * - Tilt hacia el cursor + elevación con física de muelle en hover
  * - Flip 3D al hacer click / Enter / Espacio
  * - Rareza gold | silver | bronze (clases .pc-face.*)
  */
 export const PlayerCard = ({ proj, index, total, t }) => {
   const [flipped, setFlipped] = useState(false);
+  const reduce = useReducedMotion();
 
-  // Tilt + atracción magnética (0..1 relativos a la carta)
+  // Tilt hacia el cursor (0..1 relativos a la carta)
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
   const rotateY = useSpring(useTransform(mx, [0, 1], [-7, 7]), SPRING);
   const rotateX = useSpring(useTransform(my, [0, 1], [7, -7]), SPRING);
-  const x = useSpring(useTransform(mx, [0, 1], [-5, 5]), SPRING);
-  const y = useSpring(useTransform(my, [0, 1], [-5, 5]), SPRING);
 
   const handleMove = (e) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -46,8 +52,10 @@ export const PlayerCard = ({ proj, index, total, t }) => {
   return (
     <motion.div
       className="pc-scene"
-      style={{ rotateX, rotateY, x, y }}
-      whileHover={{ scale: 1.03 }}
+      style={reduce ? undefined : { rotateX, rotateY }}
+      whileHover={
+        reduce ? undefined : { y: -12, scale: 1.02, transition: HOVER_SPRING }
+      }
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
     >
