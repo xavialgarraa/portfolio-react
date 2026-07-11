@@ -9,6 +9,7 @@ export const translationsExperience = {
         role: "Sports Broadcaster & Graphics Operator",
         company: "Fitel Televisión",
         period: "Mar 2021 – Feb 2025",
+        duration: "4 temporades",
         description:
           "Retransmissió de futbol en directe, implementació de grafismes en temps real amb OBS i Uno Overlays, i edició de vídeo amb Adobe Premiere.",
         tags: ["OBS", "Uno Overlays", "Adobe Premiere", "Live Broadcast"],
@@ -17,6 +18,7 @@ export const translationsExperience = {
         role: "IT Support Engineering Intern",
         company: "CPNL",
         period: "Set 2025 – Feb 2026",
+        duration: "6 mesos",
         description:
           "Gestió d'identitats i dispositius a Microsoft Entra ID, resolució d'incidències a GLPI i automatització amb PowerShell per al desplegament de workstations i impressores, amb millora mesurable de l'eficiència operativa.",
         tags: ["Microsoft Entra ID", "PowerShell", "GLPI", "Windows"],
@@ -25,6 +27,7 @@ export const translationsExperience = {
         role: "Monitor de Lleure",
         company: "Casals d'estiu",
         period: "Estius 2023 – present",
+        duration: "3 estius",
         description:
           "Coordinació i dinamització de grups infantils. Treball en equip, improvisació i lideratge en un entorn de molta energia.",
         tags: ["Lideratge", "Treball en equip"],
@@ -42,6 +45,7 @@ export const translationsExperience = {
         role: "Sports Broadcaster & Graphics Operator",
         company: "Fitel Televisión",
         period: "Mar 2021 – Feb 2025",
+        duration: "4 temporadas",
         description:
           "Retransmisión de fútbol en directo, implementación de grafismos en tiempo real con OBS y Uno Overlays, y edición de vídeo con Adobe Premiere.",
         tags: ["OBS", "Uno Overlays", "Adobe Premiere", "Live Broadcast"],
@@ -50,6 +54,7 @@ export const translationsExperience = {
         role: "IT Support Engineering Intern",
         company: "CPNL",
         period: "Sep 2025 – Feb 2026",
+        duration: "6 meses",
         description:
           "Gestión de identidades y dispositivos en Microsoft Entra ID, resolución de incidencias en GLPI y automatización con PowerShell para el despliegue de workstations e impresoras, con mejora medible de la eficiencia operativa.",
         tags: ["Microsoft Entra ID", "PowerShell", "GLPI", "Windows"],
@@ -58,6 +63,7 @@ export const translationsExperience = {
         role: "Monitor de Lleure",
         company: "Campamentos de verano",
         period: "Veranos 2023 – presente",
+        duration: "3 veranos",
         description:
           "Coordinación y dinamización de grupos infantiles. Trabajo en equipo, improvisación y liderazgo en un entorno de mucha energía.",
         tags: ["Liderazgo", "Trabajo en equipo"],
@@ -75,6 +81,7 @@ export const translationsExperience = {
         role: "Sports Broadcaster & Graphics Operator",
         company: "Fitel Televisión",
         period: "Mar 2021 – Feb 2025",
+        duration: "4 seasons",
         description:
           "Live football broadcasting, real-time on-air graphics with OBS and Uno Overlays, and video editing with Adobe Premiere.",
         tags: ["OBS", "Uno Overlays", "Adobe Premiere", "Live Broadcast"],
@@ -83,6 +90,7 @@ export const translationsExperience = {
         role: "IT Support Engineering Intern",
         company: "CPNL",
         period: "Sep 2025 – Feb 2026",
+        duration: "6 months",
         description:
           "Identity and device management in Microsoft Entra ID, ticket resolution in GLPI, and PowerShell automation for workstation and printer provisioning, with measurable gains in operational efficiency.",
         tags: ["Microsoft Entra ID", "PowerShell", "GLPI", "Windows"],
@@ -91,6 +99,7 @@ export const translationsExperience = {
         role: "Summer Camp Youth Leader",
         company: "Summer camps",
         period: "Summers 2023 – present",
+        duration: "3 summers",
         description:
           "Coordinating and energising groups of children. Teamwork, improvisation and leadership in a high-energy environment.",
         tags: ["Leadership", "Teamwork"],

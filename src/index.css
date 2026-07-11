@@ -548,6 +548,53 @@
     text-underline-offset: 3px;
   }
 
+  /* ── Match history (Experience) ── */
+  .match-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.1rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: 12px;
+    background: hsl(var(--card) / 0.6);
+    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .match-row:hover {
+    border-color: hsl(var(--primary) / 0.45);
+    transform: translateX(4px);
+    box-shadow: -4px 0 0 0 hsl(var(--primary) / 0.7);
+  }
+  .match-day {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: hsl(var(--primary) / 0.55);
+    padding-top: 0.15rem;
+  }
+  .match-score {
+    font-family: var(--font-mono-brand);
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: hsl(var(--primary));
+    background: hsl(var(--primary) / 0.1);
+    border: 1px solid hsl(var(--primary) / 0.35);
+    border-radius: 6px;
+    padding: 0.35rem 0.6rem;
+    white-space: nowrap;
+    align-self: flex-start;
+  }
+  @media (max-width: 640px) {
+    .match-row {
+      flex-wrap: wrap;
+    }
+    .match-score {
+      order: 3;
+      margin-left: auto;
+    }
+  }
+
   /* Enlace de navegación con subrayado animado */
   .nav-link {
     position: relative;
