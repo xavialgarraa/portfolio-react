@@ -74,20 +74,6 @@ function ParticleField() {
   );
 }
 
-const TechnicalGrid = () => (
-  <div
-    className="absolute inset-0 z-0 pointer-events-none"
-    style={{
-      backgroundImage: `linear-gradient(to right, hsl(var(--primary)/0.04) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--primary)/0.04) 1px, transparent 1px)`,
-      backgroundSize: "60px 60px",
-      maskImage:
-        "radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%)",
-      WebkitMaskImage:
-        "radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%)",
-    }}
-  />
-);
-
 const BackgroundWords = () => {
   const words = ["VISION", "DATA", "BUILD", "AI", "FOOTBALL", "DEPLOY"];
   return (
@@ -190,7 +176,6 @@ export const HeroSection = () => {
       className="relative min-h-screen flex flex-col justify-center px-6 lg:px-12 overflow-hidden pt-24 pb-12"
     >
       {/* Background */}
-      <TechnicalGrid />
       <ParticleField />
       <BackgroundWords />
 

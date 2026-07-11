@@ -105,8 +105,6 @@
     --primary: 142 72% 29%;                /* Verde césped oscuro (#15803d) */
     --primary-foreground: 0 0% 100%;       /* Texto encima del primario */
     --primary-foreground-2: 0 0% 12%;      /* Texto oscuro encima del primario */
-
-    --grid-line: hsl(var(--primary) / 0.015);  /* Grid técnico (claro) */
   }
 
   .dark {
@@ -121,8 +119,6 @@
     --primary: 142 71% 45%;                /* Verde césped (#22C55E) */
     --primary-foreground: 0 0% 4%;         /* Texto casi negro sobre verde */
     --primary-foreground-2: 0 0% 100%;     /* Texto blanco encima del primario */
-
-    --grid-line: hsl(var(--primary) / 0.035); /* Grid técnico (oscuro) */
   }
 
   html {
@@ -258,7 +254,7 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    padding: 2.5rem 1.5rem 2.6rem;
+    padding: 2.5rem 1.5rem 3.3rem; /* bottom extra por el taper del escudo */
   }
   .pc-back {
     transform: rotateY(180deg);
@@ -469,12 +465,12 @@
     align-items: center;
     justify-content: center;
     gap: 0.3rem;
-    margin-top: 0.5rem;
+    margin-top: 0.45rem;
     font-family: var(--font-mono-brand);
-    font-size: 0.58rem;
-    letter-spacing: 0.16em;
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgb(255 255 255 / 0.35);
+    color: rgb(255 255 255 / 0.4);
   }
 
   /* ── Reverso ── */
@@ -719,14 +715,6 @@
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0.06em;
-}
-
-/* Grid técnico global — como un campo visto desde lejos */
-@utility tech-grid {
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 60px 60px;
 }
 
 @utility star {
