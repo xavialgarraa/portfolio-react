@@ -303,7 +303,7 @@ export const HeroSection = () => {
 
         /* Título gradiente */
         .htitle {
-          font-family: 'DM Mono', monospace;
+          font-family: var(--font-mono-brand);
           font-size: clamp(0.8rem, 1.8vw, 1.25rem);
           font-weight: 500;
           letter-spacing: 0.07em;
@@ -320,7 +320,7 @@ export const HeroSection = () => {
 
         /* Descripción */
         .hdesc {
-          font-family: 'DM Mono', monospace;
+          font-family: var(--font-mono-brand);
           font-size: 0.8rem;
           line-height: 1.9;
           color: hsl(var(--muted-foreground));
@@ -328,7 +328,7 @@ export const HeroSection = () => {
 
         /* Label mono top */
         .hlabel {
-          font-family: 'DM Mono', monospace;
+          font-family: var(--font-mono-brand);
           font-size: 0.58rem;
           letter-spacing: 0.38em;
           color: hsl(var(--primary)) ;
@@ -351,7 +351,7 @@ export const HeroSection = () => {
           align-items: center;
           gap: 0.55rem;
           padding: 0.7rem 1.9rem;
-          font-family: 'DM Mono', monospace;
+          font-family: var(--font-mono-brand);
           font-size: 0.72rem;
           letter-spacing: 0.18em;
           text-transform: uppercase;
@@ -393,7 +393,7 @@ export const HeroSection = () => {
         }
         .hctr-n sup { font-size: 0.8rem; color: hsl(var(--primary)); }
         .hctr-l {
-          font-family: 'DM Mono', monospace;
+          font-family: var(--font-mono-brand);
           font-size: 0.5rem;
           letter-spacing: 0.2em;
           color: hsl(var(--muted-foreground) / 0.6);
@@ -408,7 +408,7 @@ export const HeroSection = () => {
           padding: 0.28rem 0.9rem;
           border: 1px solid rgba(34,197,94,0.3);
           background: rgba(34,197,94,0.06);
-          font-family: 'DM Mono', monospace;
+          font-family: var(--font-mono-brand);
           font-size: 0.56rem;
           letter-spacing: 0.28em;
           color: rgba(34,197,94,0.85);
@@ -429,7 +429,7 @@ export const HeroSection = () => {
           align-items: center;
           gap: 0.45rem;
           padding: 0.25rem 0.8rem;
-          font-family: 'DM Mono', monospace;
+          font-family: var(--font-mono-brand);
           font-size: 0.54rem;
           letter-spacing: 0.22em;
           text-transform: uppercase;
@@ -641,7 +641,7 @@ export const HeroSection = () => {
                 position:"absolute", bottom:0, left:0, right:0, zIndex:10,
                 padding:"0.5rem 0.75rem",
                 background:"linear-gradient(transparent, rgba(0,0,0,0.7))",
-                fontFamily:"'DM Mono',monospace", fontSize:"0.5rem",
+                fontFamily:"var(--font-mono-brand)", fontSize:"0.5rem",
                 letterSpacing:"0.26em", color:"rgba(255,255,255,0.3)", textTransform:"uppercase",
               }}>
                 BCN — ES / FULL STACK DEV
@@ -721,7 +721,7 @@ export const HeroSection = () => {
           style={{ animation: "wUp 0.8s 1.5s both" }}
         >
           <span style={{
-            fontFamily: "'DM Mono',monospace",
+            fontFamily: "var(--font-mono-brand)",
             fontSize: "0.5rem",
             letterSpacing: "0.38em",
             color: "hsl(var(--muted-foreground) / 0.5)",

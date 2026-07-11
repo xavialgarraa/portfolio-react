@@ -26,7 +26,7 @@ export const Navbar = () => {
     };
     const checkStoredTheme = () => {
       const storedTheme = localStorage.getItem("theme");
-      setIsDarkMode(storedTheme === "dark");
+      setIsDarkMode(storedTheme ? storedTheme === "dark" : true); // dark por defecto
     };
     const storedLang = localStorage.getItem("lang");
     if (storedLang) changeLanguage(storedLang);

@@ -7,7 +7,7 @@ export const ThemeToggle = ({ className = "", showLabel = false, onClickOutside 
 
   useEffect(() => {
     const storedTheme = localStorage.getItem("theme");
-    const isDark = storedTheme === "dark";
+    const isDark = storedTheme ? storedTheme === "dark" : true; // dark por defecto
     setIsDarkMode(isDark);
     document.documentElement.classList.toggle("dark", isDark);
   }, []);

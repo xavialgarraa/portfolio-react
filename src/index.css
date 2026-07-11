@@ -27,10 +27,15 @@
 
   --color-card: hsl(var(--card));
 
-  /* Stack display: Bigger Display → Big Shoulders Display → Syne */
-  --font-display: "Bigger Display", "Big Shoulders Display", "Syne",
-    ui-sans-serif, sans-serif;
-  --font-mono-brand: "DM Mono", ui-monospace, monospace;
+  /* Rarezas de carta (estilo FIFA) — independientes del tema */
+  --color-gold: #f59e0b;
+  --color-silver: #9ca3af;
+  --color-bronze: #cd7f32;
+
+  /* Stack display: Bigger Display (custom local) → Space Grotesk */
+  --font-display: "Bigger Display", "Space Grotesk", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-mono-brand: "JetBrains Mono", ui-monospace, monospace;
 
   --animate-float: float 6s ease-in-out infinite; /* Animación de flotación continua*/
   --animate-pulse-subtle: pulse-subtle 4s ease-in-out infinite; /* Pulso suave*/
@@ -89,31 +94,31 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%;             /* Fondo principal (claro) */
-    --foreground: 222 47% 11%;             /* Texto principal */
+    /* Modo claro adaptado: blanco + verde césped oscuro */
+    --background: 0 0% 98%;                /* Fondo principal (claro) */
+    --foreground: 0 0% 7%;                 /* Texto principal */
 
     --card: 0 0% 100%;                     /* Fondo de tarjetas */
-    --border: 214 32% 91%;                 /* Bordes sutiles */
-    --muted-foreground: 215 16% 40%;       /* Texto secundario */
+    --border: 0 0% 87%;                    /* Bordes sutiles */
+    --muted-foreground: 0 0% 40%;          /* Texto secundario */
 
-    --primary: 215 85% 27%;                /* Color primario (botones, enlaces) */
-    --primary-foreground: 210 40% 98%;     /* Texto encima del primario */
-    --primary-foreground-2: 210 40% 18%;       /* Texto blanco encima del primario */
-
+    --primary: 142 72% 29%;                /* Verde césped oscuro (#15803d) */
+    --primary-foreground: 0 0% 100%;       /* Texto encima del primario */
+    --primary-foreground-2: 0 0% 12%;      /* Texto oscuro encima del primario */
   }
 
   .dark {
-    --background: 222 47% 4%;              /* Fondo oscuro */
-    --foreground: 213 31% 91%;             /* Texto claro */
+    /* Modo oscuro (default): negro profundo + verde césped */
+    --background: 0 0% 3%;                 /* #080808 */
+    --foreground: 0 0% 98%;                /* Blanco puro */
 
-    --card: 222 47% 8%;                    /* Fondo de tarjetas en modo oscuro */
-    --border: 215 19% 35%;                 /* Bordes en modo oscuro */
-    --muted-foreground: 217 15% 68%;       /* Texto secundario en oscuro */
+    --card: 0 0% 7%;                       /* #111111 */
+    --border: 0 0% 16%;                    /* Bordes en modo oscuro */
+    --muted-foreground: 220 9% 66%;        /* #9CA3AF */
 
-    --primary: 215 100% 50%;               /* Color primario en modo oscuro */
-    --primary-foreground: 0 0% 100%;       /* Texto blanco encima del primario */
-    --primary-foreground-2: 0 0% 100%;       /* Texto blanco encima del primario */
-
+    --primary: 142 71% 45%;                /* Verde césped (#22C55E) */
+    --primary-foreground: 0 0% 4%;         /* Texto casi negro sobre verde */
+    --primary-foreground-2: 0 0% 100%;     /* Texto blanco encima del primario */
   }
 
   html {
@@ -300,7 +305,7 @@
 
 @utility cosmic-button {
   @apply px-6 py-2 rounded-full bg-primary text-primary-foreground
-         transition-all duration-300 hover:shadow-[0_0_10px_rgba(139,92,246,0.5)]
+         transition-all duration-300 hover:shadow-[0_0_14px_hsl(var(--primary)/0.5)]
          hover:scale-105 active:scale-95;
   font-family: var(--font-display);
   font-weight: 700;

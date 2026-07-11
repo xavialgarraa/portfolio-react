@@ -63,7 +63,8 @@ export const AxProd = () => {
   // Función para actualizar el logo
   const updateLogo = () => {
     const storedTheme = localStorage.getItem("theme");
-    setLogoSrc(storedTheme === "dark" ? Logo : LogoDark);
+    const isDark = storedTheme ? storedTheme === "dark" : true; // dark por defecto
+    setLogoSrc(isDark ? Logo : LogoDark);
   };
 
   updateLogo();

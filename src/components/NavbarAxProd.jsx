@@ -16,7 +16,7 @@ export const Navbar = () => {
     const handleScroll = () => setIsScrolled(window.scrollY > 10);
     const checkStoredTheme = () => {
       const storedTheme = localStorage.getItem("theme");
-      setIsDarkMode(storedTheme === "dark");
+      setIsDarkMode(storedTheme ? storedTheme === "dark" : true);
     };
     const storedLang = localStorage.getItem("lang");
     if (storedLang) changeLanguage(storedLang);
