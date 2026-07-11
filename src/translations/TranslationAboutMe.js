@@ -8,6 +8,7 @@ export const translationsAboutMe = {
       "El meu TFG ha estat una pipeline completa d'IA aplicada a l'anàlisi tàctica del futbol amateur. Gaudeixo especialment amb projectes on puc pensar en el problema abans que en la tecnologia, i construir coses que resolguin necessitats reals d'usuaris reals.",
     paragraph3:
       "Actualment obert a oportunitats júnior de desenvolupament, dades o IA aplicada a Barcelona o remot.",
+    openBadge: "Obert a ofertes · Set 2026",
     contact: "Contacta amb mi",
     downloadCV: "Descarrega el CV",
     skills: {
@@ -38,6 +39,7 @@ export const translationsAboutMe = {
       "Mi TFG ha sido una pipeline completa de IA aplicada al análisis táctico de fútbol amateur. Disfruto especialmente con proyectos donde puedo pensar en el problema antes que en la tecnología, y construir cosas que resuelvan necesidades reales de usuarios reales.",
     paragraph3:
       "Actualmente abierto a oportunidades junior de dev, datos o IA aplicada en Barcelona o remoto.",
+    openBadge: "Abierto a ofertas · Sep 2026",
     contact: "Contáctame",
     downloadCV: "Descargar CV",
     skills: {
@@ -68,6 +70,7 @@ export const translationsAboutMe = {
       "My thesis was an end-to-end AI pipeline for tactical analysis of amateur football. I enjoy projects where I can think about the problem before the technology, and ship things that solve real needs for real users.",
     paragraph3:
       "Currently open to junior roles in dev, data or applied AI — Barcelona or remote.",
+    openBadge: "Open to work · Sep 2026",
     contact: "Get in touch",
     downloadCV: "Download CV",
     skills: {

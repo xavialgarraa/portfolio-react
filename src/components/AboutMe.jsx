@@ -86,14 +86,21 @@ export const AboutMe = () => {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
+          <div className="space-y-8 rounded-2xl border border-primary/15 bg-card/40 backdrop-blur-md p-8">
             <h3 className="text-2xl font-semibold">{t.subtitle}</h3>
 
-            <p className="text-muted-foreground">{t.paragraph1}</p>
-            <p className="text-muted-foreground">{t.paragraph2}</p>
-            <p className="text-muted-foreground">{t.paragraph3}</p>
+            <p className="text-muted-foreground leading-relaxed">{t.paragraph1}</p>
+            <p className="text-muted-foreground leading-relaxed">{t.paragraph2}</p>
 
-            <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-primary/40 bg-primary/10 px-4 py-2 font-mono text-xs tracking-wider uppercase text-primary">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
+              </span>
+              {t.openBadge}
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-4 pt-2 justify-center">
               <a href="#contact" className="cosmic-button">
                 {t.contact}
               </a>
