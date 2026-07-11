@@ -21,50 +21,47 @@ export const Experience = () => {
           {t.description}
         </p>
 
-        {/* Historial de partidos */}
-        <ol className="text-left space-y-6">
+        {/* Línea temporal */}
+        <ol className="relative border-l border-primary/30 ml-3 sm:ml-6 text-left space-y-10">
           {t.items.map((item, idx) => (
-            <li key={idx} className="match-row group">
-              {/* Jornada */}
-              <span className="match-day" aria-hidden>
+            <li key={idx} className="pl-6 sm:pl-8 relative">
+              {/* Marcador con número de etapa */}
+              <span className="absolute -left-[14px] top-0.5 flex items-center justify-center w-7 h-7 rounded-full bg-background border border-primary/50 font-display font-bold text-[0.72rem] text-primary">
                 {String(idx + 1).padStart(2, "0")}
               </span>
 
-              {/* Ficha */}
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-1">
-                  <h3 className="text-lg font-semibold leading-tight">
-                    {item.role}
-                    <span className="text-muted-foreground font-normal">
-                      {" "}
-                      — {item.company}
-                    </span>
-                  </h3>
-                  <span className="text-xs font-mono text-muted-foreground shrink-0">
+              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-1">
+                <h3 className="text-lg font-semibold leading-tight">
+                  {item.role}
+                  <span className="text-muted-foreground font-normal">
+                    {" "}
+                    — {item.company}
+                  </span>
+                </h3>
+                <span className="flex items-center gap-3 shrink-0">
+                  <span className="text-xs font-mono text-muted-foreground">
                     {item.period}
                   </span>
-                </div>
-
-                <p className="text-sm text-muted-foreground mb-3">
-                  {item.description}
-                </p>
-
-                {item.tags && item.tags.length > 0 && (
-                  <ul className="flex flex-wrap gap-1.5">
-                    {item.tags.map((tag) => (
-                      <li
-                        key={tag}
-                        className="text-[10px] uppercase tracking-wider text-muted-foreground border border-border rounded px-2 py-0.5"
-                      >
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                  <span className="match-score">{item.duration}</span>
+                </span>
               </div>
 
-              {/* Marcador de duración */}
-              <span className="match-score shrink-0">{item.duration}</span>
+              <p className="text-sm text-muted-foreground mb-3">
+                {item.description}
+              </p>
+
+              {item.tags && item.tags.length > 0 && (
+                <ul className="flex flex-wrap gap-1.5">
+                  {item.tags.map((tag) => (
+                    <li
+                      key={tag}
+                      className="text-[10px] uppercase tracking-wider text-muted-foreground border border-border rounded px-2 py-0.5"
+                    >
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ol>
