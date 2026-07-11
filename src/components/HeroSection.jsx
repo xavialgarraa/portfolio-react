@@ -276,8 +276,8 @@ export const HeroSection = () => {
         .hnw {
           font-family: var(--font-display);
           font-weight: 700;
-          font-size: clamp(3.4rem, 14.5vw, 13rem);
-          line-height: 0.9;
+          font-size: clamp(2.75rem, 8vw, 7.5rem);
+          line-height: 0.92;
           text-transform: uppercase;
           color: hsl(var(--foreground));
           position: relative;
