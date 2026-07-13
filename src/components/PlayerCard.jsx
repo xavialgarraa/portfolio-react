@@ -13,9 +13,17 @@ import {
   RefreshCw,
   Linkedin,
 } from "lucide-react";
+import KaraokeImg from "../assets/projects/karaoke.jpg";
+import ResacaImg from "../assets/projects/laresaca.jpg";
 
 const SPRING = { stiffness: 160, damping: 18 };
 const HOVER_SPRING = { type: "spring", stiffness: 400, damping: 20 };
+
+// Foto del anverso por proyecto (fallback: monograma)
+const PROJECT_IMAGES = {
+  KTV: KaraokeImg,
+  LRD: ResacaImg,
+};
 
 /**
  * Carta de jugador (estilo FUT/Panini) para un proyecto.
@@ -99,17 +107,27 @@ export const PlayerCard = ({ proj, index, total, t, flipped, onFlip }) => {
           </div>
 
           <div className="pc-portrait" aria-hidden>
-            <span className="pc-monogram">{proj.monogram}</span>
+            {PROJECT_IMAGES[proj.monogram] ? (
+              <img
+                className="pc-photo"
+                src={PROJECT_IMAGES[proj.monogram]}
+                alt=""
+                loading="lazy"
+              />
+            ) : (
+              <span className="pc-monogram">{proj.monogram}</span>
+            )}
             {proj.year && <span className="pc-year">{proj.year}</span>}
           </div>
 
           <h3 className="pc-name">{proj.cardName}</h3>
+          <p className="pc-tagline">{proj.tagline}</p>
 
-          <dl className="pc-stats">
-            {Object.entries(proj.stats).map(([key, value]) => (
-              <div key={key} className="pc-stat">
-                <dd className={value >= 90 ? "pc-stat-hot" : ""}>{value}</dd>
-                <dt>{key}</dt>
+          <dl className="pc-facts">
+            {proj.facts.map((fact) => (
+              <div key={fact.l} className="pc-fact">
+                <dd>{fact.v}</dd>
+                <dt>{fact.l}</dt>
               </div>
             ))}
           </dl>

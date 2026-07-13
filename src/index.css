@@ -378,7 +378,10 @@
     display: grid;
     place-items: center;
     margin: 0.4rem -0.4rem 0.5rem;
-    height: 24%;
+    height: 30%;
+    flex-shrink: 0;
+    border-radius: 10px;
+    overflow: hidden;
     border-radius: 10px;
     background:
       radial-gradient(ellipse at 50% 120%, color-mix(in srgb, var(--rarity) 22%, transparent), transparent 70%),
@@ -392,13 +395,59 @@
     color: transparent;
     -webkit-text-stroke: 1.5px color-mix(in srgb, var(--rarity) 80%, white);
   }
+  .pc-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+  }
   .pc-year {
     position: absolute;
     bottom: 0.4rem;
     right: 0.6rem;
     font-family: var(--font-mono-brand);
     font-size: 0.55rem;
-    color: rgb(255 255 255 / 0.35);
+    color: rgb(255 255 255 / 0.55);
+    text-shadow: 0 1px 3px rgb(0 0 0 / 0.8);
+  }
+
+  /* Tagline: qué es el proyecto, en una línea clara */
+  .pc-tagline {
+    font-size: 0.72rem;
+    line-height: 1.45;
+    text-align: center;
+    color: rgb(255 255 255 / 0.72);
+    padding: 0.5rem 0.3rem 0;
+  }
+
+  /* Hechos reales (sustituyen a las stats FIFA) */
+  .pc-facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.3rem;
+    padding: 0.7rem 0.2rem 0.4rem;
+  }
+  .pc-fact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .pc-fact dd {
+    font-family: var(--font-mono-brand);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: color-mix(in srgb, var(--rarity) 75%, white);
+  }
+  .pc-fact dt {
+    font-family: var(--font-mono-brand);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.5);
   }
 
   .pc-name {

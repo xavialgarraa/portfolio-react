@@ -6,7 +6,6 @@ const CARD_TFG = {
   rarity: "gold",
   position: "CV",
   monogram: "VEO",
-  stats: { PAC: 88, TEC: 96, IMP: 90, VIS: 98, INV: 95, DES: 85 },
   grade: "8.9",
   github: "https://github.com/xavialgarraa/analisis_veocam",
   linkedin:
@@ -20,7 +19,6 @@ const CARD_KARAOKE = {
   rarity: "silver",
   position: "FS",
   monogram: "KTV",
-  stats: { PAC: 90, TEC: 78, IMP: 85, VIS: 70, INV: 72, DES: 88 },
   github: "https://github.com/xavialgarraa/karaoke-bar",
   live: "http://142.93.172.224/",
   year: "2024",
@@ -32,7 +30,6 @@ const CARD_RESACA = {
   rarity: "bronze",
   position: "MED",
   monogram: "LRD",
-  stats: { PAC: 85, TEC: 65, IMP: 80, VIS: 72, INV: 68, DES: 90 },
   website: "https://laresacadeportiva.com",
   year: "2023",
   tags: ["Directo", "Redacción", "YouTube", "Redes"],
@@ -43,7 +40,6 @@ const CARD_UPF = {
   rarity: "bronze",
   position: "DEV",
   monogram: "UPF",
-  stats: { PAC: 80, TEC: 75, IMP: 65, VIS: 72, INV: 78, DES: 85 },
   github: "https://github.com/xavialgarraa",
   year: "2020-2026",
   tags: ["C++", "Java", "Python", "Algorithms", "OOP"],
@@ -54,7 +50,7 @@ export const translationsProjects = {
     heading: "Projectes",
     highlight: "destacats",
     description:
-      "Cada projecte és un jugador de la plantilla: rating, posició i estadístiques reals. Clica una carta per veure el revers.",
+      "Cada projecte és una carta de la col·lecció. Clica-la per girar-la i veure la descripció completa i els enllaços.",
     linkGithub: "Codi al GitHub",
     linkDemo: "Veure demostració",
     linkWebsite: "Visitar el web",
@@ -66,6 +62,8 @@ export const translationsProjects = {
       {
         ...CARD_TFG,
         cardName: "Anàlisi Tàctica VEO",
+        tagline: "IA que converteix vídeo VEO en anàlisi tàctica",
+        facts: [{ v: "8.9", l: "Nota" }, { v: "2026", l: "Any" }, { v: "CV·ML", l: "Àrea" }],
         title: "Anàlisi tàctica de futbol amateur des de la càmera VEO",
         subtitle: "Pipeline de visió per computador per a clubs de base",
         description:
@@ -75,6 +73,8 @@ export const translationsProjects = {
       {
         ...CARD_KARAOKE,
         cardName: "Karaoke a Mida",
+        tagline: "Karaoke per a un bar real amb cua en temps real",
+        facts: [{ v: "24/7", l: "En ús" }, { v: "1", l: "Bar real" }, { v: "2024", l: "Any" }],
         title: "Karaoke Software a mida",
         subtitle: "Sistema de gestió de cua en temps real per a un bar local",
         description:
@@ -84,6 +84,8 @@ export const translationsProjects = {
       {
         ...CARD_RESACA,
         cardName: "La Resaca Deportiva",
+        tagline: "Programa setmanal d'esport comarcal en directe",
+        facts: [{ v: "2023", l: "Des de" }, { v: "Setmanal", l: "Format" }, { v: "Directe", l: "Emissió" }],
         title: "La Resaca Deportiva",
         subtitle: "Programa setmanal d'actualitat esportiva comarcal",
         description:
@@ -94,6 +96,8 @@ export const translationsProjects = {
       {
         ...CARD_UPF,
         cardName: "Projectes Universitaris",
+        tagline: "Projectes del grau: C++, Java i Python",
+        facts: [{ v: "4", l: "Anys" }, { v: "3", l: "Llenguatges" }, { v: "2026", l: "Promoció" }],
         title: "Projectes universitaris a la UPF",
         subtitle: "Grau en Enginyeria Informàtica · UPF Barcelona",
         description:
@@ -107,7 +111,7 @@ export const translationsProjects = {
     heading: "Proyectos",
     highlight: "destacados",
     description:
-      "Cada proyecto es un jugador de la plantilla: rating, posición y estadísticas reales. Haz clic en una carta para ver el reverso.",
+      "Cada proyecto es una carta de la colección. Haz clic para girarla y ver la descripción completa y los enlaces.",
     linkGithub: "Código en GitHub",
     linkDemo: "Ver demostración",
     linkWebsite: "Visitar la web",
@@ -119,6 +123,8 @@ export const translationsProjects = {
       {
         ...CARD_TFG,
         cardName: "Análisis Táctico VEO",
+        tagline: "IA que convierte vídeo VEO en análisis táctico",
+        facts: [{ v: "8.9", l: "Nota" }, { v: "2026", l: "Año" }, { v: "CV·ML", l: "Área" }],
         title: "Análisis táctico de fútbol amateur desde la cámara VEO",
         subtitle: "Pipeline de visión por computador para clubes de base",
         description:
@@ -128,6 +134,8 @@ export const translationsProjects = {
       {
         ...CARD_KARAOKE,
         cardName: "Karaoke a Medida",
+        tagline: "Karaoke para un bar real con cola en tiempo real",
+        facts: [{ v: "24/7", l: "En uso" }, { v: "1", l: "Bar real" }, { v: "2024", l: "Año" }],
         title: "Karaoke Software a medida",
         subtitle: "Sistema de gestión de cola en tiempo real para bar local",
         description:
@@ -137,6 +145,8 @@ export const translationsProjects = {
       {
         ...CARD_RESACA,
         cardName: "La Resaca Deportiva",
+        tagline: "Programa semanal de deporte comarcal en directo",
+        facts: [{ v: "2023", l: "Desde" }, { v: "Semanal", l: "Formato" }, { v: "Directo", l: "Emisión" }],
         title: "La Resaca Deportiva",
         subtitle: "Programa semanal de actualidad deportiva comarcal",
         description:
@@ -146,6 +156,8 @@ export const translationsProjects = {
       {
         ...CARD_UPF,
         cardName: "Proyectos Universitarios",
+        tagline: "Proyectos del grado: C++, Java y Python",
+        facts: [{ v: "4", l: "Años" }, { v: "3", l: "Lenguajes" }, { v: "2026", l: "Promoción" }],
         title: "Proyectos universitarios en la UPF",
         subtitle: "Grado en Ingeniería Informática · UPF Barcelona",
         description:
@@ -159,7 +171,7 @@ export const translationsProjects = {
     heading: "Featured",
     highlight: "projects",
     description:
-      "Every project is a player in the squad: rating, position and real stats. Click a card to flip it over.",
+      "Every project is a card in the collection. Click one to flip it and see the full description and links.",
     linkGithub: "Code on GitHub",
     linkDemo: "Watch demo",
     linkWebsite: "Visit website",
@@ -171,6 +183,8 @@ export const translationsProjects = {
       {
         ...CARD_TFG,
         cardName: "VEO Tactical Analysis",
+        tagline: "AI that turns VEO footage into tactical analysis",
+        facts: [{ v: "8.9", l: "Grade" }, { v: "2026", l: "Year" }, { v: "CV·ML", l: "Field" }],
         title: "Tactical analysis of amateur football from the VEO camera",
         subtitle: "Computer vision pipeline for grassroots clubs",
         description:
@@ -180,6 +194,8 @@ export const translationsProjects = {
       {
         ...CARD_KARAOKE,
         cardName: "Custom Karaoke",
+        tagline: "Karaoke for a real bar with a real-time queue",
+        facts: [{ v: "24/7", l: "In use" }, { v: "1", l: "Real bar" }, { v: "2024", l: "Year" }],
         title: "Custom karaoke software",
         subtitle: "Real-time queue management for a local bar",
         description:
@@ -189,6 +205,8 @@ export const translationsProjects = {
       {
         ...CARD_RESACA,
         cardName: "La Resaca Deportiva",
+        tagline: "Weekly local sports show, broadcast live",
+        facts: [{ v: "2023", l: "Since" }, { v: "Weekly", l: "Format" }, { v: "Live", l: "Broadcast" }],
         title: "La Resaca Deportiva",
         subtitle: "Weekly local sports show",
         description:
@@ -199,6 +217,8 @@ export const translationsProjects = {
       {
         ...CARD_UPF,
         cardName: "University Projects",
+        tagline: "Degree projects: C++, Java and Python",
+        facts: [{ v: "4", l: "Years" }, { v: "3", l: "Languages" }, { v: "2026", l: "Class of" }],
         title: "University projects at UPF",
         subtitle: "Computer Engineering degree · UPF Barcelona",
         description:
