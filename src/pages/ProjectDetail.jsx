@@ -6,6 +6,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { translationsProjects } from "../translations/TranslationProjects";
 import { projects, getProjectById } from "../data/projects";
 import { PROJECT_IMAGES } from "../data/projectImages";
+import { PROJECT_MEDIA } from "../data/projectMedia";
 
 const STEPS = [
   { key: "problem", label: "problemLabel" },
@@ -23,6 +24,7 @@ export const ProjectDetail = () => {
 
   const d = project.i18n[language];
   const image = PROJECT_IMAGES[project.id];
+  const media = PROJECT_MEDIA[project.id];
 
   const index = projects.findIndex((p) => p.id === project.id);
   const prevProject = projects[(index - 1 + projects.length) % projects.length];
@@ -119,19 +121,53 @@ export const ProjectDetail = () => {
             )}
           </header>
 
-          {project.video && (
+          {(media?.gif || project.video) && (
             <section>
               <h2 className="font-display font-bold text-sm uppercase tracking-wider text-primary mb-3">
                 {t.videoLabel}
               </h2>
-              <div className="aspect-video w-full overflow-hidden rounded-xl border border-border">
-                <iframe
-                  src={project.video}
-                  title={d.title}
-                  className="h-full w-full"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
+              {media?.gif ? (
+                <div className="w-full overflow-hidden rounded-xl border border-border">
+                  <img
+                    src={media.gif}
+                    alt={d.title}
+                    loading="lazy"
+                    className="w-full h-auto"
+                  />
+                </div>
+              ) : (
+                <div className="aspect-video w-full overflow-hidden rounded-xl border border-border">
+                  <iframe
+                    src={project.video}
+                    title={d.title}
+                    className="h-full w-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                </div>
+              )}
+            </section>
+          )}
+
+          {media?.gallery && media.gallery.length > 0 && (
+            <section>
+              <h2 className="font-display font-bold text-sm uppercase tracking-wider text-primary mb-3">
+                {t.galleryLabel}
+              </h2>
+              <div className="grid grid-cols-2 gap-3">
+                {media.gallery.map((src, i) => (
+                  <div
+                    key={i}
+                    className="aspect-[4/3] overflow-hidden rounded-lg border border-border"
+                  >
+                    <img
+                      src={src}
+                      alt=""
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                ))}
               </div>
             </section>
           )}
