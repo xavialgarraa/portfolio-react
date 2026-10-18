@@ -21,7 +21,7 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   <text x="80" y="320" font-family="${fontStack}" font-weight="800" font-size="120" fill="#0f172a" letter-spacing="-3">Xavi Algarra</text>
 
   <!-- Subtitle -->
-  <text x="84" y="400" font-family="${fontStack}" font-weight="500" font-size="40" fill="#475569">Computer Engineer · AI &amp; Computer Vision</text>
+  <text x="84" y="400" font-family="${fontStack}" font-weight="500" font-size="40" fill="#475569">Analyst @ SDG Group · Data &amp; Cloud · Computer Vision</text>
 
   <!-- Accent line -->
   <line x1="80" y1="490" x2="240" y2="490" stroke="#0f172a" stroke-width="2"/>
