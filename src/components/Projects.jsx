@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { translationsProjects } from "../translations/TranslationProjects";
 import { useLanguage } from "../context/LanguageContext";
@@ -30,6 +30,19 @@ export const Projects = () => {
   // Solo una carta girada a la vez; la girada se expande a lo ancho
   const [flippedId, setFlippedId] = useState(null);
 
+  // En móvil la expansión no cambia el tamaño: sin animaciones de layout
+  // (evita el "encogimiento" de un instante al cerrar la carta)
+  const [isDesktop, setIsDesktop] = useState(true);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 640px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  const animateLayout = isDesktop && !reduce;
+
   return (
     <section id="projects" className="py-24 px-6">
       <div className="max-w-6xl mx-auto text-center space-y-12">
@@ -45,7 +58,7 @@ export const Projects = () => {
         </p>
 
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 gap-10 justify-items-center max-w-3xl mx-auto"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-10 justify-items-center max-w-4xl mx-auto"
           variants={reduce ? undefined : containerVariants}
           initial={reduce ? false : "hidden"}
           whileInView="visible"
@@ -53,12 +66,16 @@ export const Projects = () => {
         >
           {t.items.map((proj, idx) => {
             const flipped = flippedId === proj.monogram;
+            // La carta expandida conserva su fila: se ordena justo antes
+            // de su pareja de fila y ocupa las dos columnas
+            const order = flipped ? Math.floor(idx / 2) * 4 - 1 : idx * 2;
             return (
               <motion.div
                 key={proj.monogram}
-                layout
+                layout={animateLayout}
                 variants={reduce ? undefined : cardVariants}
                 className={flipped ? "sm:col-span-2" : ""}
+                style={{ order }}
               >
                 <PlayerCard
                   proj={proj}
@@ -69,6 +86,7 @@ export const Projects = () => {
                   onFlip={() =>
                     setFlippedId((f) => (f === proj.monogram ? null : proj.monogram))
                   }
+                  animateLayout={animateLayout}
                 />
               </motion.div>
             );

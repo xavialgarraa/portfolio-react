@@ -13,6 +13,7 @@ import {
   RefreshCw,
   Linkedin,
 } from "lucide-react";
+import VeoImg from "../assets/projects/veo.jpg";
 import KaraokeImg from "../assets/projects/karaoke.jpg";
 import ResacaImg from "../assets/projects/laresaca.jpg";
 
@@ -21,6 +22,7 @@ const HOVER_SPRING = { type: "spring", stiffness: 400, damping: 20 };
 
 // Foto del anverso por proyecto (fallback: monograma)
 const PROJECT_IMAGES = {
+  VEO: VeoImg,
   KTV: KaraokeImg,
   LRD: ResacaImg,
 };
@@ -32,7 +34,15 @@ const PROJECT_IMAGES = {
  * - Al girar en ≥640px la carta se expande en horizontal (.pc-expanded)
  *   y el reverso pasa a dos columnas con toda la info
  */
-export const PlayerCard = ({ proj, index, total, t, flipped, onFlip }) => {
+export const PlayerCard = ({
+  proj,
+  index,
+  total,
+  t,
+  flipped,
+  onFlip,
+  animateLayout = true,
+}) => {
   const reduce = useReducedMotion();
 
   // Tilt hacia el cursor (0..1 relativos a la carta)
@@ -69,7 +79,7 @@ export const PlayerCard = ({ proj, index, total, t, flipped, onFlip }) => {
 
   return (
     <motion.div
-      layout
+      layout={animateLayout}
       className={`pc-scene${flipped ? " pc-expanded" : ""}`}
       style={reduce || flipped ? undefined : { rotateX, rotateY }}
       whileHover={
@@ -133,7 +143,7 @@ export const PlayerCard = ({ proj, index, total, t, flipped, onFlip }) => {
           </dl>
 
           <ul className="pc-tags">
-            {proj.tags.slice(0, 5).map((tag) => (
+            {proj.tags.slice(0, 4).map((tag) => (
               <li key={tag}>{tag}</li>
             ))}
           </ul>
@@ -160,6 +170,15 @@ export const PlayerCard = ({ proj, index, total, t, flipped, onFlip }) => {
               <h3 className="pc-back-title">{proj.title}</h3>
               <p className="pc-back-subtitle">{proj.subtitle}</p>
               <p className="pc-back-desc">{proj.description}</p>
+              {PROJECT_IMAGES[proj.monogram] && (
+                <div className="pc-back-photo" aria-hidden>
+                  <img
+                    src={PROJECT_IMAGES[proj.monogram]}
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+              )}
             </div>
 
             <div className="pc-back-side">
