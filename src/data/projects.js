@@ -258,6 +258,102 @@ export const projects = [
       },
     },
   },
+  {
+    id: "victorso-shopify-storefront",
+    category: "software",
+    featured: false,
+    status: "completed",
+    year: 2026,
+    stack: ["Shopify Hydrogen", "Remix", "TypeScript", "Oxygen", "StelOrder API", "Resend"],
+    links: {
+      github: null,
+      demo: null,
+      website: "https://www.victorso.es",
+    },
+    i18n: {
+      ca: {
+        title: "Botiga Shopify Hydrogen per a Víctor SO",
+        summary:
+          "Storefront headless en Shopify Hydrogen per a un retailer d'equips DJ i àudio, sincronitzat amb el seu ERP.",
+        problem:
+          "La botiga anterior funcionava sobre una plataforma antiga (LiveCommerce) sense sincronització automàtica amb el seu ERP (StelOrder), cosa que obligava a mantenir l'estoc i el catàleg a mà en dos llocs.",
+        solution:
+          "Storefront headless amb Shopify Hydrogen (Remix) desplegat a Oxygen, amb migració i sincronització del catàleg contra StelOrder per SKU/EAN, i notificacions transaccionals (avisos de reposició d'estoc) via Resend.",
+        result:
+          "Botiga en producció a victorso.es, amb el catàleg migrat i sincronitzat des de l'ERP; en procés de trasllat al domini històric victorso.com per conservar el posicionament SEO.",
+      },
+      es: {
+        title: "Tienda Shopify Hydrogen para Víctor SO",
+        summary:
+          "Storefront headless en Shopify Hydrogen para un retailer de equipos DJ y audio, sincronizado con su ERP.",
+        problem:
+          "La tienda anterior funcionaba sobre una plataforma antigua (LiveCommerce) sin sincronización automática con su ERP (StelOrder), lo que obligaba a mantener el stock y el catálogo a mano en dos sitios.",
+        solution:
+          "Storefront headless con Shopify Hydrogen (Remix) desplegado en Oxygen, con migración y sincronización del catálogo contra StelOrder por SKU/EAN, y notificaciones transaccionales (avisos de reposición de stock) vía Resend.",
+        result:
+          "Tienda en producción en victorso.es, con el catálogo migrado y sincronizado desde el ERP; en proceso de traslado al dominio histórico victorso.com para conservar el posicionamiento SEO.",
+      },
+      en: {
+        title: "Shopify Hydrogen storefront for Víctor SO",
+        summary:
+          "Headless Shopify Hydrogen storefront for a DJ and audio equipment retailer, synced with their ERP.",
+        problem:
+          "The previous store ran on an old platform (LiveCommerce) with no automatic sync to their ERP (StelOrder), forcing stock and catalog data to be kept in sync by hand across two systems.",
+        solution:
+          "Headless storefront built with Shopify Hydrogen (Remix) deployed on Oxygen, with catalog migration and sync against StelOrder by SKU/EAN, plus transactional restock notification emails via Resend.",
+        result:
+          "Store live in production at victorso.es, with the catalog migrated and synced from the ERP; currently being moved to the brand's historic domain victorso.com to preserve SEO rankings.",
+      },
+    },
+  },
+  {
+    id: "assessoria-vinas-management",
+    category: "software",
+    featured: false,
+    status: "completed",
+    year: 2026,
+    stack: ["React", "Vite", "Node.js", "Prisma", "PostgreSQL", "STEL Order API"],
+    links: {
+      github: null,
+      demo: null,
+      website: "https://app.assessoriavinas.cat",
+    },
+    i18n: {
+      ca: {
+        title: "App de gestió interna per a Assessoria Viñas",
+        summary:
+          "App interna de gestió d'incidències per a una administració de finques, sincronitzada amb el seu ERP.",
+        problem:
+          "Assessoria Viñas gestiona unes 70 comunitats de propietaris amb STEL Order com a ERP, però no tenien cap eina interna per fer seguiment d'incidències amb permisos diferenciats per rol (administració vs. personal).",
+        solution:
+          "Aplicació de gestió interna amb control d'accés per rols (admin/empleat), seguiment d'incidències per comunitat i sincronització amb el seu STEL Order existent, desplegada en un droplet de DigitalOcean amb domini i SSL propis.",
+        result:
+          "En ús real en producció a app.assessoriavinas.cat des d'agost de 2026, utilitzada diàriament per l'equip per gestionar incidències de les comunitats.",
+      },
+      es: {
+        title: "App de gestión interna para Assessoria Viñas",
+        summary:
+          "App interna de gestión de incidencias para una administración de fincas, sincronizada con su ERP.",
+        problem:
+          "Assessoria Viñas gestiona unas 70 comunidades de propietarios con STEL Order como ERP, pero no tenían ninguna herramienta interna para hacer seguimiento de incidencias con permisos diferenciados por rol (administración vs. personal).",
+        solution:
+          "Aplicación de gestión interna con control de acceso por roles (admin/empleado), seguimiento de incidencias por comunidad y sincronización con su STEL Order existente, desplegada en un droplet de DigitalOcean con dominio y SSL propios.",
+        result:
+          "En uso real en producción en app.assessoriavinas.cat desde agosto de 2026, utilizada a diario por el equipo para gestionar incidencias de las comunidades.",
+      },
+      en: {
+        title: "Internal management app for Assessoria Viñas",
+        summary:
+          "Internal incident-management app for a property administration firm, synced with their ERP.",
+        problem:
+          "Assessoria Viñas manages around 70 homeowner associations using STEL Order as their ERP, but had no internal tool to track incidents with role-based permissions (admin vs. staff).",
+        solution:
+          "Internal management app with role-based access control (admin/employee), per-community incident tracking, and sync with their existing STEL Order system, deployed on a DigitalOcean droplet with its own domain and SSL.",
+        result:
+          "In real production use at app.assessoriavinas.cat since August 2026, used daily by the team to manage community incidents.",
+      },
+    },
+  },
 ];
 
 export const getProjectById = (id) => projects.find((p) => p.id === id);
