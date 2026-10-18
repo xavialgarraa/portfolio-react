@@ -27,6 +27,10 @@ export const translationsProjects = {
     linkGithub: "Codi al GitHub",
     linkDemo: "Veure demostració",
     linkWebsite: "Visitar el web",
+    videoLabel: "Demo en vídeo",
+    testimonialLabel: "Recomanació",
+    prevProject: "Projecte anterior",
+    nextProject: "Següent projecte",
   },
   es: {
     heading: "Proyectos",
@@ -46,6 +50,10 @@ export const translationsProjects = {
     linkGithub: "Código en GitHub",
     linkDemo: "Ver demostración",
     linkWebsite: "Visitar la web",
+    videoLabel: "Demo en vídeo",
+    testimonialLabel: "Recomendación",
+    prevProject: "Proyecto anterior",
+    nextProject: "Siguiente proyecto",
   },
   en: {
     heading: "Featured",
@@ -65,5 +73,9 @@ export const translationsProjects = {
     linkGithub: "Code on GitHub",
     linkDemo: "Watch demo",
     linkWebsite: "Visit website",
+    videoLabel: "Video demo",
+    testimonialLabel: "Recommendation",
+    prevProject: "Previous project",
+    nextProject: "Next project",
   },
 };

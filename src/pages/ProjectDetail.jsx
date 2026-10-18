@@ -1,10 +1,17 @@
 import { Link, Navigate, useParams } from "react-router-dom";
-import { ArrowLeft, Github, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, Github, ExternalLink, Quote } from "lucide-react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { useLanguage } from "../context/LanguageContext";
 import { translationsProjects } from "../translations/TranslationProjects";
-import { getProjectById } from "../data/projects";
+import { projects, getProjectById } from "../data/projects";
+import { PROJECT_IMAGES } from "../data/projectImages";
+
+const STEPS = [
+  { key: "problem", label: "problemLabel" },
+  { key: "solution", label: "solutionLabel" },
+  { key: "result", label: "resultLabel" },
+];
 
 export const ProjectDetail = () => {
   const { id } = useParams();
@@ -15,18 +22,27 @@ export const ProjectDetail = () => {
   if (!project) return <Navigate to="/" replace />;
 
   const d = project.i18n[language];
-  const links = [
+  const image = PROJECT_IMAGES[project.id];
+
+  const index = projects.findIndex((p) => p.id === project.id);
+  const prevProject = projects[(index - 1 + projects.length) % projects.length];
+  const nextProject = projects[(index + 1) % projects.length];
+
+  const primaryLink =
+    project.links?.demo || project.links?.website
+      ? {
+          href: project.links.demo || project.links.website,
+          Icon: ExternalLink,
+          label: project.links.demo ? t.linkDemo : t.linkWebsite,
+        }
+      : null;
+  const secondaryLinks = [
     project.links?.github && {
       href: project.links.github,
       Icon: Github,
       label: t.linkGithub,
     },
-    project.links?.demo && {
-      href: project.links.demo,
-      Icon: ExternalLink,
-      label: t.linkDemo,
-    },
-    project.links?.website && {
+    primaryLink?.href === project.links?.website ? null : project.links?.website && {
       href: project.links.website,
       Icon: ExternalLink,
       label: t.linkWebsite,
@@ -37,87 +53,166 @@ export const ProjectDetail = () => {
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <Navbar />
 
-      <main className="max-w-3xl mx-auto px-6 pt-32 pb-24 space-y-10">
-        <Link
-          to="/#projects"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
-        >
-          <ArrowLeft size={16} />
-          {t.backToProjects}
-        </Link>
+      <main className="pt-28 pb-24">
+        <div className="max-w-3xl mx-auto px-6 mb-6">
+          <Link
+            to="/#projects"
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+          >
+            <ArrowLeft size={16} />
+            {t.backToProjects}
+          </Link>
+        </div>
 
-        <header className="space-y-3">
-          <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-wider">
-            <span className="text-primary">{t.categories[project.category]}</span>
-            {project.status === "in-progress" && (
-              <span className="rounded border border-border px-2 py-0.5 text-muted-foreground">
-                {t.statusInProgress}
-              </span>
+        {image && (
+          <div className="max-w-5xl mx-auto px-6 mb-10">
+            <div className="aspect-[16/8] w-full overflow-hidden rounded-2xl border border-border">
+              <img
+                src={image}
+                alt=""
+                className="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+        )}
+
+        <div className="max-w-3xl mx-auto px-6 space-y-12">
+          <header className="space-y-4">
+            <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-wider">
+              <span className="text-primary">{t.categories[project.category]}</span>
+              {project.status === "in-progress" && (
+                <span className="rounded border border-border px-2 py-0.5 text-muted-foreground">
+                  {t.statusInProgress}
+                </span>
+              )}
+              <span className="text-muted-foreground">{project.year}</span>
+            </div>
+            <h1 className="section-title text-3xl md:text-5xl">{d.title}</h1>
+            <p className="text-muted-foreground text-lg">{d.summary}</p>
+
+            {(primaryLink || secondaryLinks.length > 0) && (
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                {primaryLink && (
+                  <a
+                    href={primaryLink.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cosmic-button inline-flex items-center gap-2"
+                  >
+                    <primaryLink.Icon size={16} />
+                    {primaryLink.label}
+                  </a>
+                )}
+                {secondaryLinks.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-border text-foreground hover:border-primary/50 hover:text-primary transition-colors text-sm font-medium"
+                  >
+                    <link.Icon size={16} />
+                    {link.label}
+                  </a>
+                ))}
+              </div>
             )}
-            <span className="text-muted-foreground">{project.year}</span>
-          </div>
-          <h1 className="section-title text-3xl md:text-4xl">{d.title}</h1>
-          <p className="text-muted-foreground text-lg">{d.summary}</p>
-        </header>
+          </header>
 
-        <section className="space-y-6">
-          <div>
-            <h2 className="font-display font-bold text-sm uppercase tracking-wider text-primary mb-2">
-              {t.problemLabel}
-            </h2>
-            <p className="text-foreground/90 leading-relaxed">{d.problem}</p>
-          </div>
-          <div>
-            <h2 className="font-display font-bold text-sm uppercase tracking-wider text-primary mb-2">
-              {t.solutionLabel}
-            </h2>
-            <p className="text-foreground/90 leading-relaxed">{d.solution}</p>
-          </div>
-          <div>
-            <h2 className="font-display font-bold text-sm uppercase tracking-wider text-primary mb-2">
-              {t.resultLabel}
-            </h2>
-            <p className="text-foreground/90 leading-relaxed">{d.result}</p>
-          </div>
-        </section>
+          {project.video && (
+            <section>
+              <h2 className="font-display font-bold text-sm uppercase tracking-wider text-primary mb-3">
+                {t.videoLabel}
+              </h2>
+              <div className="aspect-video w-full overflow-hidden rounded-xl border border-border">
+                <iframe
+                  src={project.video}
+                  title={d.title}
+                  className="h-full w-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+            </section>
+          )}
 
-        <section>
-          <h2 className="font-display font-bold text-sm uppercase tracking-wider text-primary mb-2">
-            {t.stackLabel}
-          </h2>
-          <ul className="flex flex-wrap gap-2">
-            {project.stack.map((tech) => (
-              <li
-                key={tech}
-                className="rounded border border-border px-2.5 py-1 text-xs uppercase tracking-wider text-muted-foreground"
-              >
-                {tech}
-              </li>
+          <section className="space-y-8">
+            {STEPS.map((step, i) => (
+              <div key={step.key} className="flex gap-4">
+                <span className="shrink-0 font-display font-bold text-2xl text-primary/40">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h2 className="font-display font-bold text-sm uppercase tracking-wider text-primary mb-2">
+                    {t[step.label]}
+                  </h2>
+                  <p className="text-foreground/90 leading-relaxed">{d[step.key]}</p>
+                </div>
+              </div>
             ))}
-          </ul>
-        </section>
+          </section>
 
-        {links.length > 0 && (
           <section>
             <h2 className="font-display font-bold text-sm uppercase tracking-wider text-primary mb-2">
-              {t.linksLabel}
+              {t.stackLabel}
             </h2>
-            <div className="flex flex-wrap gap-5">
-              {links.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm text-primary hover:underline underline-offset-4"
+            <ul className="flex flex-wrap gap-2">
+              {project.stack.map((tech) => (
+                <li
+                  key={tech}
+                  className="rounded border border-border px-2.5 py-1 text-xs uppercase tracking-wider text-muted-foreground"
                 >
-                  <link.Icon size={16} />
-                  {link.label}
-                </a>
+                  {tech}
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
-        )}
+
+          {project.testimonial && (
+            <section>
+              <h2 className="font-display font-bold text-sm uppercase tracking-wider text-primary mb-3">
+                {t.testimonialLabel}
+              </h2>
+              <blockquote className="relative rounded-xl border border-border bg-card/40 p-6">
+                <Quote className="absolute top-4 right-4 text-primary/20" size={28} />
+                <p className="text-foreground/90 italic leading-relaxed">
+                  “{project.testimonial.quote}”
+                </p>
+                <footer className="mt-3 text-sm text-muted-foreground">
+                  {project.testimonial.author}
+                  {project.testimonial.role && `, ${project.testimonial.role}`}
+                </footer>
+              </blockquote>
+            </section>
+          )}
+        </div>
+
+        <nav className="max-w-5xl mx-auto px-6 mt-16 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <Link
+            to={`/projects/${prevProject.id}`}
+            className="group rounded-xl border border-border p-5 hover:border-primary/50 transition-colors"
+          >
+            <span className="flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground mb-1">
+              <ArrowLeft size={14} />
+              {t.prevProject}
+            </span>
+            <span className="font-display font-semibold group-hover:text-primary transition-colors">
+              {prevProject.i18n[language].title}
+            </span>
+          </Link>
+          <Link
+            to={`/projects/${nextProject.id}`}
+            className="group rounded-xl border border-border p-5 text-right hover:border-primary/50 transition-colors"
+          >
+            <span className="flex items-center justify-end gap-2 text-xs uppercase tracking-wider text-muted-foreground mb-1">
+              {t.nextProject}
+              <ArrowRight size={14} />
+            </span>
+            <span className="font-display font-semibold group-hover:text-primary transition-colors">
+              {nextProject.i18n[language].title}
+            </span>
+          </Link>
+        </nav>
       </main>
 
       <Footer />

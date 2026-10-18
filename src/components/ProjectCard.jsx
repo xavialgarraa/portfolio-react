@@ -1,15 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { GlassCard } from "./GlassCard";
-import VeoImg from "../assets/projects/veo.jpg";
-import KaraokeImg from "../assets/projects/karaoke.jpg";
-import ResacaImg from "../assets/projects/laresaca.jpg";
-
-const PROJECT_IMAGES = {
-  "veo-tactical-analysis": VeoImg,
-  "custom-karaoke": KaraokeImg,
-  "la-resaca-deportiva": ResacaImg,
-};
+import { PROJECT_IMAGES } from "../data/projectImages";
 
 export const ProjectCard = ({ project, language, t }) => {
   const d = project.i18n[language];
