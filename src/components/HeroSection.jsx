@@ -12,6 +12,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { translationshero } from "../translations/TranslationHero";
 import { GlassCard } from "./GlassCard";
 import { StatusCard } from "./StatusCard";
+import { projects } from "../data/projects";
 
 /* ─────────────────────────────────────────────────────────────
    1. BACKGROUNDS: Partículas, Grid técnico y palabras gigantes
@@ -117,7 +118,7 @@ const ProfileCard = () => (
       <h2 className="font-display font-bold text-lg text-foreground leading-tight">
         Xavi Algarra
       </h2>
-      <p className="font-mono text-xs text-primary mt-1">Computer Engineer</p>
+      <p className="font-mono text-xs text-primary mt-1">Data & Cloud Analyst</p>
       <p className="font-mono text-[0.65rem] text-muted-foreground mt-2">
         📍 Barcelona, ES
       </p>
@@ -126,7 +127,7 @@ const ProfileCard = () => (
 );
 
 const StackCard = () => {
-  const tech = ["Python", "YOLO", "OpenCV", "React", "Node.js", "Git"];
+  const tech = ["Databricks", "Azure", "Power BI", "Python", "SQL", "OpenCV"];
   return (
     <GlassCard className="col-span-2 p-5">
       <div className="flex items-center gap-2 font-mono text-[0.65rem] tracking-widest text-muted-foreground uppercase mb-4">
@@ -216,7 +217,7 @@ export const HeroSection = () => {
 
           {/* Skills */}
           <motion.div variants={item} className="flex flex-wrap gap-3 mb-10">
-            {["AI", "Computer Vision", "Sports Analytics", "Full Stack"].map(
+            {["Data & Cloud", "Computer Vision", "Power BI", "Databricks"].map(
               (skill) => (
                 <span
                   key={skill}
@@ -277,7 +278,7 @@ export const HeroSection = () => {
             variants={item}
             className="flex items-center gap-4 mt-10 pt-6 border-t border-white/10 font-mono text-xs tracking-widest uppercase text-muted-foreground"
           >
-            <span><b className="text-foreground text-base">3</b> Projects</span>
+            <span><b className="text-foreground text-base">{projects.length}</b> Projects</span>
             <span className="text-primary/50">·</span>
             <span>{t.tagline2}</span>
             <span className="text-primary/50">·</span>
