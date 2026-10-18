@@ -1,51 +1,46 @@
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { translationsProjects } from "../translations/TranslationProjects";
 import { useLanguage } from "../context/LanguageContext";
-import { PlayerCard } from "./PlayerCard";
+import { projects } from "../data/projects";
+import { ProjectCard } from "./ProjectCard";
 import { SplitWords } from "./SplitWords";
 
 const containerVariants = {
   hidden: {},
   visible: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
+    transition: { staggerChildren: 0.08, delayChildren: 0.1 },
   },
 };
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 40, scale: 0.95 },
+  hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,
     y: 0,
-    scale: 1,
-    transition: { duration: 0.5, ease: [0.23, 1, 0.32, 1] },
+    transition: { duration: 0.4, ease: [0.23, 1, 0.32, 1] },
   },
 };
+
+const CATEGORIES = ["data-cloud", "cv-ml", "software", "broadcast"];
 
 export const Projects = () => {
   const { language } = useLanguage();
   const t = translationsProjects[language];
   const reduce = useReducedMotion();
+  const [activeCategory, setActiveCategory] = useState("all");
 
-  // Solo una carta girada a la vez; la girada se expande a lo ancho
-  const [flippedId, setFlippedId] = useState(null);
-
-  // En móvil la expansión no cambia el tamaño: sin animaciones de layout
-  // (evita el "encogimiento" de un instante al cerrar la carta)
-  const [isDesktop, setIsDesktop] = useState(true);
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 640px)");
-    const update = () => setIsDesktop(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  const animateLayout = isDesktop && !reduce;
+  const filtered = useMemo(
+    () =>
+      activeCategory === "all"
+        ? projects
+        : projects.filter((p) => p.category === activeCategory),
+    [activeCategory]
+  );
 
   return (
     <section id="projects" className="py-24 px-6">
-      <div className="max-w-6xl mx-auto text-center space-y-12">
+      <div className="max-w-6xl mx-auto text-center space-y-10">
         <SplitWords
           className="section-title text-4xl md:text-5xl"
           segments={[
@@ -57,40 +52,55 @@ export const Projects = () => {
           {t.description}
         </p>
 
+        <div
+          className="flex flex-wrap items-center justify-center gap-2"
+          role="group"
+          aria-label={t.heading}
+        >
+          <button
+            type="button"
+            onClick={() => setActiveCategory("all")}
+            aria-pressed={activeCategory === "all"}
+            className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
+              activeCategory === "all"
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-border text-muted-foreground hover:border-primary/50"
+            }`}
+          >
+            {t.filterAll}
+          </button>
+          {CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setActiveCategory(cat)}
+              aria-pressed={activeCategory === cat}
+              className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
+                activeCategory === cat
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border text-muted-foreground hover:border-primary/50"
+              }`}
+            >
+              {t.categories[cat]}
+            </button>
+          ))}
+        </div>
+
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 gap-10 justify-items-center max-w-4xl mx-auto"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left"
           variants={reduce ? undefined : containerVariants}
           initial={reduce ? false : "hidden"}
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
         >
-          {t.items.map((proj, idx) => {
-            const flipped = flippedId === proj.monogram;
-            // La carta expandida conserva su fila: se ordena justo antes
-            // de su pareja de fila y ocupa las dos columnas
-            const order = flipped ? Math.floor(idx / 2) * 4 - 1 : idx * 2;
-            return (
-              <motion.div
-                key={proj.monogram}
-                layout={animateLayout}
-                variants={reduce ? undefined : cardVariants}
-                className={flipped ? "sm:col-span-2" : ""}
-                style={{ order }}
-              >
-                <PlayerCard
-                  proj={proj}
-                  index={idx}
-                  total={t.items.length}
-                  t={t}
-                  flipped={flipped}
-                  onFlip={() =>
-                    setFlippedId((f) => (f === proj.monogram ? null : proj.monogram))
-                  }
-                  animateLayout={animateLayout}
-                />
-              </motion.div>
-            );
-          })}
+          {filtered.map((project) => (
+            <motion.div
+              key={project.id}
+              variants={reduce ? undefined : cardVariants}
+            >
+              <ProjectCard project={project} language={language} t={t} />
+            </motion.div>
+          ))}
         </motion.div>
       </div>
     </section>

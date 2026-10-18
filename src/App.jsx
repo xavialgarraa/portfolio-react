@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Home } from "./pages/Home";
-import { AxProd } from "./pages/AxProd"; 
+import { ProjectDetail } from "./pages/ProjectDetail";
+import { AxProd } from "./pages/AxProd";
 import { NotFound } from "./pages/NotFound";
 import { LanguageProvider } from "./context/LanguageContext";
 import { LaResacaDeportiva } from "./pages/LaResacaDeportiva";
@@ -15,6 +16,7 @@ function App() {
         <Routes>
           {/* Pàgina principal */}
           <Route path="/" element={<Home />} />
+          <Route path="/projects/:id" element={<ProjectDetail />} />
 
           {/* Ruta per AxProd */}
           <Route path="/axprod" element={<AxProd />} />
