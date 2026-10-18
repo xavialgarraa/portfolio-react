@@ -1,81 +1,14 @@
-import { useEffect, useRef, useState } from "react";
-import {
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-  useReducedMotion,
-} from "framer-motion";
 import CV from "../assets/cv.pdf";
 import Foto from "../assets/xavi.jpg";
 import { translationsAboutMe } from "../translations/TranslationAboutMe";
 import { useLanguage } from "../context/LanguageContext";
 import { MotionSection } from "./MotionSection";
 import { SplitWords } from "./SplitWords";
-
-const PLAYER_STATS = [
-  { key: "CV", value: 92 },
-  { key: "ML", value: 88 },
-  { key: "WEB", value: 80 },
-  { key: "DATA", value: 85 },
-  { key: "COM", value: 90 },
-  { key: "PRES", value: 88 },
-];
-
-// Contador animado al entrar en viewport
-function CountUp({ to, duration = 1400 }) {
-  const ref = useRef(null);
-  const [val, setVal] = useState(0);
-
-  useEffect(() => {
-    const el = ref.current;
-    let raf;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        io.disconnect();
-        const t0 = performance.now();
-        const tick = (now) => {
-          const p = Math.min((now - t0) / duration, 1);
-          setVal(Math.round(to * (1 - Math.pow(1 - p, 3))));
-          if (p < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-      },
-      { threshold: 0.4 }
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, [to, duration]);
-
-  return <span ref={ref}>{val}</span>;
-}
-
-const SPRING = { stiffness: 160, damping: 18 };
+import { GlassCard } from "./GlassCard";
 
 export const AboutMe = () => {
   const { language } = useLanguage();
   const t = translationsAboutMe[language];
-  const reduce = useReducedMotion();
-
-  // Tilt magnético como las cartas de proyecto
-  const mx = useMotionValue(0.5);
-  const my = useMotionValue(0.5);
-  const rotateY = useSpring(useTransform(mx, [0, 1], [-6, 6]), SPRING);
-  const rotateX = useSpring(useTransform(my, [0, 1], [6, -6]), SPRING);
-
-  const handleMove = (e) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    mx.set((e.clientX - r.left) / r.width);
-    my.set((e.clientY - r.top) / r.height);
-  };
-  const handleLeave = () => {
-    mx.set(0.5);
-    my.set(0.5);
-  };
 
   return (
     <MotionSection id="about" className="py-24 px-4 relative">
@@ -85,81 +18,43 @@ export const AboutMe = () => {
           segments={[{ text: t.heading }]}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr] gap-12 items-center">
           <div className="space-y-6">
             <h3 className="text-2xl font-semibold">{t.subtitle}</h3>
 
             <p className="text-muted-foreground">{t.paragraph1}</p>
             <p className="text-muted-foreground">{t.paragraph2}</p>
-            <p className="text-muted-foreground">{t.paragraph3}</p>
 
-            <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-4 pt-4">
               <a href="#contact" className="cosmic-button">
                 {t.contact}
               </a>
 
               <a
                 href={CV}
-                className="px-6 py-2 rounded-full border border-primary text-primary hover:bg-primary/10 transition-colors duration-300"
+                className="px-6 py-2 rounded-full border border-primary text-primary hover:bg-primary/10 transition-colors duration-300 text-center"
               >
                 {t.downloadCV}
               </a>
             </div>
           </div>
 
-          {/* ── Carta de jugador personal ── */}
-          <div>
-            <motion.div
-              className="pc-scene mx-auto"
-              style={
-                reduce
-                  ? { width: "min(330px, 100%)" }
-                  : { rotateX, rotateY, width: "min(330px, 100%)" }
-              }
-              whileHover={
-                reduce
-                  ? undefined
-                  : {
-                      y: -12,
-                      transition: { type: "spring", stiffness: 400, damping: 20 },
-                    }
-              }
-              onMouseMove={handleMove}
-              onMouseLeave={handleLeave}
-            >
-              <div className="pc-face pc-static gold">
-                <div className="pc-skin gold">
-                <div className="pc-top">
-                  <div className="pc-idblock">
-                    <span className="pc-rating">
-                      <CountUp to={95} />
-                    </span>
-                    <span className="pc-position">ENG</span>
-                  </div>
-                  <span className="pc-collection">CAPTAIN</span>
-                </div>
-
-                <div className="pcx-photo" aria-hidden>
-                  <img src={Foto} alt="" loading="lazy" />
-                </div>
-
-                <h3 className="pc-name">Xavi Algarra</h3>
-                <p className="pcx-sub">Computer Engineer · UPF Barcelona</p>
-
-                <dl className="pc-stats">
-                  {PLAYER_STATS.map(({ key, value }) => (
-                    <div key={key} className="pc-stat">
-                      <dd className={value >= 90 ? "pc-stat-hot" : ""}>
-                        <CountUp to={value} />
-                      </dd>
-                      <dt>{key}</dt>
-                    </div>
-                  ))}
-                </dl>
-                </div>
-              </div>
-            </motion.div>
-          </div>
+          <GlassCard className="p-4 max-w-xs mx-auto">
+            <div className="aspect-[4/5] w-full overflow-hidden rounded-lg border border-white/10">
+              <img
+                src={Foto}
+                alt="Xavi Algarra"
+                loading="lazy"
+                className="h-full w-full object-cover object-top"
+              />
+            </div>
+            <h3 className="mt-4 font-display font-bold text-lg text-foreground">
+              Xavi Algarra
+            </h3>
+            <p className="font-mono text-xs text-primary mt-1">
+              {t.subtitle}
+            </p>
+          </GlassCard>
         </div>
       </div>
     </MotionSection>

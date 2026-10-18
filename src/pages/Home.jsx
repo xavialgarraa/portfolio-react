@@ -5,6 +5,7 @@ import { AboutMe } from "../components/AboutMe";
 import { Experience } from "../components/Experience";
 import { Contact } from "../components/Contact";
 import { Projects } from "../components/Projects";
+import { Stack } from "../components/Stack";
 import { Footer } from "../components/Footer";
 import { FutClipPath } from "../components/FutClipPath";
 
@@ -23,8 +24,9 @@ export function Home() {
     <main>
         <HeroSection />
         <AboutMe />
-        <Experience />
         <Projects />
+        <Experience />
+        <Stack />
         <Contact />
     </main>
 
