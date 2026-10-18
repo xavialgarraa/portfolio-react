@@ -3,8 +3,17 @@ export const translationsExperience = {
     heading: "Experiència",
     highlight: "professional",
     description:
-      "Tres trajectòries en paral·lel: programari, retransmissió esportiva i lideratge d'equips joves.",
+      "De dades i cloud a retransmissió esportiva i lideratge d'equips joves.",
     items: [
+      {
+        role: "Analyst",
+        company: "SDG Group",
+        period: "Set 2026 – actualitat",
+        duration: "Contracte indefinit",
+        description:
+          "Bootcamp inicial en dades i cloud i, després, projecte de client del sector públic amb Databricks sobre Azure i cuadros de mando en Power BI. Barcelona, model híbrid.",
+        tags: ["Databricks", "Azure", "Power BI", "SQL", "Python"],
+      },
       {
         role: "Sports Broadcaster & Graphics Operator",
         company: "Fitel Televisión",
@@ -39,8 +48,17 @@ export const translationsExperience = {
     heading: "Experiencia",
     highlight: "profesional",
     description:
-      "Tres trayectorias en paralelo: software, retransmisión deportiva y liderazgo de equipos jóvenes.",
+      "De datos y cloud a retransmisión deportiva y liderazgo de equipos jóvenes.",
     items: [
+      {
+        role: "Analyst",
+        company: "SDG Group",
+        period: "Sep 2026 – actualidad",
+        duration: "Contrato indefinido",
+        description:
+          "Bootcamp inicial en datos y cloud y, después, proyecto de cliente del sector público con Databricks sobre Azure y cuadros de mando en Power BI. Barcelona, modelo híbrido.",
+        tags: ["Databricks", "Azure", "Power BI", "SQL", "Python"],
+      },
       {
         role: "Sports Broadcaster & Graphics Operator",
         company: "Fitel Televisión",
@@ -75,8 +93,17 @@ export const translationsExperience = {
     heading: "Professional",
     highlight: "experience",
     description:
-      "Three parallel tracks: software, sports broadcasting and leading youth teams.",
+      "From data & cloud to sports broadcasting and leading youth teams.",
     items: [
+      {
+        role: "Analyst",
+        company: "SDG Group",
+        period: "Sep 2026 – present",
+        duration: "Permanent contract",
+        description:
+          "Initial data & cloud bootcamp, then a public-sector client project with Databricks on Azure and Power BI dashboards. Barcelona, hybrid.",
+        tags: ["Databricks", "Azure", "Power BI", "SQL", "Python"],
+      },
       {
         role: "Sports Broadcaster & Graphics Operator",
         company: "Fitel Televisión",
