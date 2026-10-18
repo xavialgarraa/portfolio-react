@@ -31,7 +31,7 @@ function ParticleField() {
 
     const initParticles = () => {
       pts = [];
-      const numParticles = window.innerWidth < 768 ? 15 : 35;
+      const numParticles = window.innerWidth < 768 ? 8 : 18;
       for (let i = 0; i < numParticles; i++) {
         pts.push({
           x: Math.random() * W, y: Math.random() * H,
@@ -74,22 +74,6 @@ function ParticleField() {
     />
   );
 }
-
-const BackgroundWords = () => {
-  const words = ["VISION", "DATA", "BUILD", "AI", "FOOTBALL", "DEPLOY"];
-  return (
-    <div className="absolute inset-0 z-0 overflow-hidden flex flex-wrap justify-center items-center opacity-[0.02] pointer-events-none select-none">
-      {words.map((w) => (
-        <span
-          key={w}
-          className="font-display font-bold text-[12vw] leading-none m-4 text-foreground"
-        >
-          {w}
-        </span>
-      ))}
-    </div>
-  );
-};
 
 /* ─────────────────────────────────────────────────────────────
    2. DASHBOARD (Columna derecha)
@@ -178,7 +162,6 @@ export const HeroSection = () => {
     >
       {/* Background */}
       <ParticleField />
-      <BackgroundWords />
 
       <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         {/* ── Columna izquierda: tipografía y CTAs ── */}

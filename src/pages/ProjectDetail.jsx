@@ -2,7 +2,6 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, Github, ExternalLink } from "lucide-react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
-import { StarBackground } from "../components/StarBackground";
 import { useLanguage } from "../context/LanguageContext";
 import { translationsProjects } from "../translations/TranslationProjects";
 import { getProjectById } from "../data/projects";
@@ -36,7 +35,6 @@ export const ProjectDetail = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-      <StarBackground />
       <Navbar />
 
       <main className="max-w-3xl mx-auto px-6 pt-32 pb-24 space-y-10">
