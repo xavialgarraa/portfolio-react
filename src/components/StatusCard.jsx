@@ -2,8 +2,8 @@ import { Activity } from "lucide-react";
 import { GlassCard } from "./GlassCard";
 
 const ROWS = [
-  { label: "Role", value: "CV/ML Engineer" },
-  { label: "Focus", value: "AI · Computer Vision" },
+  { label: "Role", value: "Analyst @ SDG Group" },
+  { label: "Focus", value: "Data · Cloud · CV" },
   { label: "Location", value: "Barcelona, ES" },
   { label: "Grade", value: "8.9/10 (Thesis)" },
 ];
@@ -23,7 +23,7 @@ export const StatusCard = () => (
         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
         <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
       </span>
-      AVAILABLE — SEP 2026
+      EMPLOYED — SINCE SEP 2026
     </div>
 
     <dl className="space-y-2.5 pt-3 border-t border-white/10">
