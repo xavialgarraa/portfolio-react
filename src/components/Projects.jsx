@@ -87,11 +87,11 @@ export const Projects = () => {
         </div>
 
         <motion.div
+          key={activeCategory}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left"
           variants={reduce ? undefined : containerVariants}
           initial={reduce ? false : "hidden"}
-          whileInView="visible"
-          viewport={{ once: false, margin: "-80px" }}
+          animate="visible"
         >
           {filtered.map((project) => (
             <motion.div
