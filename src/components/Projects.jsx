@@ -91,7 +91,7 @@ export const Projects = () => {
           variants={reduce ? undefined : containerVariants}
           initial={reduce ? false : "hidden"}
           whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={{ once: false, margin: "-80px" }}
         >
           {filtered.map((project) => (
             <motion.div

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Home } from "./pages/Home";
 import { ProjectDetail } from "./pages/ProjectDetail";
@@ -10,6 +11,22 @@ import { NoticiaForm } from "./pages/NoticiaForm";
 
 
 function App() {
+  // Cuando el navegador restaura la página desde el bfcache (p.ej. al
+  // volver atrás en móvil), React no vuelve a montar nada: el DOM se
+  // restaura tal cual estaba congelado. Si una sección usó
+  // whileInView/IntersectionObserver y aún no había disparado la
+  // animación al salir de la página, se queda invisible para siempre.
+  // Forzar una recarga real al restaurar desde bfcache evita ese estado.
+  useEffect(() => {
+    const handlePageShow = (e) => {
+      if (e.persisted) {
+        window.location.reload();
+      }
+    };
+    window.addEventListener("pageshow", handlePageShow);
+    return () => window.removeEventListener("pageshow", handlePageShow);
+  }, []);
+
   return (
     <LanguageProvider>
       <BrowserRouter basename="/portfolio-react">
