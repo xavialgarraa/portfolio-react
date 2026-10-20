@@ -4,18 +4,18 @@
 // ffmpeg, ~93% más ligeros a igual calidad visual) y se reproducen con
 // autoplay+loop+muted, igual que un GIF pero sin el peso de descarga.
 
-import VictorSoCategoria from "../assets/projects/victorso/categoria.png";
-import VictorSoProducto from "../assets/projects/victorso/producto.png";
-import VictorSoCarrito from "../assets/projects/victorso/carrito.png";
-import VictorSoCheckout from "../assets/projects/victorso/checkout.png";
-import VictorSoMobileHome from "../assets/projects/victorso/mobile-home.png";
-import VictorSoMobileProducto from "../assets/projects/victorso/mobile-producto.png";
+import VictorSoCategoria from "../assets/projects/victorso/categoria.jpg";
+import VictorSoProducto from "../assets/projects/victorso/producto.jpg";
+import VictorSoCarrito from "../assets/projects/victorso/carrito.jpg";
+import VictorSoCheckout from "../assets/projects/victorso/checkout.jpg";
+import VictorSoMobileHome from "../assets/projects/victorso/mobile-home.jpg";
+import VictorSoMobileProducto from "../assets/projects/victorso/mobile-producto.jpg";
 import VictorSoDemoVideo from "../assets/projects/victorso/demo-flow.mp4";
 
-import AssessoriaIncidencias from "../assets/projects/assessoria-vinas/incidencias.png";
-import AssessoriaIncidenciaDetalle from "../assets/projects/assessoria-vinas/incidencia-detalle.png";
-import AssessoriaNuevaIncidencia from "../assets/projects/assessoria-vinas/nueva-incidencia.png";
-import AssessoriaComunidad from "../assets/projects/assessoria-vinas/comunidad.png";
+import AssessoriaIncidencias from "../assets/projects/assessoria-vinas/incidencias.jpg";
+import AssessoriaIncidenciaDetalle from "../assets/projects/assessoria-vinas/incidencia-detalle.jpg";
+import AssessoriaNuevaIncidencia from "../assets/projects/assessoria-vinas/nueva-incidencia.jpg";
+import AssessoriaComunidad from "../assets/projects/assessoria-vinas/comunidad.jpg";
 import AssessoriaDemoVideo from "../assets/projects/assessoria-vinas/demo-flow.mp4";
 
 export const PROJECT_MEDIA = {

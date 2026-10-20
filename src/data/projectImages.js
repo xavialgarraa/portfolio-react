@@ -5,8 +5,8 @@
 import VeoImg from "../assets/projects/veo.jpg";
 import KaraokeImg from "../assets/projects/karaoke.jpg";
 import ResacaImg from "../assets/projects/laresaca.jpg";
-import VictorSoHome from "../assets/projects/victorso/home.png";
-import AssessoriaDashboard from "../assets/projects/assessoria-vinas/dashboard.png";
+import VictorSoHome from "../assets/projects/victorso/home.jpg";
+import AssessoriaDashboard from "../assets/projects/assessoria-vinas/dashboard.jpg";
 
 export const PROJECT_IMAGES = {
   "veo-tactical-analysis": VeoImg,
