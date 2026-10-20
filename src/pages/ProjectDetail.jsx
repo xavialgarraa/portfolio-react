@@ -121,17 +121,20 @@ export const ProjectDetail = () => {
             )}
           </header>
 
-          {(media?.gif || project.video) && (
+          {(media?.clip || project.video) && (
             <section>
               <h2 className="font-display font-bold text-sm uppercase tracking-wider text-primary mb-3">
                 {t.videoLabel}
               </h2>
-              {media?.gif ? (
+              {media?.clip ? (
                 <div className="w-full overflow-hidden rounded-xl border border-border">
-                  <img
-                    src={media.gif}
-                    alt={d.title}
-                    loading="lazy"
+                  <video
+                    src={media.clip}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
                     className="w-full h-auto"
                   />
                 </div>
