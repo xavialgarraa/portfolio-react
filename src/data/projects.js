@@ -5,7 +5,7 @@
 // category: "data-cloud" | "cv-ml" | "software" | "broadcast"
 // status:   "completed" | "in-progress"
 
-export const projects = [
+const ALL_PROJECTS = [
   {
     id: "veo-tactical-analysis",
     category: "cv-ml",
@@ -62,67 +62,38 @@ export const projects = [
     status: "in-progress",
     year: 2026,
     illustration: "dashboard",
-    stack: ["Power BI", "DAX", "Power Query (M)", "SQL", "MySQL", "Figma"],
+    stack: ["Power BI", "DAX", "Deneb (Vega)", "SQL", "Databricks"],
     links: { github: null, demo: null },
     i18n: {
       ca: {
         title: "Quadres de comandament Power BI per a l'administració pública",
-        summary:
-          "Quadres de comandament de seguiment operatiu per a un organisme públic: del model de dades al disseny final.",
-        problem:
-          "L'equip feia el seguiment d'activitat amb fulls de càlcul i extraccions manuals: cada mes calia refer-ho tot, les xifres no sempre quadraven entre fonts i no hi havia una vista comuna per a direcció i per a l'equip operatiu.",
+        summary: "Quadres de comandament a Power BI per a un client del sector públic.",
+        problem: "El client necessitava consultar els seus indicadors en informes clars i navegables.",
         solution:
-          "Model estrella a Power BI alimentat des d'una base de dades relacional, mesures DAX per als indicadors (acumulats, comparatives interanuals, % sobre objectiu), paràmetres a Power Query per no tocar res a mà entre entorns, i una capa d'interacció pròpia: marcadors, popups d'ajuda i navegació única.",
-        result:
-          "Quadres de comandament en ús per l'equip, amb dades que es refresquen soles i xifres validades contra la font abans de publicar. Treball en curs; no es mostren dades reals.",
-        process: [
-          { title: "Entendre l'indicador", text: "Parlar amb qui el fa servir: què decideix amb aquesta xifra i amb quina periodicitat." },
-          { title: "Modelar les dades", text: "Taules de fets i dimensions, relacions netes i claus validades (detecció de duplicats abans que arribin a l'informe)." },
-          { title: "Mesures DAX", text: "Indicadors acumulats, mensuals i comparatius, organitzats en carpetes i amb format coherent." },
-          { title: "Disseny i interacció", text: "Fons i capçalera a mida, paleta fixa, marcadors per canviar de vista sense pestanyes i popups d'ajuda." },
-          { title: "Validar", text: "Revisió de cada xifra contra la font, incloent-hi errates dels documents de referència." },
-        ],
+          "Model de dades, mesures DAX i disseny de pàgines a partir de requisits i mockups. Inclou un mapa a mida amb Deneb (Vega) amb quatre nivells territorials i filtratge creuat.",
+        result: "En desenvolupament.",
       },
       es: {
         title: "Cuadros de mando Power BI para la administración pública",
-        summary:
-          "Cuadros de mando de seguimiento operativo para un organismo público: del modelo de datos al diseño final.",
-        problem:
-          "El equipo hacía el seguimiento de actividad con hojas de cálculo y extracciones manuales: cada mes había que rehacerlo todo, las cifras no siempre cuadraban entre fuentes y no existía una vista común para dirección y para el equipo operativo.",
+        summary: "Cuadros de mando en Power BI para un cliente del sector público.",
+        problem: "El cliente necesitaba consultar sus indicadores en informes claros y navegables.",
         solution:
-          "Modelo en estrella en Power BI alimentado desde una base de datos relacional, medidas DAX para los indicadores (acumulados, comparativas interanuales, % sobre objetivo), parámetros en Power Query para no tocar nada a mano entre entornos, y una capa de interacción propia: marcadores, popups de ayuda y navegación unificada.",
-        result:
-          "Cuadros de mando en uso por el equipo, con datos que se refrescan solos y cifras validadas contra la fuente antes de publicar. Trabajo en curso; no se muestran datos reales.",
-        process: [
-          { title: "Entender el indicador", text: "Hablar con quien lo usa: qué decide con esa cifra y con qué periodicidad." },
-          { title: "Modelar los datos", text: "Tablas de hechos y dimensiones, relaciones limpias y claves validadas (detección de duplicados antes de que lleguen al informe)." },
-          { title: "Medidas DAX", text: "Indicadores acumulados, mensuales y comparativos, organizados en carpetas y con formato coherente." },
-          { title: "Diseño e interacción", text: "Fondo y cabecera a medida, paleta fija, marcadores para cambiar de vista sin pestañas y popups de ayuda." },
-          { title: "Validar", text: "Revisión de cada cifra contra la fuente, incluidas erratas en los documentos de referencia." },
-        ],
+          "Modelo de datos, medidas DAX y diseño de páginas a partir de requisitos y mockups. Incluye un mapa a medida con Deneb (Vega) con cuatro niveles territoriales y filtrado cruzado.",
+        result: "En desarrollo.",
       },
       en: {
         title: "Power BI dashboards for a public administration",
-        summary:
-          "Operational tracking dashboards for a public body: from the data model to the final design.",
-        problem:
-          "The team tracked activity with spreadsheets and manual extracts: everything was rebuilt every month, figures didn't always match across sources, and there was no shared view for management and the operations team.",
+        summary: "Power BI dashboards for a public-sector client.",
+        problem: "The client needed to explore their indicators through clear, navigable reports.",
         solution:
-          "Star-schema model in Power BI fed from a relational database, DAX measures for the indicators (running totals, year-over-year comparisons, % of target), Power Query parameters so nothing is edited by hand between environments, and a custom interaction layer: bookmarks, help popups and unified navigation.",
-        result:
-          "Dashboards in use by the team, with data that refreshes on its own and figures checked against the source before publishing. Work in progress; no real data is shown.",
-        process: [
-          { title: "Understand the indicator", text: "Talk to the people who use it: what do they decide with this number, and how often?" },
-          { title: "Model the data", text: "Fact and dimension tables, clean relationships and validated keys (duplicates caught before they reach the report)." },
-          { title: "DAX measures", text: "Running, monthly and comparative indicators, organised in folders with consistent formatting." },
-          { title: "Design and interaction", text: "Custom background and header, fixed palette, bookmarks to switch views without tabs, and help popups." },
-          { title: "Validate", text: "Every figure checked against the source, including typos in the reference documents." },
-        ],
+          "Data model, DAX measures and page design from requirements and mockups. Includes a custom Deneb (Vega) map with four territorial levels and cross-filtering.",
+        result: "In development.",
       },
     },
   },
   {
     id: "sdg-interactive-maps",
+    hidden: true, // sin proyecto propio por ahora; se menciona dentro del de Power BI
     category: "data-cloud",
     featured: true,
     status: "completed",
@@ -582,5 +553,8 @@ export const projects = [
     },
   },
 ];
+
+// Los proyectos con `hidden: true` no se listan ni tienen página.
+export const projects = ALL_PROJECTS.filter((p) => !p.hidden);
 
 export const getProjectById = (id) => projects.find((p) => p.id === id);
