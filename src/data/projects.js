@@ -27,9 +27,9 @@ const ALL_PROJECTS = [
         problem:
           "Els clubs de futbol amateur graven els partits amb la càmera fixa VEO, però no tenen cap manera de convertir aquest vídeo en dades tàctiques: no hi ha pressupost per a sistemes de tracking professionals ni personal tècnic especialitzat.",
         solution:
-          "Pipeline que detecta i segueix jugadors amb YOLO, fa enginyeria inversa del shader GLSL de VEO per recuperar l'homografia del camp, agrupa equips amb KMeans sobre el color de la samarreta i genera un informe tàctic en llenguatge natural amb un LLM, tot exposat en una app Streamlit.",
+          "Pipeline que detecta i segueix jugadors amb YOLO. L'enginyeria inversa del shader GLSL de VEO serveix per corregir la distorsió del vídeo (no dona l'homografia); l'homografia del camp es calibra amb marques del propi camp. Els equips es classifiquen amb histogrames de to HSV: KMeans genera els prototips de color i l'assignació usa la distància de Hellinger. Un LLM redacta l'informe tàctic en llenguatge natural, tot exposat en una app Streamlit.",
         result:
-          "Treball de Fi de Grau amb nota 8,9/10. Pipeline funcional d'extrem a extrem, pensat per a clubs de base sense recursos tècnics ni maquinari addicional.",
+          "Treball de Fi de Grau amb nota 8,9/10. Pipeline funcional d'extrem a extrem, pensat per a clubs de base sense recursos tècnics ni maquinari addicional. mAP@50 0,972 en el partit de validació i 50,7 % menys de fragmentació d'IDs.",
       },
       es: {
         title: "Análisis táctico de fútbol amateur desde la cámara VEO",
@@ -38,9 +38,9 @@ const ALL_PROJECTS = [
         problem:
           "Los clubes de fútbol amateur graban los partidos con la cámara fija VEO, pero no tienen ninguna forma de convertir ese vídeo en datos tácticos: sin presupuesto para sistemas de tracking profesionales ni personal técnico especializado.",
         solution:
-          "Pipeline que detecta y sigue jugadores con YOLO, hace ingeniería inversa del shader GLSL de VEO para recuperar la homografía del campo, agrupa equipos con KMeans sobre el color de la camiseta, y genera un informe táctico en lenguaje natural con un LLM, todo expuesto en una app Streamlit.",
+          "Pipeline que detecta y sigue jugadores con YOLO. La ingeniería inversa del shader GLSL de VEO sirve para corregir la distorsión del vídeo (no da la homografía); la homografía del campo se calibra con marcas del propio campo. Los equipos se clasifican con histogramas de tono HSV: KMeans genera los prototipos de color y la asignación usa la distancia de Hellinger. Un LLM redacta el informe táctico en lenguaje natural, todo expuesto en una app Streamlit.",
         result:
-          "Trabajo de Fin de Grado con nota 8,9/10. Pipeline funcional de extremo a extremo, pensado para clubes de base sin recursos técnicos ni hardware adicional.",
+          "Trabajo de Fin de Grado con nota 8,9/10. Pipeline funcional de extremo a extremo, pensado para clubes de base sin recursos técnicos ni hardware adicional. mAP@50 0,972 en el partido de validación y 50,7 % menos de fragmentación de IDs.",
       },
       en: {
         title: "Tactical analysis of amateur football from the VEO camera",
@@ -49,9 +49,9 @@ const ALL_PROJECTS = [
         problem:
           "Amateur football clubs record matches with the fixed VEO camera, but have no way to turn that footage into tactical data: no budget for professional tracking systems and no specialist technical staff.",
         solution:
-          "Pipeline that detects and tracks players with YOLO, reverse-engineers VEO's GLSL shader to recover the pitch homography, clusters teams with KMeans on jersey color, and generates a tactical report in natural language with an LLM, all exposed through a Streamlit app.",
+          "Pipeline that detects and tracks players with YOLO. Reverse-engineering VEO's GLSL shader is used to correct the video distortion (it does not provide the homography); the pitch homography is calibrated from pitch markings. Teams are classified with HSV hue histograms: KMeans builds the colour prototypes and assignment uses the Hellinger distance. An LLM writes the tactical report in natural language, all exposed through a Streamlit app.",
         result:
-          "Bachelor's thesis graded 8.9/10. End-to-end working pipeline, built for grassroots clubs with no technical resources or extra hardware.",
+          "Bachelor's thesis graded 8.9/10. End-to-end working pipeline, built for grassroots clubs with no technical resources or extra hardware. mAP@50 of 0.972 on the validation match and 50.7% less ID fragmentation.",
       },
     },
   },
