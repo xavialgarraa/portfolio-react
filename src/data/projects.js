@@ -434,32 +434,32 @@ const ALL_PROJECTS = [
       ca: {
         title: "Karaoke Software a mida",
         summary:
-          "Software de karaoke a mida per a un bar real, amb cua en temps real i control des del mòbil dels clients.",
+          "Projecte personal: software de karaoke amb cua en temps real i control des del mòbil dels assistents.",
         problem:
-          "Un bar necessitava gestionar les peticions de karaoke dels clients sense que l'encarregat hagués d'atendre una cua manual ni fer servir apps genèriques poc adaptades al seu flux de treball.",
+          "Les apps de karaoke genèriques obliguen a gestionar la cua a mà o no s'adapten a un local concret: calia que els assistents poguessin demanar cançons sense passar per ningú.",
         solution:
           "Aplicació de karaoke a mida amb cua en temps real via WebSockets, cerca de cançons per títol i artista, i control des del mòbil de cada client, desplegada en un droplet de DigitalOcean.",
-        result: "En ús real i continu (24/7) en el bar des de 2024.",
+        result: "Projecte personal de 2024, desplegat en un servidor propi.",
       },
       es: {
         title: "Karaoke Software a medida",
         summary:
-          "Software de karaoke a medida para un bar real, con cola en tiempo real y control desde el móvil de los clientes.",
+          "Proyecto personal: software de karaoke con cola en tiempo real y control desde el móvil de los asistentes.",
         problem:
-          "Un bar necesitaba gestionar las peticiones de karaoke de los clientes sin que el encargado tuviera que atender una cola manual ni usar apps genéricas poco adaptadas a su flujo de trabajo.",
+          "Las apps de karaoke genéricas obligan a gestionar la cola a mano o no se adaptan a un local concreto: hacía falta que los asistentes pudieran pedir canciones sin pasar por nadie.",
         solution:
           "Aplicación de karaoke a medida con cola en tiempo real vía WebSockets, búsqueda de canciones por título y artista, y control desde el móvil de cada cliente, desplegada en un droplet de DigitalOcean.",
-        result: "En uso real y continuo (24/7) en el bar desde 2024.",
+        result: "Proyecto personal de 2024, desplegado en un servidor propio.",
       },
       en: {
         title: "Custom karaoke software",
         summary:
-          "Custom-built karaoke software for a real bar, with a real-time queue and phone control for customers.",
+          "Personal project: karaoke software with a real-time queue and phone control for attendees.",
         problem:
-          "A bar needed to manage customers' karaoke requests without the manager having to run a manual queue or rely on generic apps that didn't fit their workflow.",
+          "Generic karaoke apps force you to run the queue by hand or don't fit a specific venue: attendees needed to request songs without going through anyone.",
         solution:
           "Custom karaoke app with a real-time queue over WebSockets, search by song title and artist, and phone-based control for each customer, deployed on a DigitalOcean droplet.",
-        result: "In continuous real-world use (24/7) at the bar since 2024.",
+        result: "Personal project from 2024, deployed on a server of my own.",
       },
     },
   },
