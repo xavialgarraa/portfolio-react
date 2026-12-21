@@ -2,7 +2,7 @@ export const translationsContact = {
   ca: {
     heading: "Contacta amb mi",
     intro:
-      "Si estàs interessat a col·laborar, oferir pràctiques o simplement compartir una idea, estaré encantat de llegir-te.",
+      "Si estàs interessat a col·laborar, parlar d'un projecte o simplement compartir una idea, estaré encantat de llegir-te.",
     form: {
       name: "Nom",
       namePlaceholder: "El teu nom",
@@ -20,7 +20,7 @@ export const translationsContact = {
   es: {
     heading: "Contacta conmigo",
     intro:
-      "Si estás interesado en colaborar, ofrecer prácticas o simplemente compartir una idea, estaré encantado de leerte.",
+      "Si estás interesado en colaborar, hablar de un proyecto o simplemente compartir una idea, estaré encantado de leerte.",
     form: {
       name: "Nombre",
       namePlaceholder: "Tu nombre",
@@ -38,7 +38,7 @@ export const translationsContact = {
   en: {
     heading: "Get in touch",
     intro:
-      "If you're interested in collaborating, offering internships, or just sharing an idea, I'd be happy to hear from you.",
+      "If you're interested in collaborating, discussing a project, or just sharing an idea, I'd be happy to hear from you.",
     form: {
       name: "Name",
       namePlaceholder: "Your name",
