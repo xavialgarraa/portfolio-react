@@ -5,8 +5,8 @@ import { ChevronRight, ChevronDown, Clock, FileSpreadsheet, Gauge, Mail, ServerC
 
 const T = {
   ca: {
-    laneA: "Càrregues · monis_adf.py",
-    laneB: "Infraestructura · monis_infra.py",
+    laneA: "Càrregues · script diari",
+    laneB: "Infraestructura · script setmanal",
     a: [
       ["Dl–Dv 07:30", "Tasca programada"],
       ["15 pipelines", "Última execució de cadascun"],
@@ -24,8 +24,8 @@ const T = {
     tableTitle: "Informe d'execucions (exemple)",
   },
   es: {
-    laneA: "Cargas · monis_adf.py",
-    laneB: "Infraestructura · monis_infra.py",
+    laneA: "Cargas · script diario",
+    laneB: "Infraestructura · script setmanal",
     a: [
       ["Lu–Vi 07:30", "Tarea programada"],
       ["15 pipelines", "Última ejecución de cada uno"],
@@ -43,8 +43,8 @@ const T = {
     tableTitle: "Informe de ejecuciones (ejemplo)",
   },
   en: {
-    laneA: "Loads · monis_adf.py",
-    laneB: "Infrastructure · monis_infra.py",
+    laneA: "Loads · daily script",
+    laneB: "Infrastructure · weekly script",
     a: [
       ["Mon–Fri 07:30", "Scheduled task"],
       ["15 pipelines", "Latest run of each"],

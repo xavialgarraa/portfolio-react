@@ -55,7 +55,7 @@ const svg = (body, bg) =>
 {
   const rows = [["PL_APP_A_DAILY", "OK", "#10b981"], ["PL_APP_B_DAILY", "LENTO", "#f59e0b"], ["PL_APP_C_DAILY", "ERROR", "#ef4444"], ["PL_APP_D_MONTHLY", "EN CURSO", "#38bdf8"], ["PL_APP_E_DAILY", "OK", "#10b981"], ["PL_APP_F_DAILY", "OK", "#10b981"]];
   let b = `<rect x="40" y="40" width="720" height="420" rx="14" fill="#161a22" stroke="#2a303c"/>` +
-    `<text x="68" y="84" font-family="monospace" font-size="18" fill="#34d399">monis_adf.py</text><text x="740" y="84" text-anchor="end" font-family="monospace" font-size="16" fill="#6b7280">07:30</text>` +
+    `<text x="68" y="84" font-family="monospace" font-size="18" fill="#34d399">script diario</text><text x="740" y="84" text-anchor="end" font-family="monospace" font-size="16" fill="#6b7280">07:30</text>` +
     `<line x1="68" x2="732" y1="104" y2="104" stroke="#2a303c"/>`;
   rows.forEach(([n, s, c], i) => {
     const y = 140 + i * 50;
