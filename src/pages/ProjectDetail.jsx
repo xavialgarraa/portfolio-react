@@ -7,6 +7,7 @@ import { translationsProjects } from "../translations/TranslationProjects";
 import { projects, getProjectById } from "../data/projects";
 import { PROJECT_IMAGES } from "../data/projectImages";
 import { PROJECT_MEDIA } from "../data/projectMedia";
+import { ProjectIllustration } from "../components/ProjectIllustration";
 
 const STEPS = [
   { key: "problem", label: "problemLabel" },
@@ -23,6 +24,8 @@ export const ProjectDetail = () => {
   if (!project) return <Navigate to="/" replace />;
 
   const d = project.i18n[language];
+  // El texto llega hasta donde llega la imagen/ilustración de arriba.
+  const wrapW = "max-w-5xl";
   const image = PROJECT_IMAGES[project.id];
   const media = PROJECT_MEDIA[project.id];
 
@@ -56,7 +59,7 @@ export const ProjectDetail = () => {
       <Navbar />
 
       <main className="pt-28 pb-24">
-        <div className="max-w-3xl mx-auto px-6 mb-6">
+        <div className={`${wrapW} mx-auto px-6 mb-6`}>
           <Link
             to="/#projects"
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
@@ -66,19 +69,7 @@ export const ProjectDetail = () => {
           </Link>
         </div>
 
-        {image && (
-          <div className="max-w-5xl mx-auto px-6 mb-10">
-            <div className="aspect-[16/8] w-full overflow-hidden rounded-2xl border border-border">
-              <img
-                src={image}
-                alt=""
-                className="h-full w-full object-cover"
-              />
-            </div>
-          </div>
-        )}
-
-        <div className="max-w-3xl mx-auto px-6 space-y-12">
+        <div className={`${wrapW} mx-auto px-6 space-y-12`}>
           <header className="space-y-4">
             <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-wider">
               <span className="text-primary">{t.categories[project.category]}</span>
@@ -121,6 +112,16 @@ export const ProjectDetail = () => {
             )}
           </header>
 
+          {image && !project.illustration && (
+            <div className="aspect-[16/7] w-full overflow-hidden rounded-xl border border-border">
+              <img src={image} alt="" className="h-full w-full object-cover object-top" />
+            </div>
+          )}
+
+          {project.illustration && (
+            <ProjectIllustration kind={project.illustration} language={language} />
+          )}
+
           {(media?.clip || project.video) && (
             <section>
               <h2 className="font-display font-bold text-sm uppercase tracking-wider text-primary mb-3">
@@ -157,7 +158,7 @@ export const ProjectDetail = () => {
               <h2 className="font-display font-bold text-sm uppercase tracking-wider text-primary mb-3">
                 {t.galleryLabel}
               </h2>
-              <div className="grid grid-cols-2 gap-3">
+              <div data-gallery className={`grid grid-cols-2 gap-3 ${media.gallery.length % 3 === 0 ? "md:grid-cols-3" : ""}`}>
                 {media.gallery.map((src, i) => (
                   <div
                     key={i}
@@ -178,7 +179,7 @@ export const ProjectDetail = () => {
           <section className="space-y-8">
             {STEPS.map((step, i) => (
               <div key={step.key} className="flex gap-4">
-                <span className="shrink-0 font-display font-bold text-2xl text-primary/40">
+                <span className="w-10 shrink-0 font-display font-bold text-2xl text-primary/40">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div>
@@ -190,6 +191,23 @@ export const ProjectDetail = () => {
               </div>
             ))}
           </section>
+
+          {d.process?.length > 0 && (
+            <section>
+              <h2 className="font-display font-bold text-sm uppercase tracking-wider text-primary mb-4">
+                {t.processLabel}
+              </h2>
+              <ol className="space-y-4 border-l border-border pl-5">
+                {d.process.map((step, i) => (
+                  <li key={i} className="relative">
+                    <span className="absolute -left-[27px] top-1 h-2.5 w-2.5 rounded-full bg-primary" />
+                    <p className="font-semibold">{step.title}</p>
+                    <p className="text-foreground/90 leading-relaxed">{step.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
 
           <section>
             <h2 className="font-display font-bold text-sm uppercase tracking-wider text-primary mb-2">

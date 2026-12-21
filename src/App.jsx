@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Home } from "./pages/Home";
 import { LanguageProvider } from "./context/LanguageContext";
+import { GlobalLightbox } from "./components/GlobalLightbox";
 
 // Cargadas bajo demanda: la home (ruta "/") es la entrada de la gran
 // mayoría de visitas y se prerenderiza de forma estática, así que se
@@ -41,6 +42,7 @@ function App() {
   return (
     <LanguageProvider>
       <BrowserRouter basename="/portfolio-react">
+        <GlobalLightbox />
         <Suspense fallback={<div className="min-h-screen bg-background" />}>
           <Routes>
             {/* Pàgina principal */}

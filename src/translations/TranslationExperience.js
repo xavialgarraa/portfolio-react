@@ -11,8 +11,8 @@ export const translationsExperience = {
         period: "Set 2026 – actualitat",
         duration: "Contracte indefinit",
         description:
-          "Bootcamp inicial en dades i cloud i, després, projecte de client del sector públic amb Databricks sobre Azure i cuadros de mando en Power BI. Barcelona, model híbrid.",
-        tags: ["Databricks", "Azure", "Power BI", "SQL", "Python"],
+          "Bootcamp inicial en dades i cloud i, després, projecte per a una administració pública: quadres de comandament en Power BI (DAX, Power Query), mapes interactius amb Deneb/Vega i automatització de la monitorització de càrregues a Azure amb Python i PowerShell. Barcelona, model híbrid.",
+        tags: ["Power BI", "DAX", "Azure", "SQL", "Python", "PowerShell"],
       },
       {
         role: "Sports Broadcaster & Graphics Operator",
@@ -56,8 +56,8 @@ export const translationsExperience = {
         period: "Sep 2026 – actualidad",
         duration: "Contrato indefinido",
         description:
-          "Bootcamp inicial en datos y cloud y, después, proyecto de cliente del sector público con Databricks sobre Azure y cuadros de mando en Power BI. Barcelona, modelo híbrido.",
-        tags: ["Databricks", "Azure", "Power BI", "SQL", "Python"],
+          "Bootcamp inicial en datos y cloud y, después, proyecto para una administración pública: cuadros de mando en Power BI (DAX, Power Query), mapas interactivos con Deneb/Vega y automatización de la monitorización de cargas en Azure con Python y PowerShell. Barcelona, modelo híbrido.",
+        tags: ["Power BI", "DAX", "Azure", "SQL", "Python", "PowerShell"],
       },
       {
         role: "Sports Broadcaster & Graphics Operator",
@@ -101,8 +101,8 @@ export const translationsExperience = {
         period: "Sep 2026 – present",
         duration: "Permanent contract",
         description:
-          "Initial data & cloud bootcamp, then a public-sector client project with Databricks on Azure and Power BI dashboards. Barcelona, hybrid.",
-        tags: ["Databricks", "Azure", "Power BI", "SQL", "Python"],
+          "Initial data & cloud bootcamp, then a public-administration project: Power BI dashboards (DAX, Power Query), interactive maps with Deneb/Vega and automated monitoring of Azure data loads with Python and PowerShell. Barcelona, hybrid.",
+        tags: ["Power BI", "DAX", "Azure", "SQL", "Python", "PowerShell"],
       },
       {
         role: "Sports Broadcaster & Graphics Operator",

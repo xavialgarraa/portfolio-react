@@ -337,3 +337,18 @@
   box-shadow: 0 0 10px 5px rgba(255, 255, 255, 0.3);
 }
 
+/* Ilustraciones a pantalla completa (botón de ampliar) */
+.figure-fs:fullscreen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 0;
+  border: 0;
+  background: #0b0d12;
+  overflow: auto;
+}
+.figure-fs:fullscreen iframe {
+  flex: 1;
+  aspect-ratio: auto;
+  min-height: 0;
+}

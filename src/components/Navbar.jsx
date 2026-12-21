@@ -45,12 +45,12 @@ export const Navbar = () => {
   const t = translations[language];
 
   const navItems = [
-    { name: t.home, href: "#hero" },
-    { name: t.about, href: "#about" },
-    { name: t.projects, href: "#projects" },
-    { name: t.experience, href: "#experience" },
-    { name: t.stack, href: "#stack" },
-    { name: t.contact, href: "#contact" },
+    { name: t.home, href: `${import.meta.env.BASE_URL}#hero` },
+    { name: t.about, href: `${import.meta.env.BASE_URL}#about` },
+    { name: t.projects, href: `${import.meta.env.BASE_URL}#projects` },
+    { name: t.experience, href: `${import.meta.env.BASE_URL}#experience` },
+    { name: t.stack, href: `${import.meta.env.BASE_URL}#stack` },
+    { name: t.contact, href: `${import.meta.env.BASE_URL}#contact` },
   ];
 
   const handleLangChange = (e) => {

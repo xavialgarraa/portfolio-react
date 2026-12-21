@@ -7,6 +7,11 @@ import KaraokeImg from "../assets/projects/karaoke.jpg";
 import ResacaImg from "../assets/projects/laresaca.jpg";
 import VictorSoHome from "../assets/projects/victorso/home.jpg";
 import AssessoriaDashboard from "../assets/projects/assessoria-vinas/dashboard.jpg";
+import PalcoImg from "../assets/projects/palco.jpg";
+import SdgDashboardCover from "../assets/projects/sdg/dashboard-cover.svg";
+import SdgMapCover from "../assets/projects/sdg/map-cover.svg";
+import UpfCover from "../assets/projects/sdg/upf-cover.svg";
+import SdgMonitoringCover from "../assets/projects/sdg/monitoring-cover.svg";
 
 export const PROJECT_IMAGES = {
   "veo-tactical-analysis": VeoImg,
@@ -14,4 +19,9 @@ export const PROJECT_IMAGES = {
   "la-resaca-deportiva": ResacaImg,
   "victorso-shopify-storefront": VictorSoHome,
   "assessoria-vinas-management": AssessoriaDashboard,
+  "el-palco-ppv": PalcoImg,
+  "sdg-powerbi-dashboards": SdgDashboardCover,
+  "sdg-interactive-maps": SdgMapCover,
+  "sdg-azure-monitoring": SdgMonitoringCover,
+  "upf-university-projects": UpfCover,
 };
