@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Borradores del generador de CV (los CV publicados viven en src/assets)
+scripts/cv/

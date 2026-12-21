@@ -4,7 +4,7 @@
 //
 //   node scripts/build-cv.mjs
 //
-// Salida: src/assets/cv-ca.pdf, cv-es.pdf, cv-en.pdf (y los .html en scripts/cv/).
+// Salida: scripts/cv/cv-{ca,es,en}.html y .pdf (borrador; no toca src/assets).
 
 import fs from "node:fs";
 import path from "node:path";
@@ -12,7 +12,9 @@ import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 
 const OUT_HTML = "scripts/cv";
-const OUT_PDF = "src/assets";
+// Los CV publicados en src/assets se mantienen a mano; este script ya NO los
+// sobrescribe: deja sus PDF en scripts/cv/ solo como borrador.
+const OUT_PDF = "scripts/cv";
 
 const CONTACT = {
   name: "Xavi Algarra Pérez",
@@ -72,7 +74,7 @@ const L = {
     proj: [
       ["Internal management platform — Assessoria Viñas (real client, in production)", "React, TypeScript, Node.js, Prisma, PostgreSQL. Syncs with the client's ERP through its API (incremental, never deletes), role-based access, incident tracking, Word minutes generation, Google Drive / Outlook integration. Used daily by the team."],
       ["Shopify Hydrogen store and distributor sync — Víctor SO (real client)", "Headless store with stock and price sync by EAN from the ERP, an FTP/API supplier feed and a nightly Cloudflare Worker; price alerts by email and full audit history."],
-      ["Tactical analysis of amateur football from VEO footage (Bachelor's thesis, 8.9/10)", "Python, YOLO, OpenCV, scikit-learn, Streamlit. Player tracking, pitch homography recovered by reverse-engineering VEO's GLSL shader, KMeans team clustering and LLM-written tactical reports. github.com/xavialgarraa/analisis_veocam"],
+      ["Tactical analysis of amateur football from VEO footage (Bachelor's thesis, 8.9/10)", "Python, YOLO, OpenCV, scikit-learn, Streamlit. Player tracking, video distortion corrected by reverse-engineering VEO's GLSL shader, pitch homography calibrated from pitch markings, team classification with HSV hue histograms (KMeans prototypes, Hellinger distance) and LLM-written tactical reports. github.com/xavialgarraa/analisis_veocam"],
       ["El Palco — pay-per-view platform for live events (in progress)", "Next.js, Stripe, Supabase, Cloudflare Stream. Ticket sales, signed live streams and real-time chat."],
     ],
     edu: [["B.Sc. Computer Engineering — Universitat Pompeu Fabra, Barcelona", "2022 – 2026", "Thesis in computer vision: 8.9/10"]],
@@ -128,7 +130,7 @@ const L = {
     proj: [
       ["Plataforma de gestión interna — Assessoria Viñas (cliente real, en producción)", "React, TypeScript, Node.js, Prisma, PostgreSQL. Se sincroniza con el ERP del cliente por API (incremental, nunca borra), acceso por roles, seguimiento de incidencias, generación de actas en Word e integración con Google Drive y Outlook. Uso diario del equipo."],
       ["Tienda Shopify Hydrogen y sincronización con distribuidores — Víctor SO (cliente real)", "Tienda headless con sincronización de stock y precio por EAN desde el ERP, un feed de proveedor por FTP/API y un Cloudflare Worker nocturno; avisos de precio por correo e historial de auditoría."],
-      ["Análisis táctico de fútbol amateur con cámara VEO (TFG, 8,9/10)", "Python, YOLO, OpenCV, scikit-learn, Streamlit. Seguimiento de jugadores, homografía del campo recuperada con ingeniería inversa del shader GLSL de VEO, agrupación de equipos con KMeans e informes tácticos generados con LLM. github.com/xavialgarraa/analisis_veocam"],
+      ["Análisis táctico de fútbol amateur con cámara VEO (TFG, 8,9/10)", "Python, YOLO, OpenCV, scikit-learn, Streamlit. Seguimiento de jugadores, distorsión del vídeo corregida con ingeniería inversa del shader GLSL de VEO, homografía calibrada con marcas del campo, clasificación de equipos con histogramas de tono HSV (prototipos con KMeans, distancia de Hellinger) e informes tácticos generados con LLM. github.com/xavialgarraa/analisis_veocam"],
       ["El Palco — plataforma pay-per-view para eventos en directo (en curso)", "Next.js, Stripe, Supabase, Cloudflare Stream. Venta de entradas, directos con URLs firmadas y chat en tiempo real."],
     ],
     edu: [["Grado en Ingeniería Informática — Universitat Pompeu Fabra, Barcelona", "2022 – 2026", "TFG en visión por computador: 8,9/10"]],
@@ -184,7 +186,7 @@ const L = {
     proj: [
       ["Plataforma de gestió interna — Assessoria Viñas (client real, en producció)", "React, TypeScript, Node.js, Prisma, PostgreSQL. Se sincronitza amb l'ERP del client per API (incremental, mai esborra), accés per rols, seguiment d'incidències, generació d'actes en Word i integració amb Google Drive i Outlook. Ús diari de l'equip."],
       ["Botiga Shopify Hydrogen i sincronització amb distribuïdors — Víctor SO (client real)", "Botiga headless amb sincronització d'estoc i preu per EAN des de l'ERP, un feed de proveïdor per FTP/API i un Cloudflare Worker nocturn; avisos de preu per correu i historial d'auditoria."],
-      ["Anàlisi tàctica de futbol amateur amb càmera VEO (TFG, 8,9/10)", "Python, YOLO, OpenCV, scikit-learn, Streamlit. Seguiment de jugadors, homografia del camp recuperada amb enginyeria inversa del shader GLSL de VEO, agrupació d'equips amb KMeans i informes tàctics generats amb LLM. github.com/xavialgarraa/analisis_veocam"],
+      ["Anàlisi tàctica de futbol amateur amb càmera VEO (TFG, 8,9/10)", "Python, YOLO, OpenCV, scikit-learn, Streamlit. Seguiment de jugadors, distorsió del vídeo corregida amb enginyeria inversa del shader GLSL de VEO, homografia calibrada amb marques del camp, classificació d'equips amb histogrames de to HSV (prototips amb KMeans, distància de Hellinger) i informes tàctics generats amb LLM. github.com/xavialgarraa/analisis_veocam"],
       ["El Palco — plataforma pay-per-view per a esdeveniments en directe (en curs)", "Next.js, Stripe, Supabase, Cloudflare Stream. Venda d'entrades, directes amb URLs signades i xat en temps real."],
     ],
     edu: [["Grau en Enginyeria Informàtica — Universitat Pompeu Fabra, Barcelona", "2022 – 2026", "TFG en visió per computador: 8,9/10"]],
