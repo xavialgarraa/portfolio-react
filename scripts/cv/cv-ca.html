@@ -1,0 +1,44 @@
+<!doctype html><html lang="ca"><head><meta charset="utf-8"><title>Xavi Algarra Pérez - CV</title><style>
+@page { size: A4; margin: 9.5mm 13mm; }
+* { box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 9pt; line-height: 1.28; color: #111; margin: 0; }
+h1 { font-size: 21pt; margin: 0; letter-spacing: -.2px; }
+.title { font-size: 11.5pt; color: #333; margin: 1px 0 3px; }
+.contact { font-size: 8.8pt; color: #333; }
+h2 { font-size: 9.6pt; text-transform: uppercase; letter-spacing: .07em; border-bottom: 1px solid #111; padding-bottom: 1.5px; margin: 8px 0 3px; }
+.row { display: flex; justify-content: space-between; gap: 12px; margin-top: 5px; }
+.row b { font-weight: 700; }
+.row .when { white-space: nowrap; color: #222; }
+.org { font-weight: 400; color: #222; }
+ul { margin: 1px 0 0; padding-left: 15px; }
+li { margin: .7px 0; }
+p { margin: 1.5px 0; }
+.skills p { display: grid; grid-template-columns: 138px 1fr; gap: 0 6px; }
+.small { color: #333; }
+</style></head><body>
+<h1>Xavi Algarra Pérez</h1>
+<div class="title">Analista de Dades i Automatització</div>
+<div class="contact">Barcelona, Espanya · +34 627 503 320 · xavialgarraperez@gmail.com · linkedin.com/in/xavialgarra · github.com/xavialgarraa · xavialgarraa.github.io/portfolio-react</div>
+
+<h2>Perfil</h2>
+<p>Enginyer Informàtic (UPF, 2026) que treballa com a Analyst de dades i cloud per a una administració pública: quadres de comandament a Power BI, mapes interactius i monitorització automatitzada de càrregues a Azure. També dissenyo i mantinc productes full-stack per a clients reals, i vaig passar quatre anys fent retransmissions de futbol en directe, així que estic acostumat a explicar dades amb claredat i a treballar sota pressió. Busco un lloc de dades, BI o automatització a Barcelona o en remot.</p>
+
+<h2>Competències clau</h2>
+<div class="skills"><p><b>Dades i BI:</b> Power BI, DAX, Power Query (M), SQL, MySQL, Deneb / Vega, Excel</p><p><b>Cloud i automatització:</b> Azure Data Factory, Azure CLI, ARM, Python, PowerShell, Cloudflare Workers, Git</p><p><b>Desenvolupament:</b> Python, TypeScript, JavaScript, React, Node.js, PostgreSQL, C++, Java</p><p><b>Machine learning i visió:</b> YOLO, OpenCV, scikit-learn</p></div>
+
+<h2>Experiència</h2>
+<div class="row"><span><b>Analyst</b>, <span class="org">SDG Group — Barcelona (híbrid)</span></span><span class="when">Set 2026 – Actualitat</span></div>
+<ul><li>Construeixo quadres de comandament a Power BI per a una administració pública: models en estrella, mesures DAX (acumulats, interanual, % sobre objectiu), paràmetres de Power Query, marcadors i ajuda integrada a l'informe.</li><li>Vaig crear mapes coroplètics interactius (Deneb / Vega, TopoJSON) amb quatre nivells de zoom que filtren tot l'informe, i vaig documentar la configuració perquè l'equip els reutilitzi.</li><li>Vaig automatitzar la revisió diària de 15 pipelines d'Azure Data Factory i la seva infraestructura (Python, Azure CLI, ARM): classifica les execucions respecte a la durada habitual, omple el registre d'incidències i envia un resum per correu. Programada de dilluns a divendres, només lectura i amb instal·lador d'un clic.</li><li>Valido les xifres contra les bases de dades d'origen (MySQL / SQL) i detecto claus duplicades abans que arribin als informes.</li></ul><div class="row"><span><b>Pràctiques de Suport IT</b>, <span class="org">CPNL</span></span><span class="when">Set 2025 – Feb 2026</span></div>
+<ul><li>Gestió d'identitats i dispositius a Microsoft Entra ID i resolució d'incidències a GLPI.</li><li>Automatització del desplegament d'equips i impressores amb PowerShell, millorant l'eficiència operativa.</li></ul><div class="row"><span><b>Narrador esportiu i operador de grafismes</b>, <span class="org">Fitel Televisió</span></span><span class="when">Mar 2021 – Feb 2025</span></div>
+<ul><li>Quatre temporades de retransmissions de futbol en directe: comentari, grafismes en temps real (OBS, Uno Overlays) i edició de vídeo (Adobe Premiere Pro).</li></ul><div class="row"><span><b>Monitor de lleure</b>, <span class="org">Casals d'estiu</span></span><span class="when">Estius 2023 – Actualitat</span></div>
+<ul><li>Coordinació de grups d'infants: treball en equip, improvisació i lideratge.</li></ul>
+
+<h2>Projectes destacats</h2>
+<div class="row"><b>Plataforma de gestió interna — Assessoria Viñas (client real, en producció)</b></div><p class="small">React, TypeScript, Node.js, Prisma, PostgreSQL. Se sincronitza amb l'ERP del client per API (incremental, mai esborra), accés per rols, seguiment d'incidències, generació d'actes en Word i integració amb Google Drive i Outlook. Ús diari de l'equip.</p><div class="row"><b>Botiga Shopify Hydrogen i sincronització amb distribuïdors — Víctor SO (client real)</b></div><p class="small">Botiga headless amb sincronització d'estoc i preu per EAN des de l'ERP, un feed de proveïdor per FTP/API i un Cloudflare Worker nocturn; avisos de preu per correu i historial d'auditoria.</p><div class="row"><b>Anàlisi tàctica de futbol amateur amb càmera VEO (TFG, 8,9/10)</b></div><p class="small">Python, YOLO, OpenCV, scikit-learn, Streamlit. Seguiment de jugadors, homografia del camp recuperada amb enginyeria inversa del shader GLSL de VEO, agrupació d'equips amb KMeans i informes tàctics generats amb LLM. github.com/xavialgarraa/analisis_veocam</p><div class="row"><b>El Palco — plataforma pay-per-view per a esdeveniments en directe (en curs)</b></div><p class="small">Next.js, Stripe, Supabase, Cloudflare Stream. Venda d'entrades, directes amb URLs signades i xat en temps real.</p>
+
+<h2>Formació</h2>
+<div class="row"><b>Grau en Enginyeria Informàtica — Universitat Pompeu Fabra, Barcelona</b><span class="when">2022 – 2026</span></div><p class="small">TFG en visió per computador: 8,9/10</p>
+
+<h2>Idiomes</h2>
+<p>Català (natiu) · Castellà (natiu) · Anglès (intermedi)</p>
+</body></html>

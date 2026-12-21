@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Xavi Algarra Pérez - CV</title><style>
+@page { size: A4; margin: 9.5mm 13mm; }
+* { box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 9pt; line-height: 1.28; color: #111; margin: 0; }
+h1 { font-size: 21pt; margin: 0; letter-spacing: -.2px; }
+.title { font-size: 11.5pt; color: #333; margin: 1px 0 3px; }
+.contact { font-size: 8.8pt; color: #333; }
+h2 { font-size: 9.6pt; text-transform: uppercase; letter-spacing: .07em; border-bottom: 1px solid #111; padding-bottom: 1.5px; margin: 8px 0 3px; }
+.row { display: flex; justify-content: space-between; gap: 12px; margin-top: 5px; }
+.row b { font-weight: 700; }
+.row .when { white-space: nowrap; color: #222; }
+.org { font-weight: 400; color: #222; }
+ul { margin: 1px 0 0; padding-left: 15px; }
+li { margin: .7px 0; }
+p { margin: 1.5px 0; }
+.skills p { display: grid; grid-template-columns: 138px 1fr; gap: 0 6px; }
+.small { color: #333; }
+</style></head><body>
+<h1>Xavi Algarra Pérez</h1>
+<div class="title">Data &amp; Automation Analyst</div>
+<div class="contact">Barcelona, Spain · +34 627 503 320 · xavialgarraperez@gmail.com · linkedin.com/in/xavialgarra · github.com/xavialgarraa · xavialgarraa.github.io/portfolio-react</div>
+
+<h2>Profile</h2>
+<p>Computer Engineer (UPF, 2026) working as a Data &amp; Cloud Analyst for a public administration: Power BI dashboards, interactive maps and automated monitoring of Azure data loads. I also design and run full-stack products for real clients, and I spent four years producing live football broadcasts, so I am used to explaining data clearly and working under pressure. Looking for a data, BI or automation role in Barcelona or remote.</p>
+
+<h2>Core skills</h2>
+<div class="skills"><p><b>Data &amp; BI:</b> Power BI, DAX, Power Query (M), SQL, MySQL, Deneb / Vega, Excel</p><p><b>Cloud &amp; automation:</b> Azure Data Factory, Azure CLI, ARM, Python, PowerShell, Cloudflare Workers, Git</p><p><b>Development:</b> Python, TypeScript, JavaScript, React, Node.js, PostgreSQL, C++, Java</p><p><b>Machine learning &amp; vision:</b> YOLO, OpenCV, scikit-learn</p></div>
+
+<h2>Experience</h2>
+<div class="row"><span><b>Analyst</b>, <span class="org">SDG Group — Barcelona (hybrid)</span></span><span class="when">Sep 2026 – Present</span></div>
+<ul><li>Build Power BI dashboards for a public administration: star-schema models, DAX measures (running totals, year-over-year, % of target), Power Query parameters, bookmarks and in-report help.</li><li>Created interactive choropleth maps (Deneb / Vega, TopoJSON) with four zoom levels that cross-filter the whole report, and documented the setup so the team can reuse them.</li><li>Automated the daily check of 15 Azure Data Factory pipelines and their infrastructure (Python, Azure CLI, ARM): it classifies runs against their usual duration, fills the incident log and emails a summary. Scheduled Monday to Friday, read-only, with a one-click installer.</li><li>Validate figures against source databases (MySQL / SQL) and catch duplicate keys before they reach the reports.</li></ul><div class="row"><span><b>IT Support Engineering Intern</b>, <span class="org">CPNL</span></span><span class="when">Sep 2025 – Feb 2026</span></div>
+<ul><li>Managed identities and devices in Microsoft Entra ID and resolved incidents in GLPI.</li><li>Automated workstation and printer deployment with PowerShell, improving operational efficiency.</li></ul><div class="row"><span><b>Sports Broadcaster &amp; Graphics Operator</b>, <span class="org">Fitel Televisión</span></span><span class="when">Mar 2021 – Feb 2025</span></div>
+<ul><li>Four seasons of live football broadcasts: commentary, real-time graphics (OBS, Uno Overlays) and video editing (Adobe Premiere Pro).</li></ul><div class="row"><span><b>Summer Camp Youth Leader</b>, <span class="org">Casals d'estiu</span></span><span class="when">Summers 2023 – Present</span></div>
+<ul><li>Coordinated groups of children: teamwork, improvisation and leadership.</li></ul>
+
+<h2>Selected projects</h2>
+<div class="row"><b>Internal management platform — Assessoria Viñas (real client, in production)</b></div><p class="small">React, TypeScript, Node.js, Prisma, PostgreSQL. Syncs with the client's ERP through its API (incremental, never deletes), role-based access, incident tracking, Word minutes generation, Google Drive / Outlook integration. Used daily by the team.</p><div class="row"><b>Shopify Hydrogen store and distributor sync — Víctor SO (real client)</b></div><p class="small">Headless store with stock and price sync by EAN from the ERP, an FTP/API supplier feed and a nightly Cloudflare Worker; price alerts by email and full audit history.</p><div class="row"><b>Tactical analysis of amateur football from VEO footage (Bachelor's thesis, 8.9/10)</b></div><p class="small">Python, YOLO, OpenCV, scikit-learn, Streamlit. Player tracking, pitch homography recovered by reverse-engineering VEO's GLSL shader, KMeans team clustering and LLM-written tactical reports. github.com/xavialgarraa/analisis_veocam</p><div class="row"><b>El Palco — pay-per-view platform for live events (in progress)</b></div><p class="small">Next.js, Stripe, Supabase, Cloudflare Stream. Ticket sales, signed live streams and real-time chat.</p>
+
+<h2>Education</h2>
+<div class="row"><b>B.Sc. Computer Engineering — Universitat Pompeu Fabra, Barcelona</b><span class="when">2022 – 2026</span></div><p class="small">Thesis in computer vision: 8.9/10</p>
+
+<h2>Languages</h2>
+<p>Catalan (native) · Spanish (native) · English (intermediate)</p>
+</body></html>

@@ -6,7 +6,11 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { ArrowDown, Github, Linkedin, Download, Cpu, Globe } from "lucide-react";
-import CV from "../assets/cv.pdf";
+import CV_CA from "../assets/cv-ca.pdf";
+import CV_ES from "../assets/cv-es.pdf";
+import CV_EN from "../assets/cv-en.pdf";
+
+const CV_BY_LANG = { ca: CV_CA, es: CV_ES, en: CV_EN };
 import ProfilePhoto from "../assets/orla.jpg";
 import { useLanguage } from "../context/LanguageContext";
 import { translationshero } from "../translations/TranslationHero";
@@ -227,7 +231,7 @@ export const HeroSection = () => {
             </a>
 
             <a
-              href={CV}
+              href={CV_BY_LANG[language] || CV_EN}
               download
               className="inline-flex items-center gap-2 px-6 py-4 border border-white/10 hover:border-primary/50 hover:bg-primary/5 rounded-lg font-mono text-xs tracking-widest uppercase text-foreground transition-all"
             >

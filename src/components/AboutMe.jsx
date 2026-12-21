@@ -1,4 +1,8 @@
-import CV from "../assets/cv.pdf";
+import CV_CA from "../assets/cv-ca.pdf";
+import CV_ES from "../assets/cv-es.pdf";
+import CV_EN from "../assets/cv-en.pdf";
+
+const CV_BY_LANG = { ca: CV_CA, es: CV_ES, en: CV_EN };
 import Foto from "../assets/xavi.jpg";
 import { translationsAboutMe } from "../translations/TranslationAboutMe";
 import { useLanguage } from "../context/LanguageContext";
@@ -31,7 +35,7 @@ export const AboutMe = () => {
               </a>
 
               <a
-                href={CV}
+                href={CV_BY_LANG[language] || CV_EN}
                 className="px-6 py-2 rounded-full border border-primary text-primary hover:bg-primary/10 transition-colors duration-300 text-center"
               >
                 {t.downloadCV}
