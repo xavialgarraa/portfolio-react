@@ -298,60 +298,61 @@ const ALL_PROJECTS = [
     featured: true,
     status: "completed",
     year: 2026,
-    stack: ["Shopify Hydrogen", "React Router", "TypeScript", "Oxygen", "Cloudflare Workers", "Firebase Auth", "StelOrder API", "Resend"],
+    stack: ["Shopify Hydrogen", "React Router", "TypeScript", "Oxygen", "Cloudflare Workers", "Firebase Auth", "StelOrder API"],
+    // La tienda pasará de victorso.es a victorso.com; de momento el enlace es el .es.
     links: { github: null, demo: null, website: "https://www.victorso.es" },
     i18n: {
       ca: {
         title: "Botiga Shopify Hydrogen i connexions amb distribuïdors per a Víctor SO",
         summary:
-          "Botiga headless per a un retailer d'equips DJ i àudio professional, amb sincronització automàtica d'estoc amb l'ERP i els proveïdors.",
+          "Botiga headless per a un retailer d'equips DJ i àudio professional, amb l'estoc actualitzat cada dia des d'un proveïdor i vigilància de preus d'altres distribuïdors.",
         problem:
-          "La botiga anterior corria en una plataforma antiga sense connexió amb l'ERP (StelOrder): l'estoc i el catàleg es mantenien a mà en dos llocs, i els preus dels distribuïdors canviaven sense que ningú se n'assabentés a temps.",
+          "La botiga anterior corria en una plataforma antiga sense connexió amb l'ERP (StelOrder): l'estoc i el catàleg es mantenien a mà en dos llocs.",
         solution:
-          "Storefront headless amb Shopify Hydrogen desplegat a Oxygen. Un tauler intern (Firebase Auth amb llista blanca) per sincronitzar proveïdors: feed de Walkasse, fitxers FTP de Zentralmedia i Midwich, i espill d'estoc amb StelOrder, creuant sempre per EAN contra tot el catàleg. Tasca nocturna en un Cloudflare Worker (Oxygen no admet cron). Regles de seguretat: l'estoc s'aplica sol, però el preu mai; cada canvi sospitós queda pendent de confirmar i tot es registra a l'historial.",
+          "Storefront headless amb Shopify Hydrogen desplegat a Oxygen i un tauler intern d'accés restringit (Firebase Auth). Cada nit s'actualitza l'estoc des d'un proveïdor (Walkasse) i des de l'ERP StelOrder, que a més crea en esborrany els productes nous marcats per a la web. Els distribuïdors Zentralmedia i Midwich només es vigilen: avisen si el seu preu ja no coincideix amb el de la botiga. El preu mai s'aplica sol: cada canvi queda pendent de confirmació manual i tot es registra en un historial. La tasca nocturna corre en un Cloudflare Worker (Oxygen no admet cron).",
         result:
-          "Botiga en producció a victorso.es amb catàleg migrat i estoc sincronitzat cada nit; els avisos de preu arriben per correu abans que ningú entri al tauler. En procés de trasllat al domini històric per conservar el SEO.",
+          "Botiga en producció a victorso.es, amb el catàleg migrat i l'estoc actualitzat cada dia. Es traslladarà al domini victorso.com.",
         process: [
-          { title: "Entrada de dades", text: "Connectors per proveïdor: API/feed (Walkasse), FTP (Zentralmedia, Midwich) i ERP (StelOrder)." },
+          { title: "Entrada de dades", text: "Un feed de proveïdor (Walkasse) i l'ERP (StelOrder) per actualitzar l'estoc; feeds FTP (Zentralmedia, Midwich) només per vigilar preus." },
           { title: "Dry-run", text: "Cada sincronització es pot previsualitzar: què canviaria, abans d'aplicar res." },
           { title: "Regles", text: "Estoc automàtic; preu sempre manual; preus fora de rang (menys d'1/3 o més del triple) marcats com a sospitosos." },
-          { title: "Automatitzar", text: "Cloudflare Worker cada nit; vigilància de preu amb avís per correu." },
+          { title: "Automatitzar", text: "Cloudflare Worker cada nit que llança la sincronització." },
           { title: "Auditar", text: "Historial amb qui o què ha llançat cada sincronització, comptadors i errors." },
         ],
       },
       es: {
         title: "Tienda Shopify Hydrogen y conexiones con distribuidores para Víctor SO",
         summary:
-          "Tienda headless para un retailer de equipos DJ y audio profesional, con sincronización automática de stock con el ERP y los proveedores.",
+          "Tienda headless para un retailer de equipos DJ y audio profesional, con el stock actualizado a diario desde un proveedor y vigilancia de precios de otros distribuidores.",
         problem:
-          "La tienda anterior corría en una plataforma antigua sin conexión con el ERP (StelOrder): el stock y el catálogo se mantenían a mano en dos sitios, y los precios de los distribuidores cambiaban sin que nadie se enterara a tiempo.",
+          "La tienda anterior corría en una plataforma antigua sin conexión con el ERP (StelOrder): el stock y el catálogo se mantenían a mano en dos sitios.",
         solution:
-          "Storefront headless con Shopify Hydrogen desplegado en Oxygen. Un panel interno (Firebase Auth con lista blanca) para sincronizar proveedores: feed de Walkasse, ficheros FTP de Zentralmedia y Midwich, y espejo de stock con StelOrder, cruzando siempre por EAN contra todo el catálogo. Tarea nocturna en un Cloudflare Worker (Oxygen no admite cron). Reglas de seguridad: el stock se aplica solo, pero el precio nunca; cada cambio sospechoso queda pendiente de confirmar y todo se registra en un historial.",
+          "Storefront headless con Shopify Hydrogen desplegado en Oxygen y un panel interno de acceso restringido (Firebase Auth). Cada noche se actualiza el stock desde un proveedor (Walkasse) y desde el ERP StelOrder, que además crea en borrador los productos nuevos marcados para la web. Los distribuidores Zentralmedia y Midwich solo se vigilan: avisan si su precio ya no coincide con el de la tienda. El precio nunca se aplica solo: cada cambio queda pendiente de confirmación manual y todo se registra en un historial. La tarea nocturna corre en un Cloudflare Worker (Oxygen no admite cron).",
         result:
-          "Tienda en producción en victorso.es con catálogo migrado y stock sincronizado cada noche; los avisos de precio llegan por correo antes de que nadie entre al panel. En proceso de traslado al dominio histórico para conservar el SEO.",
+          "Tienda en producción en victorso.es, con el catálogo migrado y el stock actualizado a diario. Se trasladará al dominio victorso.com.",
         process: [
-          { title: "Entrada de datos", text: "Conectores por proveedor: API/feed (Walkasse), FTP (Zentralmedia, Midwich) y ERP (StelOrder)." },
+          { title: "Entrada de datos", text: "Un feed de proveedor (Walkasse) y el ERP (StelOrder) para actualizar el stock; feeds FTP (Zentralmedia, Midwich) solo para vigilar precios." },
           { title: "Dry-run", text: "Cada sincronización se puede previsualizar: qué cambiaría, antes de aplicar nada." },
           { title: "Reglas", text: "Stock automático; precio siempre manual; precios fuera de rango (menos de 1/3 o más del triple) marcados como sospechosos." },
-          { title: "Automatizar", text: "Cloudflare Worker cada noche; vigilancia de precio con aviso por correo." },
+          { title: "Automatizar", text: "Cloudflare Worker cada noche que lanza la sincronización." },
           { title: "Auditar", text: "Historial con quién o qué lanzó cada sincronización, contadores y errores." },
         ],
       },
       en: {
         title: "Shopify Hydrogen storefront and distributor integrations for Víctor SO",
         summary:
-          "Headless store for a DJ and pro-audio retailer, with automatic stock sync against their ERP and suppliers.",
+          "Headless store for a DJ and pro-audio retailer, with stock updated daily from a supplier and price monitoring of other distributors.",
         problem:
-          "The previous store ran on an old platform with no link to the ERP (StelOrder): stock and catalogue were maintained by hand in two places, and distributor prices changed without anyone noticing in time.",
+          "The previous store ran on an old platform with no link to the ERP (StelOrder): stock and catalogue were maintained by hand in two places.",
         solution:
-          "Headless storefront on Shopify Hydrogen, deployed to Oxygen. An internal admin (Firebase Auth with an allow-list) to sync suppliers: Walkasse feed, Zentralmedia and Midwich FTP files, and stock mirroring with StelOrder, always matching by EAN against the whole catalogue. A nightly job in a Cloudflare Worker (Oxygen has no cron). Safety rules: stock applies automatically but price never does; suspicious changes wait for confirmation and everything is logged. Moderated product reviews.",
+          "Headless storefront on Shopify Hydrogen, deployed to Oxygen, with a restricted-access internal admin (Firebase Auth). Every night stock is updated from a supplier (Walkasse) and from the StelOrder ERP, which also creates draft products for items flagged for the web. The distributors Zentralmedia and Midwich are only monitored: they flag when their price no longer matches the store's. Price is never applied automatically: every change waits for manual confirmation and everything is logged in a history. The nightly job runs in a Cloudflare Worker (Oxygen has no cron).",
         result:
-          "Store live at victorso.es with the catalogue migrated and stock synced every night; price alerts reach the team by email before anyone opens the admin. Being moved to the brand's historic domain to preserve SEO.",
+          "Store live at victorso.es, with the catalogue migrated and stock updated daily. It will move to the victorso.com domain.",
         process: [
-          { title: "Data in", text: "One connector per supplier: API/feed (Walkasse), FTP (Zentralmedia, Midwich) and ERP (StelOrder)." },
+          { title: "Data in", text: "A supplier feed (Walkasse) and the ERP (StelOrder) to update stock; FTP feeds (Zentralmedia, Midwich) only to monitor prices." },
           { title: "Dry-run", text: "Every sync can be previewed: what would change, before anything is applied." },
           { title: "Rules", text: "Stock automatic; price always manual; prices outside range (below 1/3 or above 3x) flagged as suspicious." },
-          { title: "Automate", text: "Cloudflare Worker every night; price watch with email alerts." },
+          { title: "Automate", text: "A Cloudflare Worker every night that triggers the sync." },
           { title: "Audit", text: "History of who or what triggered each sync, counters and errors." },
         ],
       },
