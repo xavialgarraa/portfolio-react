@@ -42,7 +42,9 @@ export const PitchCanvas = ({ onGoal }) => {
           fx: 0.25 + Math.random() * 0.25,
           fy: 0.2 + Math.random() * 0.25,
           detected: reduce ? -100 : -1,
-          x: 0, y: 0,
+          // cuánto se desplaza hacia el balón: portero poco, delanteros mucho
+          pull: i === 0 ? 0.06 : i <= 4 ? 0.22 : i <= 7 ? 0.3 : 0.36,
+          x: -1, y: -1,
         });
       });
     });
@@ -161,22 +163,26 @@ export const PitchCanvas = ({ onGoal }) => {
 
       /* — jugadores — */
       for (const pl of players) {
-        const wob = reduce ? 0 : 0.012;
-        pl.x = (pl.bx + Math.sin(t * pl.fx + pl.ph) * wob + (reduce ? 0 : (ball.x / W - pl.bx) * 0.05)) * W;
-        pl.y = (pl.by + Math.cos(t * pl.fy + pl.ph) * wob * 1.6 + (reduce ? 0 : (ball.y / H - pl.by) * 0.05)) * H;
+        const wob = reduce ? 0 : 0.01;
+        const bnx = ball.x / W, bny = ball.y / H;
+        const tx = (pl.bx + Math.sin(t * pl.fx + pl.ph) * wob + (reduce ? 0 : (bnx - pl.bx) * pl.pull)) * W;
+        const ty = (pl.by + Math.cos(t * pl.fy + pl.ph) * wob * 1.6 + (reduce ? 0 : (bny - pl.by) * pl.pull * 0.9)) * H;
+        // suavizado: la formación se mueve como un bloque, sin saltos
+        if (pl.x < 0 || reduce) { pl.x = tx; pl.y = ty; }
+        else { const k = 1 - Math.pow(0.94, dt); pl.x += (tx - pl.x) * k; pl.y += (ty - pl.y) * k; }
         if (pl.detected < 0 && p > 0 && scanX >= pl.x) pl.detected = t;
 
         const color = pl.team === 0 ? CORAL : ICE;
-        ctx.fillStyle = pl.team === 0 ? "rgba(255,255,255,0.92)" : ICE;
+        ctx.fillStyle = color;
         ctx.beginPath();
-        ctx.arc(pl.x, pl.y, 4.5, 0, 6.283);
+        ctx.arc(pl.x, pl.y, 2.6, 0, 6.283);
         ctx.fill();
 
         let a = 0;
         if (pl.detected >= 0 && t - pl.detected < 1) a = Math.max(a, 1 - (t - pl.detected));
         const dm = Math.hypot(pl.x - mouse.x, pl.y - mouse.y);
         if (dm < 90) a = Math.max(a, 1 - dm / 90);
-        if (a > 0.02) box(pl.x - 10, pl.y - 18, 20, 36, color, a, `#${pl.id}`);
+        if (a > 0.02) box(pl.x - 7, pl.y - 13, 14, 26, color, a, `#${pl.id}`);
       }
 
       /* — balón — */
