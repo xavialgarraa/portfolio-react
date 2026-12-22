@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power BI dashboard page · sample (test data)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#E5E7EB;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#1F2937;display:flex;justify-content:flex-start;align-items:flex-start;min-height:100vh;overflow:hidden}
+#wrap{transform-origin:top left}
+#stage{width:1280px;height:720px;background:#fff;display:flex;flex-direction:column;box-shadow:0 4px 24px rgba(0,0,0,.15);position:relative;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 24px 0;height:56px;border-bottom:1px solid #E5E7EB}
+header h1{margin:0;font-size:16px;font-weight:700}
+header small{font-size:10px;color:#6B7280}
+nav{display:flex;gap:30px;font-size:12.5px;color:#374151;align-self:stretch;align-items:center}
+nav span{padding:0 2px;height:100%;display:flex;align-items:center}
+nav .on{color:#0F766E;font-weight:700;border-bottom:3px solid #0F766E}
+main{flex:1;min-height:0;display:flex;gap:12px;padding:12px}
+aside{width:150px;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;padding:12px;font-size:11px;flex:none}
+aside h3{margin:0 0 8px;font-size:14px;border-left:3px solid #0F766E;padding-left:8px}
+aside label{display:block;font-weight:700;margin:14px 0 4px;color:#374151}
+aside select{width:100%;padding:5px;border:1px solid #D1D5DB;border-radius:4px;background:#fff;font:inherit}
+section.content{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.tabs{display:flex;gap:8px;align-items:center}
+.tab{padding:6px 16px;border-radius:4px;font-size:12px;border:1px solid #D1D5DB;background:#F3F4F6;color:#374151;cursor:pointer}
+.tab.on{background:#0F766E;color:#fff;border-color:#0F766E;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.kpi{border:1px solid #E5E7EB;border-radius:8px;padding:8px 10px;text-align:center}
+.kpi b{display:block;font-size:11.5px;color:#4B5563}
+.kpi span{font-size:28px;color:#111827;line-height:1.15}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px}
+.card{border:1px solid #E5E7EB;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-width:0;min-height:0}
+.card h2{margin:0;font-size:12px;font-weight:700;height:18px;display:flex;justify-content:space-between;align-items:center;white-space:nowrap}
+.card h2 em{font-style:normal;font-weight:400;font-size:10px;color:#4B5563}
+.card svg{flex:1;min-height:0;width:100%}
+svg text{font-family:inherit;pointer-events:none}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th{font-weight:600;color:#6B7280;text-align:right;padding:2px 4px;font-size:10px}
+th:first-child,td:first-child{text-align:left}
+td{padding:4px;border-bottom:1px solid #F3F4F6;text-align:right}
+td .bar{display:inline-block;height:10px;background:#0F766E;border-radius:1px;vertical-align:middle}
+tfoot td{font-weight:700;border-top:1px solid #111;border-bottom:none}
+.note{font-size:9px;color:#4B5563;line-height:1.3;margin-top:auto}
+.legend{display:flex;gap:10px;font-size:10px;color:#4B5563}
+.legend i{display:inline-block;width:9px;height:9px;margin-right:4px}
+.stack{display:flex;height:22px;border-radius:2px;overflow:hidden;font-size:10px;font-weight:700;color:#fff}
+.stack div{display:flex;align-items:center;justify-content:center}
+.sl{font-size:11px;font-weight:700;margin:2px 0 3px}
+#tt{position:fixed;z-index:9;background:#fff;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.25);padding:8px 10px;font-size:11px;pointer-events:none;display:none;min-width:130px}
+#tt .k{display:flex;justify-content:space-between;gap:14px}
+#tt .t{font-weight:700;margin-bottom:3px}
+footer{font-size:9.5px;color:#6B7280;padding:0 16px 6px}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <header>
+    <div><h1>Operations Monitoring Dashboard</h1><small>Sample page built in Power BI · fictional test data</small></div>
+    <nav><span>Overview</span><span>Demographics</span><span>Cases</span><span class="on">Detection</span><span>Info</span></nav>
+  </header>
+  <main>
+    <aside>
+      <h3>Filters</h3>
+      <label>Year</label><select><option>2026</option></select>
+      <label>Month</label><select><option>April</option></select>
+      <label>Region</label><select><option>All</option></select>
+    </aside>
+    <section class="content">
+      <div class="tabs"><div class="tab on" data-s="A">Service A · Hospital alerts</div><div class="tab" data-s="B">Service B · Helpline</div></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+  </main>
+  <footer>Source: synthetic data generated for demonstration purposes · April 2026</footer>
+</div></div>
+<div id="tt"></div>
+<script>
+/* ---------- TEST DATA (fictional) ---------- */
+const months=['Nov 2025','Dec 2025','Jan 2026','Feb 2026','Mar 2026','Apr 2026'];
+const D={
+ A:{color:'#0F766E',light:'#5EEAD4',mid:'#14B8A6',dark:'#134E4A',
+  name:'Notifications',series:[31,38,72,58,66,49],
+  kpi:['Notifications this month','YTD 2026','Alert types logged','Confirmed cases'],
+  types:[['Type 1',29],['Type 2',13],['Type 3',8],['Type 4',5],['Type 5',3],['Type 6',1]],
+  ages:[['0-2',5.1],['3-5',9.4],['6-8',14.3],['9-11',22.7],['12-14',24.9],['15-17',23.6]],
+  profile:[['Channel',[['Hospital',72,'#134E4A'],['Primary care',28,'#5EEAD4']]],
+           ['Severity (59 alerts)',[['High',16,'#134E4A'],['Medium',34,'#14B8A6'],['Low',50,'#99F6E4']]],
+           ['Status (49 notifications)',[['Suspected',86,'#14B8A6'],['Confirmed',14,'#99F6E4'],['Discarded',0,'#134E4A']]]],
+  confirmed:14.0, footnote:['* An individual may have more than one alert type.','** Type 4: scheduled visits reported in the current month.']},
+ B:{color:'#7C3AED',light:'#C4B5FD',mid:'#A78BFA',dark:'#4C1D95',
+  name:'Calls',series:[880,742,905,901,1090,934],
+  expSeries:[211,170,226,190,241,215],
+  kpi:['Calls this month','Calls YTD 2026','New cases this month','New cases YTD 2026'],
+  tipo:[['Other requests and information',40.2,0],['Calls about open cases',34.7,0],['New cases',22.0,0.6],['Messaging channels',2.5,0]],
+  cases:[['Information only',7.1,'#4C1D95'],['Low risk',0.0,'#7C3AED'],['Medium risk, no action',14.6,'#A78BFA'],['Medium risk, with action',78.3,'#C4B5FD']]}
+};
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s), f1=n=>n.toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1}), f0=n=>n.toLocaleString('es-ES',{useGrouping:'always'});
+const sum=a=>a.reduce((x,y)=>x+y,0), avg=a=>sum(a)/a.length;
+const pct=(a,b)=>(a-b)/b;
+const ytd=s=>sum(s.slice(2,s.length));          // Jan..Apr
+const sg=v=>(v>=0?'+':'−')+f1(Math.abs(v*100))+' %';
+function tipShow(e,t,rows,c){const x=$('#tt');x.innerHTML=`<div class="t">${t}</div>`+rows.map(r=>`<div class="k"><span>${c?`<i style="display:inline-block;width:8px;height:8px;background:${c};margin-right:5px"></i>`:''}${r[0]}</span><b>${r[1]}</b></div>`).join('');x.style.display='block';x.style.left=Math.min(e.clientX+14,innerWidth-190)+'px';x.style.top=(e.clientY+14)+'px'}
+const tipHide=()=>$('#tt').style.display='none';
+document.addEventListener('mousemove',e=>{if($('#tt').style.display=='block'){$('#tt').style.left=Math.min(e.clientX+14,innerWidth-190)+'px';$('#tt').style.top=(e.clientY+14)+'px'}});
+function bind(root){root.querySelectorAll('[data-t]').forEach(el=>{const d=JSON.parse(el.dataset.t);el.addEventListener('mousemove',e=>tipShow(e,d.t,d.r,d.c));el.addEventListener('mouseleave',tipHide)})}
+const tt=(t,r,c)=>`data-t='${JSON.stringify({t,r,c}).replace(/'/g,'&#39;')}'`;
+/* ---------- SVG charts ---------- */
+const W=320,H=190;
+function line(vals,labels,color,mean,fmt){
+ const L=34,R=10,T=22,B=26,max=Math.max(...vals,mean||0)*1.15,y=v=>H-B-(v/max)*(H-B-T),x=i=>L+i*(W-L-R)/(vals.length-1);
+ let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
+ for(let k=0;k<=3;k++){const v=max/3*k,yy=y(v);s+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="${k?'#E5E7EB':'#9CA3AF'}"/><text x="${L-4}" y="${yy+3}" font-size="9" fill="#6B7280" text-anchor="end">${f0(Math.round(v/ (max>300?100:10))*(max>300?100:10))}</text>`}
+ if(mean)s+=`<line x1="${L}" x2="${W-R}" y1="${y(mean)}" y2="${y(mean)}" stroke="#6B7280" stroke-dasharray="4 3"/>`;
+ s+=`<polyline fill="none" stroke="${color}" stroke-width="2.2" points="${vals.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+ vals.forEach((v,i)=>{s+=`<circle cx="${x(i)}" cy="${y(v)}" r="3.4" fill="${color}"/><circle cx="${x(i)}" cy="${y(v)}" r="11" fill="transparent" ${tt(labels[i],[['Value',fmt(v)]],color)}/><text x="${x(i)}" y="${y(v)-8}" font-size="9.5" font-weight="700" fill="#374151" text-anchor="middle">${fmt(v)}</text>`;
+  if(i%2==0)s+=`<text x="${x(i)}" y="${H-8}" font-size="9" fill="#4B5563" text-anchor="middle">${labels[i]}</text>`});
+ return s+'</svg>'}
+function cols(series,labels,fmt,axis){ // series:[{name,color,vals}]
+ const L=36,R=8,T=20,B=24,all=series.flatMap(s=>s.vals.filter(v=>v!=null)),mx=Math.max(...all,0),mn=Math.min(...all,0),span=(mx-mn)*1.2||1,top=mx+span*.08,bot=mn-(mn<0?span*.05:0),y=v=>T+(top-v)/(top-bot)*(H-T-B),n=labels.length,gw=(W-L-R)/n,bw=Math.min(28,gw*.9/series.length);
+ let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
+ (axis||[]).forEach(v=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v==0?'#9CA3AF':'#E5E7EB'}"/><text x="${L-4}" y="${y(v)+3}" font-size="9" fill="#6B7280" text-anchor="end">${fmt.ax(v)}</text>`);
+ labels.forEach((lb,i)=>{const cx=L+gw*i+gw/2;
+  series.forEach((se,j)=>{const v=se.vals[i];if(v==null)return;const x0=cx-bw*series.length/2+bw*j,y0=y(Math.max(v,0)),h=Math.abs(y(v)-y(0));
+   s+=`<rect x="${x0}" y="${y0}" width="${bw-1}" height="${Math.max(h,1)}" fill="${se.color}" ${tt(lb,[[se.name,fmt.v(v)]],se.color)}/><text x="${x0+bw/2}" y="${v>=0?y0-4:y0+h+10}" font-size="${series.length>1?7.5:9.5}" font-weight="700" fill="#374151" text-anchor="middle">${fmt.v(v)}</text>`});
+  s+=`<text x="${cx}" y="${H-8}" font-size="9" fill="#4B5563" text-anchor="middle">${lb}</text>`});
+ return s+'</svg>'}
+function hbars(rows,color,color2){
+ let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;const rh=H/rows.length,mx=50,x0=8,w=W-60;
+ rows.forEach((r,i)=>{const yy=i*rh+4,tot=r[1]+r[2];
+  s+=`<text x="${x0}" y="${yy+11}" font-size="9.5" fill="#374151">${r[0]}</text><rect x="${x0}" y="${yy+16}" width="${w}" height="14" fill="#F1F5F9" rx="2"/>
+  <rect x="${x0}" y="${yy+16}" width="${r[1]/mx*w}" height="14" fill="${color}" ${tt(r[0],[['Phone',f1(r[1])+' %']],color)}/>`;
+  if(r[2])s+=`<rect x="${x0+r[1]/mx*w}" y="${yy+16}" width="${r[2]/mx*w}" height="14" fill="${color2}" ${tt(r[0],[['Messaging',f1(r[2])+' %']],color2)}/>`;
+  s+=`<text x="${W-6}" y="${yy+27}" font-size="11" font-weight="700" fill="#111827" text-anchor="end">${f1(tot)}%</text>`});
+ return s+'</svg>'}
+function donut(rows){
+ let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">`;const cx=W/2,cy=H/2+2,R=56,r=34;let a=-Math.PI/2;const tot=sum(rows.map(r=>r[1]));
+ rows.forEach(([n,v,c])=>{if(v<=0)return;const b=a+v/tot*2*Math.PI,lg=b-a>Math.PI?1:0,p=(R_,t)=>[cx+R_*Math.cos(t),cy+R_*Math.sin(t)];
+  const [x1,y1]=p(R,a),[x2,y2]=p(R,b),[x3,y3]=p(r,b),[x4,y4]=p(r,a);
+  s+=`<path d="M${x1},${y1} A${R},${R} 0 ${lg} 1 ${x2},${y2} L${x3},${y3} A${r},${r} 0 ${lg} 0 ${x4},${y4}Z" fill="${c}" stroke="#fff" ${tt(n,[['Share',f1(v)+' %']],c)}/>`;
+  const m=(a+b)/2,[lx,ly]=p(R+12,m),right=Math.cos(m)>=0;
+  s+=`<text x="${lx}" y="${ly}" font-size="9" fill="#374151" text-anchor="${right?'start':'end'}" font-weight="700">${n}</text><text x="${lx}" y="${ly+10}" font-size="9" fill="#4B5563" text-anchor="${right?'start':'end'}">${f1(v)}%</text>`;a=b});
+ return s+'</svg>'}
+/* ---------- page builders ---------- */
+const card=(t,extra,body)=>`<div class="card"><h2>${t}${extra?`<em>${extra}</em>`:''}</h2>${body}</div>`;
+function pageA(){const d=D.A,s=d.series,cur=s[5],prev=s[4],m=avg(s.slice(2)),totT=sum(d.types.map(t=>t[1]));
+ $('#kpis').innerHTML=[[d.kpi[0],f0(cur)],[d.kpi[1],f0(ytd(s))],[d.kpi[2],f0(totT)],[d.kpi[3],f1(d.confirmed)+' %'],['Change vs previous month',sg(pct(cur,prev))]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ const chg=s.map((v,i)=>i? pct(v,s[i-1]):null).slice(1),cum=[];s.slice(2).reduce((a,v)=>(cum.push(a+v),a+v),0);
+ const rows=d.types.map(t=>`<tr><td>${t[0]}${t[0]=='Type 4'?' **':''}</td><td style="text-align:left;width:70px"><span class="bar" style="width:${t[1]/32*64}px"></span></td><td>${t[1]}</td><td>${f1(t[1]/totT*100)} %</td></tr>`).join('');
+ $('#grid').innerHTML=
+  card('Distribution by age group (%)','',cols([{name:'Share',color:d.color,vals:d.ages.map(a=>a[1])}],d.ages.map(a=>a[0]),{v:v=>f1(v)+'%',ax:v=>v+'%'},[0,10,20]))+
+  card('Notifications over time','- - mean 2026: '+f1(m),line(s,months,d.color,m,f0))+
+  card('Change vs previous month','',cols([{name:'Change',color:d.color,vals:chg}],months.slice(1),{v:v=>sg(v).replace(' %','%'),ax:v=>(v>0?'+':v<0?'−':'')+Math.abs(v*100)+'%'},[-.5,0,.5,1,1.5]))+
+  card('Alert types','',`<table><thead><tr><th>Type</th><th></th><th>N</th><th>%</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>Total</td><td></td><td>${totT}</td><td>100,0 %</td></tr></tfoot></table><div class="note">${d.footnote.join('<br>')}</div>`)+
+  card('Notification profile','',d.profile.map(([n,p])=>`<div><div class="sl">${n}</div><div class="stack">${p.map(x=>`<div style="width:${x[1]}%;background:${x[2]};${x[2]=='#99F6E4'||x[2]=='#5EEAD4'?'color:#134E4A':''}" ${tt(n,[[x[0],f1(x[1])+' %']],x[2])}>${x[1]?f1(x[1])+'%':''}</div>`).join('')}</div><div class="legend" style="margin-top:2px">${p.map(x=>`<span><i style="background:${x[2]}"></i>${x[0]}</span>`).join('')}</div></div>`).join('').replace(/^/,'<div style="display:flex;flex-direction:column;gap:12px;justify-content:center;flex:1">')+'</div>')+
+  card('Cumulative 2026 by month','',cols([{name:'Cumulative',color:d.color,vals:cum}],months.slice(2).map(x=>x.slice(0,3)),{v:v=>f0(v),ax:v=>f0(v)},[0,100,200]));
+ bind($('#grid'))}
+function pageB(){const d=D.B,s=d.series,e=d.expSeries,m=avg(s.slice(2)),me=avg(e.slice(2));
+ $('#kpis').style.gridTemplateColumns='repeat(6,1fr)';
+ $('#kpis').innerHTML=[['Calls this month',f0(s[5])],['Change in calls',sg(pct(s[5],s[4]))],['Calls YTD 2026',f0(ytd(s))],['New cases this month',f0(e[5])],['Change in new cases',sg(pct(e[5],e[4]))],['New cases YTD 2026',f0(ytd(e))]].map(k=>`<div class="kpi"><b>${k[0]}</b><span style="font-size:24px">${k[1]}</span></div>`).join('');
+ const chg=a=>a.map((v,i)=>i?pct(v,a[i-1]):null).slice(1),cumf=a=>{let t=0;return a.slice(2).map(v=>t+=v)};
+ $('#grid').innerHTML=
+  card('Calls over time','- - mean 2026: '+f0(Math.round(m)),line(s,months,d.color,m,f0))+
+  card('Calls by type (%)','',hbars(d.tipo,d.mid,d.dark))+
+  card('Change vs previous month','',cols([{name:'Calls',color:d.color,vals:chg(s)},{name:'New cases',color:d.light,vals:chg(e)}],months.slice(1),{v:v=>sg(v).replace(' %','%').replace(',0%','%'),ax:v=>(v>0?'+':v<0?'−':'')+Math.abs(v*100)+'%'},[-.2,0,.2]))+
+  card('New cases by type','',donut(d.cases))+
+  card('New cases over time','- - mean 2026: '+f1(me),line(e,months,d.light.replace('C4B5FD','A78BFA'),me,f0))+
+  card('Cumulative 2026','calls · new cases',cols([{name:'Calls',color:d.color,vals:cumf(s)}],months.slice(2).map(x=>x.slice(0,3)),{v:f0,ax:f0},[0,1000,2000,3000]));
+ bind($('#grid'))}
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>{x.classList.remove('on');x.style.background='';x.style.borderColor=''});t.classList.add('on');
+ const B=t.dataset.s=='B';t.style.background=D[t.dataset.s].color;t.style.borderColor=D[t.dataset.s].color;
+ $('#kpis').style.gridTemplateColumns='repeat(5,1fr)';B?pageB():pageA();document.querySelector('nav .on').style.cssText=`color:${D[t.dataset.s].color};border-color:${D[t.dataset.s].color}`});
+pageA();
+/* ---------- fit to window ---------- */
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);$('#wrap').style.transform=`scale(${k})`;document.body.style.height=720*k+'px';document.body.style.width=1280*k+'px';document.body.style.margin='0 auto'}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
