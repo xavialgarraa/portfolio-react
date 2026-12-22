@@ -82,7 +82,7 @@ export const HeroSection = () => {
       className="relative flex min-h-[min(100svh,880px)] flex-col justify-center overflow-hidden bg-pitch px-6 pb-20 pt-32 text-white md:pb-28 md:pt-40"
     >
       {/* Campo */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-4 top-[4.5rem]">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-7 bottom-4 top-[4.5rem]">
         <div className="pitch-fade absolute inset-0 border-2 border-white/25" />
         <div className="pitch-center absolute inset-y-0 left-1/2 border-l-2 border-white/25" />
         <PitchCanvas onGoal={setGoals} />
