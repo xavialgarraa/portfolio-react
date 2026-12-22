@@ -93,7 +93,6 @@ const ALL_PROJECTS = [
   },
   {
     id: "sdg-interactive-maps",
-    hidden: true, // sin proyecto propio por ahora; se menciona dentro del de Power BI
     category: "data-cloud",
     featured: true,
     status: "completed",
