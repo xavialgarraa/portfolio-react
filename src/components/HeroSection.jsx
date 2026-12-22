@@ -1,18 +1,67 @@
+import { useEffect, useState } from "react";
 import { ArrowDown, Download, Github, Linkedin } from "lucide-react";
 import CV_CA from "../assets/cv-ca.pdf";
 import CV_ES from "../assets/cv-es.pdf";
 import CV_EN from "../assets/cv-en.pdf";
 import { useLanguage } from "../context/LanguageContext";
 import { translationshero } from "../translations/TranslationHero";
-import { projects } from "../data/projects";
 
 const CV_BY_LANG = { ca: CV_CA, es: CV_ES, en: CV_EN };
 
-const PIPELINE = ["raw data", "clean", "model", "report"];
+/** Sube de 0 a `to` cuando empieza la animación; con movimiento reducido muestra el valor final. */
+const useCountUp = (to, delayMs, durationMs = 700) => {
+  const [v, setV] = useState(to);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf;
+    setV(0);
+    const timer = setTimeout(() => {
+      const t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min(1, (now - t0) / durationMs);
+        setV(to * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }, delayMs);
+    return () => {
+      clearTimeout(timer);
+      cancelAnimationFrame(raf);
+    };
+  }, [to, delayMs, durationMs]);
+  return v;
+};
 
 /**
- * Hero «detección»: el nombre aparece dentro de cajas de detección tipo YOLO
- * sobre las líneas de un campo (referencia al TFG de visión por computador).
+ * Caja de detección alrededor de una palabra: marco con cuatro tiradores,
+ * etiqueta «clase confianza» y confianza que sube al fijarse la caja.
+ */
+const Detection = ({ cls, conf, delay, children }) => {
+  const value = useCountUp(conf, Math.round(delay * 1000) + 150);
+  return (
+    <span className="relative inline-block px-3 py-1">
+      <span className="hero-name relative">{children}</span>
+      <span
+        aria-hidden="true"
+        className="det-frame pointer-events-none absolute inset-0 border-[3px] border-signal"
+        style={{ "--d": `${delay}s` }}
+      >
+        {["-left-[7px] -top-[7px]", "-right-[7px] -top-[7px]", "-bottom-[7px] -left-[7px]", "-bottom-[7px] -right-[7px]"].map(
+          (pos) => (
+            <i key={pos} className={`absolute h-[11px] w-[11px] bg-signal ${pos}`} />
+          )
+        )}
+        <b className="absolute -top-[2.1rem] left-[-3px] whitespace-nowrap bg-signal px-2 py-1 font-mono text-sm font-medium not-italic leading-none tracking-normal text-[#12201a]">
+          {cls} {value.toFixed(2)}
+        </b>
+      </span>
+    </span>
+  );
+};
+
+/**
+ * Hero «detección»: el nombre queda enmarcado por cajas de detección tipo YOLO
+ * sobre las líneas de un campo (guiño al TFG de visión por computador).
  */
 export const HeroSection = () => {
   const { language } = useLanguage();
@@ -21,42 +70,38 @@ export const HeroSection = () => {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden bg-[#1f5c3d] px-6 pb-16 pt-28 text-white md:pb-24 md:pt-36"
+      className="relative overflow-hidden bg-pitch px-6 pb-20 pt-32 text-white md:pb-28 md:pt-44"
     >
-      {/* Líneas del campo */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-4 top-20 border-2 border-white/30">
-        <div className="absolute inset-y-0 left-1/2 border-l-2 border-white/30" />
-        <div className="absolute left-1/2 top-1/2 aspect-square w-[clamp(90px,18vw,180px)] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/30" />
+      {/* Campo */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-4 top-[4.5rem]">
+        <div className="pitch-fade absolute inset-0 border-2 border-white/25" />
+        <div className="pitch-center absolute inset-y-0 left-1/2 border-l-2 border-white/25" />
+        <div className="pitch-fade absolute left-1/2 top-1/2 aspect-square w-[clamp(90px,18vw,180px)] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/25" />
       </div>
+      {/* Escáner */}
+      <div
+        aria-hidden="true"
+        className="hero-scan pointer-events-none absolute bottom-4 top-[4.5rem] w-[2px] bg-signal/80"
+      />
 
       <div className="relative mx-auto max-w-6xl">
-        <p className="mb-14 font-mono text-xs uppercase tracking-wider text-white/80 md:mb-16">
+        <p className="hero-rise mb-16 text-base text-white/85 md:mb-20" style={{ "--d": "0.3s" }}>
           {t.tagline1}
         </p>
 
-        <h1 className="mb-8 flex flex-wrap gap-x-6 gap-y-8 font-display text-[clamp(3.2rem,11vw,8.5rem)] font-extrabold leading-none tracking-tight">
-          <span className="det-box relative px-3 py-1 outline outline-[3px] outline-[#ffd23f]">
-            <em className="absolute -top-6 left-[-3px] bg-[#ffd23f] px-2 py-1 font-mono text-xs not-italic leading-none text-[#12201a]">
-              persona 0.97
-            </em>
-            Xavi
-          </span>
-          <span className="det-box relative px-3 py-1 outline outline-[3px] outline-[#4de0ff]">
-            <em className="absolute -top-6 left-[-3px] bg-[#4de0ff] px-2 py-1 font-mono text-xs not-italic leading-none text-[#12201a]">
-              id 7
-            </em>
-            Algarra
-          </span>
+        <h1 className="mb-10 flex flex-wrap gap-x-8 gap-y-10 font-display text-[clamp(3.2rem,11vw,8.5rem)] font-extrabold leading-none tracking-tight">
+          <Detection cls="data" conf={0.97} delay={0.85}>Xavi</Detection>
+          <Detection cls="cloud" conf={0.94} delay={1.2}>Algarra</Detection>
         </h1>
 
-        <p className="mb-8 max-w-xl text-base leading-relaxed text-white/90 md:text-lg">
+        <p className="hero-rise mb-9 max-w-xl text-lg leading-relaxed text-white/90" style={{ "--d": "1.6s" }}>
           {t.description}
         </p>
 
-        <div className="mb-10 flex flex-wrap items-center gap-3">
+        <div className="hero-rise flex flex-wrap items-center gap-3" style={{ "--d": "1.75s" }}>
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 bg-white px-5 py-3 font-mono text-sm font-medium uppercase tracking-wide text-[#12201a] transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-2 bg-white px-5 py-3 font-semibold text-[#12201a] transition-opacity hover:opacity-90"
           >
             {t.button}
             <ArrowDown className="h-4 w-4" />
@@ -64,7 +109,7 @@ export const HeroSection = () => {
           <a
             href={CV_BY_LANG[language] || CV_EN}
             download
-            className="inline-flex items-center gap-2 border border-white/60 px-5 py-3 font-mono text-sm font-medium uppercase tracking-wide transition-colors hover:bg-white hover:text-[#12201a]"
+            className="inline-flex items-center gap-2 border border-white/60 px-5 py-3 font-semibold transition-colors hover:bg-white hover:text-[#12201a]"
           >
             <Download className="h-4 w-4" />
             {t.ctaCV}
@@ -87,16 +132,6 @@ export const HeroSection = () => {
           >
             <Linkedin className="h-5 w-5" />
           </a>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-white/30 pt-5 font-mono text-xs uppercase tracking-wider text-white/80">
-          {PIPELINE.map((step, i) => (
-            <span key={step} className="flex items-center gap-3">
-              {step}
-              {i < PIPELINE.length - 1 && <span aria-hidden="true">→</span>}
-            </span>
-          ))}
-          <span className="ml-auto">{projects.length} {language === "en" ? "projects" : language === "ca" ? "projectes" : "proyectos"}</span>
         </div>
       </div>
     </section>

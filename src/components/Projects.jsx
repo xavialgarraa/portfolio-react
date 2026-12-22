@@ -3,7 +3,7 @@ import { translationsProjects } from "../translations/TranslationProjects";
 import { useLanguage } from "../context/LanguageContext";
 import { projects } from "../data/projects";
 import { ProjectCard } from "./ProjectCard";
-import { SectionHead } from "./SectionHead";
+import { Section } from "./Section";
 
 const CATEGORIES = ["data-cloud", "cv-ml", "software", "broadcast"];
 
@@ -26,7 +26,7 @@ export const Projects = () => {
       type="button"
       onClick={() => setActiveCategory(key)}
       aria-pressed={activeCategory === key}
-      className={`border-b-2 pb-1 font-mono text-xs uppercase tracking-wider transition-colors ${
+      className={`border-b-2 pb-1 text-sm font-medium transition-colors ${
         activeCategory === key
           ? "border-primary text-foreground"
           : "border-transparent text-muted-foreground hover:text-foreground"
@@ -37,25 +37,17 @@ export const Projects = () => {
   );
 
   return (
-    <section id="projects" className="px-6 py-24">
-      <div className="mx-auto max-w-6xl">
-        <SectionHead
-          label={`${filtered.length} / ${projects.length}`}
-          title={t.heading}
-          description={t.description}
-        />
-
-        <div className="mb-2 flex flex-wrap gap-x-6 gap-y-3" role="group" aria-label={t.heading}>
-          {tab("all", t.filterAll)}
-          {CATEGORIES.map((cat) => tab(cat, t.categories[cat]))}
-        </div>
-
-        <div className="border-t border-border">
-          {filtered.map((project) => (
-            <ProjectCard key={project.id} project={project} language={language} t={t} />
-          ))}
-        </div>
+    <Section id="projects" title={t.heading} description={t.description}>
+      <div className="mb-3 flex flex-wrap gap-x-6 gap-y-3" role="group" aria-label={t.heading}>
+        {tab("all", t.filterAll)}
+        {CATEGORIES.map((cat) => tab(cat, t.categories[cat]))}
       </div>
-    </section>
+
+      <div className="border-t border-border pt-2">
+        {filtered.map((project) => (
+          <ProjectCard key={project.id} project={project} language={language} t={t} />
+        ))}
+      </div>
+    </Section>
   );
 };
