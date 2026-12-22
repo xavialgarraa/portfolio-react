@@ -115,7 +115,7 @@ const ProfileCard = () => (
 );
 
 const StackCard = () => {
-  const tech = ["Azure", "Power BI", "Python", "SQL", "OpenCV"];
+  const tech = ["Azure", "Power BI", "Python", "SQL", "OpenCV", "Claude Code"];
   return (
     <GlassCard className="col-span-2 p-5">
       <div className="flex items-center gap-2 font-mono text-[0.65rem] tracking-widest text-muted-foreground uppercase mb-4">
@@ -204,7 +204,7 @@ export const HeroSection = () => {
 
           {/* Skills */}
           <motion.div variants={item} className="flex flex-wrap gap-3 mb-10">
-            {["Data & Cloud", "Computer Vision", "Power BI", "Azure"].map(
+            {["Data & Cloud", "Computer Vision", "Power BI", "Azure", "Claude Code"].map(
               (skill) => (
                 <span
                   key={skill}

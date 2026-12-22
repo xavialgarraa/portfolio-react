@@ -13,7 +13,7 @@ const GROUPS = [
   },
   {
     key: "tools",
-    items: ["Git", "DigitalOcean", "PowerShell", "Streamlit"],
+    items: ["Git", "DigitalOcean", "PowerShell", "Streamlit", "Claude Code"],
   },
 ];
 
