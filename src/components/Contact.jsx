@@ -1,11 +1,18 @@
-import { Send } from "lucide-react";
-import { Linkedin, Instagram, Github, MessageCircle } from "lucide-react";
+import { Send, Linkedin, Instagram, Github, MessageCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { translationsContact } from "../translations/TranslationContact";
-import { MotionSection } from "./MotionSection";
-import { SplitWords } from "./SplitWords";
+import { SectionHead } from "./SectionHead";
 
+const FIELD =
+  "w-full rounded-sm border border-border bg-card px-4 py-2.5 text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary";
+
+const SOCIALS = [
+  { href: "https://www.linkedin.com/in/xavialgarra/", label: "LinkedIn", icon: <Linkedin className="h-4 w-4" /> },
+  { href: "https://github.com/xavialgarraa", label: "GitHub", icon: <Github className="h-4 w-4" /> },
+  { href: "https://www.instagram.com/algarraxavi/", label: "Instagram", icon: <Instagram className="h-4 w-4" /> },
+  { href: "https://wa.me/34627503320", label: "WhatsApp", icon: <MessageCircle className="h-4 w-4" /> },
+];
 
 export const Contact = () => {
   const [mensaje, setMensaje] = useState("");
@@ -15,143 +22,86 @@ export const Contact = () => {
   useEffect(() => {
     const params = new URLSearchParams(window.location.hash.split("?")[1]);
     const mensajePredefinido = params.get("message");
-    if (mensajePredefinido) {
-      setMensaje(mensajePredefinido);
-    }
+    if (mensajePredefinido) setMensaje(mensajePredefinido);
   }, []);
 
   return (
-    <MotionSection id="contact" className="py-24 px-4">
-      <div className="container max-w-3xl mx-auto text-center space-y-10">
-        {/* Título */}
-        <SplitWords
-          className="section-title text-3xl sm:text-5xl"
-          segments={[
-            { text: t.heading.split(" ")[0] },
-            {
-              text: t.heading.split(" ").slice(1).join(" "),
-              className: "text-primary",
-            },
-          ]}
-        />
+    <section id="contact" className="px-6 py-24">
+      <div className="mx-auto max-w-6xl">
+        <SectionHead title={t.heading} description={t.intro} />
 
-        {/* Intro */}
-        <p className="text-muted-foreground max-w-xl mx-auto">
-          {t.intro}
-        </p>
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.4fr_1fr]">
+          <form
+            action="https://formspree.io/f/mrbkovvn"
+            method="POST"
+            className="space-y-5"
+          >
+            <div className="flex flex-col gap-2">
+              <label htmlFor="name" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                {t.form.name}
+              </label>
+              <input id="name" type="text" name="name" required placeholder={t.form.namePlaceholder} className={FIELD} />
+            </div>
 
-        {/* Formulario */}
-        <form
-          action="https://formspree.io/f/mrbkovvn"
-          method="POST"
-          className="space-y-6 text-left"
-        >
-          {/* Nombre */}
-          <div className="flex flex-col gap-2">
-            <label htmlFor="name" className="font-medium text-foreground">
-              {t.form.name}
-            </label>
-            <input
-              type="text"
-              name="name"
-              required
-              placeholder={t.form.namePlaceholder}
-              className="w-full px-4 py-2 rounded-md bg-card border border-border text-foreground placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary"
-            />
-          </div>
+            <div className="flex flex-col gap-2">
+              <label htmlFor="email" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                {t.form.email}
+              </label>
+              <input id="email" type="email" name="email" required placeholder={t.form.emailPlaceholder} className={FIELD} />
+            </div>
 
-          {/* Email */}
-          <div className="flex flex-col gap-2">
-            <label htmlFor="email" className="font-medium text-foreground">
-              {t.form.email}
-            </label>
-            <input
-              type="email"
-              name="email"
-              required
-              placeholder={t.form.emailPlaceholder}
-              className="w-full px-4 py-2 rounded-md bg-card border border-border text-foreground placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary"
-            />
-          </div>
+            <div className="flex flex-col gap-2">
+              <label htmlFor="message" className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                {t.form.message}
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                value={mensaje}
+                onChange={(e) => setMensaje(e.target.value)}
+                rows={5}
+                required
+                placeholder={t.form.messagePlaceholder}
+                className={`${FIELD} resize-none`}
+              />
+            </div>
 
-          {/* Mensaje */}
-          <div className="flex flex-col gap-2">
-            <label htmlFor="message" className="font-medium text-foreground">
-              {t.form.message}
-            </label>
-            <textarea
-              name="message"
-              value={mensaje}
-              onChange={(e) => setMensaje(e.target.value)}
-              rows={5}
-              required
-              placeholder={t.form.messagePlaceholder}
-              className="w-full px-4 py-2 rounded-md bg-card border border-border text-foreground placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary resize-none"
-            />
-          </div>
-
-          {/* Botón */}
-          <div className="pt-4 text-center">
-            <button type="submit" className="cosmic-button flex items-center gap-2 mx-auto">
-              {t.form.submit} <Send className="w-4 h-4" />
+            <button type="submit" className="cosmic-button inline-flex items-center gap-2">
+              {t.form.submit} <Send className="h-4 w-4" />
             </button>
+          </form>
+
+          <div className="space-y-8">
+            <div>
+              <p className="mb-2 font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                {t.direct.text}
+              </p>
+              <a
+                href="mailto:xavialgarraperez@gmail.com"
+                className="break-all text-lg font-medium text-primary underline underline-offset-4"
+              >
+                xavialgarraperez@gmail.com
+              </a>
+            </div>
+
+            <ul className="border-t border-border">
+              {SOCIALS.map(({ href, label, icon }) => (
+                <li key={label} className="border-b border-border">
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between py-3 font-mono text-sm uppercase tracking-wider transition-colors hover:text-primary"
+                  >
+                    {label}
+                    {icon}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-        </form>
-
-        {/* Email directo */}
-        <div className="pt-6 text-muted-foreground text-sm">
-          {t.direct.text}{" "}
-          <a
-            href="mailto:xavialgarraperez@gmail.com"
-            className="text-primary underline underline-offset-4"
-          >
-            xavialgarraperez@gmail.com
-          </a>
-        </div>
-
-        {/* Redes sociales */}
-        <div className="pt-6 flex justify-center gap-6">
-          <a
-            href="https://www.linkedin.com/in/xavialgarra/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="text-primary hover:text-primary-foreground transition"
-          >
-            <Linkedin className="w-6 h-6" />
-          </a>
-
-          <a
-            href="https://www.instagram.com/algarraxavi/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram"
-            className="text-primary hover:text-primary-foreground transition"
-          >
-            <Instagram className="w-6 h-6" />
-          </a>
-
-          <a
-            href="https://github.com/xavialgarraa"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="text-primary hover:text-primary-foreground transition"
-          >
-            <Github className="w-6 h-6" />
-          </a>
-
-          <a
-            href="https://wa.me/34627503320"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="WhatsApp"
-            className="text-primary hover:text-primary-foreground transition"
-          >
-            <MessageCircle className="w-6 h-6" />
-          </a>
         </div>
       </div>
-    </MotionSection>
+    </section>
   );
 };

@@ -45,9 +45,10 @@
   --color-card: hsl(var(--card));
 
   /* Stack display: Bigger Display (custom local) → Space Grotesk */
-  --font-display: "Bigger Display", "Space Grotesk", ui-sans-serif, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-mono-brand: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Bricolage Grotesque", ui-sans-serif, sans-serif;
+  --font-sans: "Libre Franklin", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+  --font-mono-brand: "Spline Sans Mono", ui-monospace, monospace;
 
   --animate-float: float 6s ease-in-out infinite; /* Animación de flotación continua*/
   --animate-pulse-subtle: pulse-subtle 4s ease-in-out infinite; /* Pulso suave*/
@@ -107,28 +108,28 @@
 @layer base {
   :root {
     /* Modo claro adaptado: blanco + verde césped oscuro */
-    --background: 0 0% 98%;                /* Fondo principal (claro) */
-    --foreground: 0 0% 7%;                 /* Texto principal */
+    --background: 90 10% 97%;              /* Fondo principal */
+    --foreground: 150 18% 7%;              /* Tinta */
 
-    --card: 0 0% 100%;                     /* Fondo de tarjetas */
-    --border: 0 0% 87%;                    /* Bordes sutiles */
-    --muted-foreground: 0 0% 40%;          /* Texto secundario */
+    --card: 0 0% 100%;
+    --border: 130 8% 84%;
+    --muted-foreground: 150 7% 36%;
 
-    --primary: 142 72% 29%;                /* Verde césped oscuro (#15803d) */
+    --primary: 149 50% 24%;                /* Verde campo (#1f5c3d) */
     --primary-foreground: 0 0% 100%;       /* Texto encima del primario */
     --primary-foreground-2: 0 0% 12%;      /* Texto oscuro encima del primario */
   }
 
   .dark {
     /* Modo oscuro (default): negro profundo + verde césped */
-    --background: 0 0% 3%;                 /* #080808 */
-    --foreground: 0 0% 98%;                /* Blanco puro */
+    --background: 150 14% 6%;
+    --foreground: 110 14% 93%;
 
-    --card: 0 0% 7%;                       /* #111111 */
-    --border: 0 0% 16%;                    /* Bordes en modo oscuro */
-    --muted-foreground: 220 9% 66%;        /* #9CA3AF */
+    --card: 150 12% 9%;
+    --border: 150 8% 19%;
+    --muted-foreground: 140 7% 62%;
 
-    --primary: 142 71% 45%;                /* Verde césped (#22C55E) */
+    --primary: 149 42% 52%;
     --primary-foreground: 0 0% 4%;         /* Texto casi negro sobre verde */
     --primary-foreground-2: 0 0% 100%;     /* Texto blanco encima del primario */
   }
@@ -137,10 +138,14 @@
     scroll-behavior: smooth;
   }
 
+  body {
+    font-family: var(--font-sans);
+  }
+
   /* Tipografía display en toda la jerarquía de títulos del sitio */
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    letter-spacing: 0.015em;
+    letter-spacing: -0.02em;
   }
 
   ::selection {
@@ -175,9 +180,9 @@
   /* Título de sección en tipografía display */
   .section-title {
     font-family: var(--font-display);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: 0.01em;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.025em;
   }
 
   /* Tarjeta con spotlight que sigue al ratón (vars --mx/--my desde JS) */
@@ -254,9 +259,11 @@
   /* Enlace de navegación con subrayado animado */
   .nav-link {
     position: relative;
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
   .nav-link::after {
     content: "";
@@ -319,12 +326,13 @@
 }
 
 @utility cosmic-button {
-  @apply px-6 py-2 rounded-full bg-primary text-primary-foreground
-         transition-all duration-300 hover:shadow-[0_0_14px_hsl(var(--primary)/0.5)]
-         hover:scale-105 active:scale-95;
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  @apply px-5 py-2.5 rounded-sm bg-primary text-primary-foreground
+         transition-opacity duration-200 hover:opacity-90;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 @utility star {
@@ -351,4 +359,15 @@
   flex: 1;
   aspect-ratio: auto;
   min-height: 0;
+}
+
+/* ── Hero «detección» ── */
+@keyframes snap-box {
+  from { opacity: 0; transform: scale(1.12); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.det-box { animation: snap-box 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.det-box:nth-child(2) { animation-delay: 0.18s; }
+@media (prefers-reduced-motion: reduce) {
+  .det-box { animation: none; }
 }

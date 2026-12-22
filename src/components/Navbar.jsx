@@ -1,109 +1,59 @@
 import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import LogoLight from "../assets/logo.png";
-import LogoDark from "../assets/logo-blanco.png";
-import { ThemeToggle } from "./ThemeToggle"; 
+import { ThemeToggle } from "./ThemeToggle";
 import { translations } from "../translations/TranslationNavbar";
-import Spain from "../assets/Bandera_de_España.svg.webp"
 import { useLanguage } from "../context/LanguageContext";
 
-
-
 export const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(false);
-  const [progress, setProgress] = useState(0);
   const { language, changeLanguage } = useLanguage();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - doc.clientHeight;
-      setProgress(max > 0 ? window.scrollY / max : 0);
-    };
-    const checkStoredTheme = () => {
-      const storedTheme = localStorage.getItem("theme");
-      setIsDarkMode(storedTheme ? storedTheme === "dark" : true); // dark por defecto
-    };
     const storedLang = localStorage.getItem("lang");
     if (storedLang) changeLanguage(storedLang);
-
-    handleScroll();
-    checkStoredTheme();
-
-    window.addEventListener("scroll", handleScroll);
-    window.addEventListener("storage", checkStoredTheme);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("storage", checkStoredTheme);
-    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const t = translations[language];
-
+  const base = import.meta.env.BASE_URL;
   const navItems = [
-    { name: t.home, href: `${import.meta.env.BASE_URL}#hero` },
-    { name: t.about, href: `${import.meta.env.BASE_URL}#about` },
-    { name: t.projects, href: `${import.meta.env.BASE_URL}#projects` },
-    { name: t.experience, href: `${import.meta.env.BASE_URL}#experience` },
-    { name: t.stack, href: `${import.meta.env.BASE_URL}#stack` },
-    { name: t.contact, href: `${import.meta.env.BASE_URL}#contact` },
+    { name: t.about, href: `${base}#about` },
+    { name: t.projects, href: `${base}#projects` },
+    { name: t.experience, href: `${base}#experience` },
+    { name: t.stack, href: `${base}#stack` },
+    { name: t.contact, href: `${base}#contact` },
   ];
 
-  const handleLangChange = (e) => {
-    const newLang = e.target.value;
-    changeLanguage(newLang);
-  };
+  const handleLangChange = (e) => changeLanguage(e.target.value);
 
   return (
-    <nav
-      className={cn(
-        "fixed w-full z-40 transition-all duration-300",
-        isScrolled
-          ? "py-3 bg-background/80 backdrop-blur-md shadow-xs"
-          : "py-5"
-      )}
-    >
-      <div
-        className="scroll-progress"
-        style={{ transform: `scaleX(${progress})` }}
-      />
-      <div className="container flex items-center justify-between">
+    <nav className="fixed top-0 z-40 w-full border-b border-border bg-background">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
         <a
-          className="text-xl font-bold text-primary flex items-center space-x-2"
-          href="/portfolio-react/#hero"
+          href={`${base}#hero`}
+          className="font-display text-lg font-bold tracking-tight text-foreground"
         >
-          <img
-            src={isDarkMode ? LogoDark : LogoLight}
-            alt="Logo"
-            className="w-8 h-8 transition-all duration-300"
-          />
-          <span className="relative z-10 font-display tracking-wide">
-            <span className="text-glow text-foreground">Xavi Algarra</span> {t.portfolio}
-          </span>
+          Xavi Algarra
         </a>
 
-        {/* Menú de escritorio */}
-        <div className="hidden md:flex items-center space-x-6">
+        {/* Escritorio */}
+        <div className="hidden items-center gap-7 md:flex">
           {navItems.map((item) => (
             <a
               key={item.name}
               href={item.href}
-              className="nav-link text-foreground/80 hover:text-primary transition-colors duration-300"
+              className="nav-link text-foreground/80 transition-colors hover:text-primary"
             >
               {item.name}
             </a>
           ))}
-
           <ThemeToggle />
-
           <select
             value={language}
             onChange={handleLangChange}
-            className="bg-foreground/5 border border-border rounded px-2 py-1 text-sm text-primary hover:border-primary"
+            aria-label="Language"
+            className="rounded-sm border border-border bg-transparent px-2 py-1 font-mono text-xs text-foreground hover:border-primary"
           >
             <option value="ca">CAT</option>
             <option value="es">ESP</option>
@@ -111,10 +61,10 @@ export const Navbar = () => {
           </select>
         </div>
 
-        {/* Botón desplegable */}
+        {/* Botón móvil */}
         <button
           onClick={() => setIsMenuOpen((prev) => !prev)}
-          className="md:hidden p-2 text-foreground z-50"
+          className="z-50 p-2 text-foreground md:hidden"
           aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
         >
           {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -123,36 +73,35 @@ export const Navbar = () => {
         {/* Menú móvil */}
         <div
           className={cn(
-            "fixed inset-0 top-0 h-screen w-full z-40 bg-background/95 backdrop-blur-md",
-            "flex flex-col items-center justify-center overflow-y-auto",
-            "transition-all duration-300 md:hidden",
-            isMenuOpen
-              ? "opacity-100 pointer-events-auto"
-              : "opacity-0 pointer-events-none"
+            "fixed inset-0 z-40 flex h-screen w-full flex-col justify-center bg-background px-8",
+            "transition-opacity duration-200 md:hidden",
+            isMenuOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
           )}
         >
-          <div className="flex flex-col space-y-8 text-xl items-center">
+          <div className="flex flex-col gap-6">
             {navItems.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
                 onClick={() => setIsMenuOpen(false)}
-                className="font-display tracking-wide text-foreground/80 hover:text-primary transition-colors duration-300"
+                className="border-b border-border pb-3 font-display text-3xl font-bold tracking-tight text-foreground"
               >
                 {item.name}
               </a>
             ))}
-            <ThemeToggle onClickOutside={() => setIsMenuOpen(false)} />
-
-            <select
-              value={language}
-              onChange={handleLangChange}
-              className="bg-transparent border border-border rounded px-2 py-1 text-sm text-foreground hover:border-primary"
-            >
-              <option value="ca">CAT</option>
-              <option value="es">🇪🇸 ESP</option>
-              <option value="en">🇬🇧 ENG</option>
-            </select>
+            <div className="flex items-center gap-4 pt-2">
+              <ThemeToggle onClickOutside={() => setIsMenuOpen(false)} />
+              <select
+                value={language}
+                onChange={handleLangChange}
+                aria-label="Language"
+                className="rounded-sm border border-border bg-transparent px-2 py-1 font-mono text-sm text-foreground"
+              >
+                <option value="ca">CAT</option>
+                <option value="es">ESP</option>
+                <option value="en">ENG</option>
+              </select>
+            </div>
           </div>
         </div>
       </div>

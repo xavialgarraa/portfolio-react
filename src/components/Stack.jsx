@@ -1,47 +1,30 @@
 import { translationsStack } from "../translations/TranslationStack";
 import { useLanguage } from "../context/LanguageContext";
-import { MotionSection } from "./MotionSection";
-import { SplitWords } from "./SplitWords";
-import { GlassCard } from "./GlassCard";
+import { SectionHead } from "./SectionHead";
 
 export const Stack = () => {
   const { language } = useLanguage();
   const t = translationsStack[language];
 
   return (
-    <MotionSection id="stack" className="py-24 px-6">
-      <div className="max-w-5xl mx-auto text-center space-y-12">
-        <SplitWords
-          className="section-title text-4xl md:text-5xl"
-          segments={[
-            { text: t.heading },
-            { text: t.highlight, className: "text-primary" },
-          ]}
-        />
-        <p className="text-muted-foreground max-w-2xl mx-auto">
-          {t.description}
-        </p>
+    <section id="stack" className="px-6 py-24">
+      <div className="mx-auto max-w-6xl">
+        <SectionHead title={t.heading} highlight={t.highlight} description={t.description} />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-left">
+        <dl className="border-t border-border">
           {t.groups.map((group) => (
-            <GlassCard key={group.key} className="p-6">
-              <h3 className="font-mono text-xs uppercase tracking-widest text-primary mb-4">
+            <div
+              key={group.key}
+              className="grid grid-cols-1 gap-2 border-b border-border py-5 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-8"
+            >
+              <dt className="font-mono text-xs uppercase tracking-wider text-primary">
                 {t.groupLabels[group.key]}
-              </h3>
-              <ul className="flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-md border border-border px-3 py-1.5 text-sm text-foreground"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </GlassCard>
+              </dt>
+              <dd className="text-lg font-medium">{group.items.join(" · ")}</dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </div>
-    </MotionSection>
+    </section>
   );
 };
