@@ -12,13 +12,13 @@ const ICE = "#b9e4ff";
 const BALL = "#ffd23f";
 const INK = "#12201a";
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const easeInOut = (p) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
 
 /**
  * Campo interactivo del hero.
- * 1) Un escáner cruza el campo y «detecta» a los 22 jugadores (caja + id).
- * 2) Luego el campo sigue vivo: los jugadores se mueven y el balón reacciona al ratón.
- * 3) Meter gol en cualquiera de las dos porterías suma; `onGoal` avisa al hero.
+ * 1) Al cargar solo hay un balón detectado, con un pulso suave que invita a tocarlo.
+ * 2) Al tocarlo, una onda sale del balón y «detecta» a los 22 jugadores (caja + id).
+ * 3) Desde ahí el campo está vivo: los jugadores se mueven con el balón.
+ * 4) Meter gol en cualquiera de las dos porterías suma; `onGoal` avisa al hero.
  */
 export const PitchCanvas = ({ onGoal }) => {
   const ref = useRef(null);
@@ -29,6 +29,8 @@ export const PitchCanvas = ({ onGoal }) => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const start = performance.now();
     let W = 0, H = 0, dpr = 1, raf = 0, visible = true, last = start, goals = 0;
+    // activación: la onda parte de donde estaba el balón cuando se tocó
+    const wave = { on: reduce, at: 0, cx: 0, cy: 0 };
 
     const players = [];
     SIDE.forEach(([x, y], i) => {
@@ -52,8 +54,8 @@ export const PitchCanvas = ({ onGoal }) => {
     const mouse = { x: -999, y: -999, vx: 0, vy: 0 };
 
     const resetBall = () => {
-      ball.x = W * 0.68; ball.y = H * 0.55;
-      ball.vx = -0.7; ball.vy = -0.25;
+      ball.x = W * 0.72; ball.y = H * 0.6;
+      ball.vx = -0.45; ball.vy = -0.1;
       ball.scored = false; ball.trail.length = 0;
     };
 
@@ -111,6 +113,7 @@ export const PitchCanvas = ({ onGoal }) => {
         if (!ball.scored) {
           const dx = ball.x - mouse.x, dy = ball.y - mouse.y, d = Math.hypot(dx, dy), R = 60;
           if (d < R && d > 0.01) {
+            if (!wave.on) { wave.on = true; wave.at = t; wave.cx = ball.x; wave.cy = ball.y; }
             const f = 1 - d / R;
             ball.vx += (dx / d) * f * 2.4 + mouse.vx * 0.12 * f;
             ball.vy += (dy / d) * f * 2.4 + mouse.vy * 0.12 * f;
@@ -148,17 +151,16 @@ export const PitchCanvas = ({ onGoal }) => {
       ctx.strokeRect(-2, goalTop, 18, goalBot - goalTop);
       ctx.strokeRect(W - 16, goalTop, 18, goalBot - goalTop);
 
-      /* — escáner (dirige la detección) — */
-      const p = clamp((t - 0.5) / 1.1, 0, 1);
-      const scanX = easeInOut(p) * W;
-      if (!reduce && p > 0 && p < 1) {
-        const g = ctx.createLinearGradient(scanX - 70, 0, scanX, 0);
-        g.addColorStop(0, "rgba(255,255,255,0)");
-        g.addColorStop(1, "rgba(255,255,255,0.16)");
-        ctx.fillStyle = g;
-        ctx.fillRect(scanX - 70, 0, 70, H);
-        ctx.fillStyle = "rgba(255,255,255,0.9)";
-        ctx.fillRect(scanX - 1, 0, 2, H);
+      /* — onda de detección desde el balón — */
+      const maxR = Math.hypot(W, H);
+      const wp = wave.on && !reduce ? clamp((t - wave.at) / 1.5, 0, 1) : 0;
+      const waveR = (1 - Math.pow(1 - wp, 2.2)) * maxR;
+      if (wp > 0 && wp < 1) {
+        ctx.strokeStyle = `rgba(255,255,255,${0.55 * (1 - wp)})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(wave.cx, wave.cy, waveR, 0, 6.283);
+        ctx.stroke();
       }
 
       /* — jugadores — */
@@ -170,13 +172,16 @@ export const PitchCanvas = ({ onGoal }) => {
         // suavizado: la formación se mueve como un bloque, sin saltos
         if (pl.x < 0 || reduce) { pl.x = tx; pl.y = ty; }
         else { const k = 1 - Math.pow(0.94, dt); pl.x += (tx - pl.x) * k; pl.y += (ty - pl.y) * k; }
-        if (pl.detected < 0 && p > 0 && scanX >= pl.x) pl.detected = t;
+        if (pl.detected < 0 && wave.on && !reduce && Math.hypot(pl.x - wave.cx, pl.y - wave.cy) <= waveR) pl.detected = t;
+        if (pl.detected < 0) continue;
 
         const color = pl.team === 0 ? CORAL : ICE;
+        ctx.globalAlpha = clamp((t - pl.detected) / 0.4, 0, 1);
         ctx.fillStyle = color;
         ctx.beginPath();
         ctx.arc(pl.x, pl.y, 2.6, 0, 6.283);
         ctx.fill();
+        ctx.globalAlpha = 1;
 
         let a = 0;
         if (pl.detected >= 0 && t - pl.detected < 1) a = Math.max(a, 1 - (t - pl.detected));
@@ -186,7 +191,18 @@ export const PitchCanvas = ({ onGoal }) => {
       }
 
       /* — balón — */
-      if (p > 0.15 || reduce) {
+      if (t > 0.9 || reduce) {
+        // antes de tocarlo, un pulso suave cada pocos segundos invita a interactuar
+        if (!wave.on) {
+          const k = ((t - 1.5) % 3.5) / 1.4;
+          if (t > 1.5 && k < 1) {
+            ctx.strokeStyle = `rgba(255,210,63,${0.6 * (1 - k)})`;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(ball.x, ball.y, 14 + k * 30, 0, 6.283);
+            ctx.stroke();
+          }
+        }
         ball.trail.forEach(([tx, ty], i) => {
           ctx.fillStyle = `rgba(255,210,63,${(i / ball.trail.length) * 0.35})`;
           ctx.beginPath();

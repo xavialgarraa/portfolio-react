@@ -8,9 +8,9 @@ import { translationshero } from "../translations/TranslationHero";
 import { PitchCanvas } from "./PitchCanvas";
 
 const EGG = {
-  ca: { hint: "Prova de marcar", win: "Hat-trick. Parlem?" },
-  es: { hint: "Prueba a marcar", win: "Hat-trick. ¿Hablamos?" },
-  en: { hint: "Try to score", win: "Hat-trick. Shall we talk?" },
+  ca: { win: "Hat-trick. Parlem?" },
+  es: { win: "Hat-trick. ¿Hablamos?" },
+  en: { win: "Hat-trick. Shall we talk?" },
 };
 
 const CV_BY_LANG = { ca: CV_CA, es: CV_ES, en: CV_EN };
@@ -89,11 +89,7 @@ export const HeroSection = () => {
         <div className="pitch-fade absolute left-1/2 top-1/2 aspect-square w-[clamp(90px,18vw,180px)] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/25" />
       </div>
 
-{goals === 0 ? (
-        <p className="hero-rise pointer-events-none absolute bottom-8 left-10 hidden text-sm text-white/60 md:block" style={{ "--d": "2.4s" }}>
-          {egg.hint} →
-        </p>
-      ) : (
+{goals > 0 && (
         <p className="absolute bottom-8 right-10 z-10 text-sm font-medium text-white/90">
           {goals >= 3 ? (
             <a href="#contact" className="bg-signal px-3 py-2 font-semibold text-[#12201a] hover:opacity-90">
