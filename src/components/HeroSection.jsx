@@ -284,7 +284,7 @@ export const HeroSection = () => {
           <ProfileCard />
           <div className="col-span-2 md:col-span-1 flex flex-col gap-4">
             <StatusCard />
-            <GlassCard className="flex-grow flex items-center justify-center p-4">
+            <GlassCard className="hidden md:flex flex-grow items-center justify-center p-4">
               <Globe
                 className="w-14 h-14 text-primary/20 animate-[spin_10s_linear_infinite]"
                 strokeWidth={1}

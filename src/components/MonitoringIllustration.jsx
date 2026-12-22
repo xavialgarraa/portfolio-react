@@ -188,16 +188,16 @@ export const MonitoringIllustration = ({ language }) => {
       <div>
         <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-primary">{t.tableTitle}</p>
         <div className="overflow-hidden rounded-lg border border-border text-xs">
-          <div className="grid grid-cols-[1.6fr_1fr_1fr_1fr] bg-foreground/5 px-3 py-1.5 font-mono uppercase tracking-wider text-muted-foreground">
-            {t.table.map((h) => (
-              <span key={h}>{h}</span>
+          <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-3 bg-foreground/5 px-3 py-1.5 font-mono uppercase tracking-wider text-muted-foreground sm:grid-cols-[1.6fr_1fr_1fr_1fr]">
+            {t.table.map((h, i) => (
+              <span key={h} className={i === 2 ? "hidden sm:block" : undefined}>{h}</span>
             ))}
           </div>
           {ROWS.map(([name, dur, usual, st]) => (
-            <div key={name} className="grid grid-cols-[1.6fr_1fr_1fr_1fr] items-center border-t border-border px-3 py-1.5">
+            <div key={name} className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 border-t border-border px-3 py-1.5 sm:grid-cols-[1.6fr_1fr_1fr_1fr]">
               <span className="truncate font-mono">{name}</span>
               <span>{dur}</span>
-              <span className="text-muted-foreground">{usual}</span>
+              <span className="hidden text-muted-foreground sm:block">{usual}</span>
               <span>
                 <span className={`rounded border px-1.5 py-0.5 text-[10px] font-semibold uppercase ${CHIP[st]}`}>{t.states[st]}</span>
               </span>
