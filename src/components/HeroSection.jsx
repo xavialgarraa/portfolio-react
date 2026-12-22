@@ -79,7 +79,7 @@ export const HeroSection = () => {
   return (
     <section
       id="hero"
-      className="relative flex min-h-[min(100svh,880px)] flex-col justify-center overflow-hidden bg-pitch px-6 pb-20 pt-32 text-white md:pb-28 md:pt-40"
+      className="relative flex min-h-[min(100svh,880px)] flex-col justify-center overflow-hidden bg-pitch px-10 pb-20 pt-32 text-white md:pb-28 md:pt-40"
     >
       {/* Campo */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-7 bottom-4 top-[4.5rem]">

@@ -82,11 +82,20 @@ export const PitchCanvas = ({ onGoal }) => {
     });
     const teams = [{ presser: null, lock: 0 }, { presser: null, lock: 0 }];
     const ball = { x: 0, y: 0, vx: 0, vy: 0, r: BALL_R, scored: false, goalAt: 0, side: 0, userT: -99, trail: [] };
-    const mouse = { x: -999, y: -999, vx: 0, vy: 0 };
+    const mouse = { x: -999, y: -999, vx: 0, vy: 0, touch: false };
 
     const resetBall = (center) => {
       if (center) { ball.x = W * 0.5; ball.y = H * 0.5; ball.vx = 0; ball.vy = 0; }
-      else { ball.x = W * 0.72; ball.y = H * 0.6; ball.vx = -0.45; ball.vy = -0.1; }
+      else {
+        ball.x = W * 0.72; ball.y = H * 0.6; ball.vx = -0.45; ball.vy = -0.1;
+        const h1 = canvas.closest("section")?.querySelector("h1");
+        if (W < 640 && h1) {
+          // móvil: el texto ocupa casi todo el ancho; el hueco libre queda a la derecha de la primera línea del nombre
+          const hr = h1.getBoundingClientRect(), cr = canvas.getBoundingClientRect();
+          ball.x = W * 0.74; ball.y = clamp(hr.top - cr.top + hr.height * 0.14, 20, H - 20);
+          ball.vx = 0; ball.vy = 0;
+        }
+      }
       ball.scored = false; ball.trail.length = 0;
     };
     const toBase = (pl) => { pl.x = pl.bx * W; pl.y = pl.by * H; pl.vx = 0; pl.vy = 0; };
@@ -115,6 +124,16 @@ export const PitchCanvas = ({ onGoal }) => {
       mouse.x = x; mouse.y = y;
     };
     const onLeave = () => { mouse.x = -999; mouse.y = -999; };
+    // En táctil, deslizar el dedo hace scroll y apenas genera movimientos: un toque patea el balón
+    let tapTimer = 0;
+    const onDown = (e) => {
+      if (e.pointerType !== "touch") return;
+      const r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left - NET; mouse.y = e.clientY - r.top;
+      mouse.vx = 0; mouse.vy = 0; mouse.touch = true;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { onLeave(); mouse.touch = false; }, 150);
+    };
 
     const label = (text, x, y, color, alpha) => {
       ctx.font = '11px "Spline Sans Mono", ui-monospace, monospace';
@@ -216,7 +235,7 @@ export const PitchCanvas = ({ onGoal }) => {
       if (!reduce) {
         // patada del visitante (campo de repulsión alrededor del cursor)
         if (!ball.scored) {
-          const dx = ball.x - mouse.x, dy = ball.y - mouse.y, d = Math.hypot(dx, dy), R = 60;
+          const dx = ball.x - mouse.x, dy = ball.y - mouse.y, d = Math.hypot(dx, dy), R = mouse.touch ? 90 : 60;
           if (d < R && d > 0.01) {
             const f = 1 - d / R;
             ball.vx += ((dx / d) * f * 2.4 + mouse.vx * 0.12 * f) * Math.min(dt, 1.5);
@@ -499,6 +518,7 @@ export const PitchCanvas = ({ onGoal }) => {
     const ro = new ResizeObserver(resize);
     ro.observe(canvas.parentElement);
     window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerdown", onDown, { passive: true });
     window.addEventListener("blur", onLeave);
     document.addEventListener("pointerleave", onLeave);
     let io;
@@ -516,6 +536,8 @@ export const PitchCanvas = ({ onGoal }) => {
       ro.disconnect();
       io?.disconnect();
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onDown);
+      clearTimeout(tapTimer);
       window.removeEventListener("blur", onLeave);
       document.removeEventListener("pointerleave", onLeave);
     };
