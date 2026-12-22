@@ -5,6 +5,13 @@ import CV_ES from "../assets/cv-es.pdf";
 import CV_EN from "../assets/cv-en.pdf";
 import { useLanguage } from "../context/LanguageContext";
 import { translationshero } from "../translations/TranslationHero";
+import { PitchCanvas } from "./PitchCanvas";
+
+const EGG = {
+  ca: { hint: "Prova de marcar", win: "Hat-trick. Parlem?" },
+  es: { hint: "Prueba a marcar", win: "Hat-trick. ¿Hablamos?" },
+  en: { hint: "Try to score", win: "Hat-trick. Shall we talk?" },
+};
 
 const CV_BY_LANG = { ca: CV_CA, es: CV_ES, en: CV_EN };
 
@@ -36,22 +43,22 @@ const useCountUp = (to, delayMs, durationMs = 700) => {
  * Caja de detección alrededor de una palabra: marco con cuatro tiradores,
  * etiqueta «clase confianza» y confianza que sube al fijarse la caja.
  */
-const Detection = ({ cls, conf, delay, children }) => {
+const Detection = ({ cls, conf, delay, tone, children }) => {
   const value = useCountUp(conf, Math.round(delay * 1000) + 150);
   return (
     <span className="relative inline-block px-3 py-1">
       <span className="hero-name relative">{children}</span>
       <span
         aria-hidden="true"
-        className="det-frame pointer-events-none absolute inset-0 border-[3px] border-signal"
+        className={`det-frame pointer-events-none absolute inset-0 border-[3px] ${tone.border}`}
         style={{ "--d": `${delay}s` }}
       >
         {["-left-[7px] -top-[7px]", "-right-[7px] -top-[7px]", "-bottom-[7px] -left-[7px]", "-bottom-[7px] -right-[7px]"].map(
           (pos) => (
-            <i key={pos} className={`absolute h-[11px] w-[11px] bg-signal ${pos}`} />
+            <i key={pos} className={`absolute h-[11px] w-[11px] ${tone.bg} ${pos}`} />
           )
         )}
-        <b className="absolute -top-[2.1rem] left-[-3px] whitespace-nowrap bg-signal px-2 py-1 font-mono text-sm font-medium not-italic leading-none tracking-normal text-[#12201a]">
+        <b className={`absolute -top-[2.1rem] left-[-3px] whitespace-nowrap ${tone.bg} px-2 py-1 font-mono text-sm font-medium not-italic leading-none tracking-normal text-[#12201a]`}>
           {cls} {value.toFixed(2)}
         </b>
       </span>
@@ -66,32 +73,46 @@ const Detection = ({ cls, conf, delay, children }) => {
 export const HeroSection = () => {
   const { language } = useLanguage();
   const t = translationshero[language];
+  const [goals, setGoals] = useState(0);
+  const egg = EGG[language] || EGG.es;
 
   return (
     <section
       id="hero"
-      className="relative overflow-hidden bg-pitch px-6 pb-20 pt-32 text-white md:pb-28 md:pt-44"
+      className="relative flex min-h-[min(100svh,880px)] flex-col justify-center overflow-hidden bg-pitch px-6 pb-20 pt-32 text-white md:pb-28 md:pt-40"
     >
       {/* Campo */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-4 top-[4.5rem]">
         <div className="pitch-fade absolute inset-0 border-2 border-white/25" />
         <div className="pitch-center absolute inset-y-0 left-1/2 border-l-2 border-white/25" />
+        <PitchCanvas onGoal={setGoals} />
         <div className="pitch-fade absolute left-1/2 top-1/2 aspect-square w-[clamp(90px,18vw,180px)] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/25" />
       </div>
-      {/* Escáner */}
-      <div
-        aria-hidden="true"
-        className="hero-scan pointer-events-none absolute bottom-4 top-[4.5rem] w-[2px] bg-signal/80"
-      />
 
-      <div className="relative mx-auto max-w-6xl">
+{goals === 0 ? (
+        <p className="hero-rise pointer-events-none absolute bottom-8 left-10 hidden text-sm text-white/60 md:block" style={{ "--d": "2.4s" }}>
+          {egg.hint} →
+        </p>
+      ) : (
+        <p className="absolute bottom-8 right-10 z-10 text-sm font-medium text-white/90">
+          {goals >= 3 ? (
+            <a href="#contact" className="bg-signal px-3 py-2 font-semibold text-[#12201a] hover:opacity-90">
+              {egg.win}
+            </a>
+          ) : (
+            <span aria-live="polite">{goals}/3</span>
+          )}
+        </p>
+      )}
+
+      <div className="relative mx-auto w-full max-w-6xl">
         <p className="hero-rise mb-16 text-base text-white/85 md:mb-20" style={{ "--d": "0.3s" }}>
           {t.tagline1}
         </p>
 
         <h1 className="mb-10 flex flex-wrap gap-x-8 gap-y-10 font-display text-[clamp(3.2rem,11vw,8.5rem)] font-extrabold leading-none tracking-tight">
-          <Detection cls="data" conf={0.97} delay={0.85}>Xavi</Detection>
-          <Detection cls="cloud" conf={0.94} delay={1.2}>Algarra</Detection>
+          <Detection cls="data" conf={0.97} delay={0.8} tone={{ border: "border-signal", bg: "bg-signal" }}>Xavi</Detection>
+          <Detection cls="cloud" conf={0.94} delay={1.05} tone={{ border: "border-ice", bg: "bg-ice" }}>Algarra</Detection>
         </h1>
 
         <p className="hero-rise mb-9 max-w-xl text-lg leading-relaxed text-white/90" style={{ "--d": "1.6s" }}>

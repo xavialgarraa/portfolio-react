@@ -44,7 +44,8 @@
 
   --color-card: hsl(var(--card));
   --color-pitch: #1f5c3d;
-  --color-signal: #ffd23f;
+  --color-signal: #ff7a59;
+  --color-ice: #b9e4ff;
 
   /* Stack display: Bigger Display (custom local) → Space Grotesk */
   --font-display: "Bricolage Grotesque", ui-sans-serif, sans-serif;
