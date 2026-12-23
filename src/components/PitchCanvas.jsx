@@ -88,13 +88,6 @@ export const PitchCanvas = ({ onGoal }) => {
       if (center) { ball.x = W * 0.5; ball.y = H * 0.5; ball.vx = 0; ball.vy = 0; }
       else {
         ball.x = W * 0.72; ball.y = H * 0.6; ball.vx = -0.45; ball.vy = -0.1;
-        const h1 = canvas.closest("section")?.querySelector("h1");
-        if (W < 640 && h1) {
-          // móvil: el texto ocupa casi todo el ancho; el hueco libre queda a la derecha de la primera línea del nombre
-          const hr = h1.getBoundingClientRect(), cr = canvas.getBoundingClientRect();
-          ball.x = W * 0.74; ball.y = clamp(hr.top - cr.top + hr.height * 0.14, 20, H - 20);
-          ball.vx = 0; ball.vy = 0;
-        }
       }
       ball.scored = false; ball.trail.length = 0;
     };
@@ -230,6 +223,7 @@ export const PitchCanvas = ({ onGoal }) => {
       const goalTop = H * 0.41, goalBot = H * 0.59;
       const live = st.mode !== "idle";
       const sc = clamp(W / 1400, 0.6, 1.2);
+      const u = W < 500 ? 0.75 : 1; // tamaño relativo de cajas en campos pequeños
 
       /* — física del balón — */
       if (!reduce) {
@@ -467,7 +461,7 @@ export const PitchCanvas = ({ onGoal }) => {
         const dm = Math.hypot(pl.x - mouse.x, pl.y - mouse.y);
         if (dm < 90) a = Math.max(a, 1 - dm / 90);
         a *= fade;
-        if (a > 0.02) box(pl.x - 7, pl.y - 13, 14, 26, color, a, `#${pl.id}`);
+        if (a > 0.02) box(pl.x - 7 * u, pl.y - 13 * u, 14 * u, 26 * u, color, a, `#${pl.id}`);
       }
 
       /* — balón — */

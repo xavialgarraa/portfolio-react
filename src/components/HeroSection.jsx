@@ -98,10 +98,14 @@ export const HeroSection = () => {
   return (
     <section
       id="hero"
-      className="relative flex min-h-[min(100svh,880px)] flex-col justify-center overflow-hidden bg-pitch px-10 pb-20 pt-32 text-white md:pb-28 md:pt-40"
+      className="relative flex min-h-[min(100svh,880px)] flex-col justify-center overflow-hidden bg-pitch px-10 pb-8 pt-20 text-white md:pb-28 md:pt-40"
     >
       {/* Campo */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-7 bottom-4 top-[4.5rem]">
+      {/* Móvil: el campo es un panel apaisado 3:2 bajo el texto. Escritorio: fondo de todo el hero. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative order-last mt-6 aspect-[16/10] w-full md:absolute md:inset-x-7 md:bottom-4 md:top-[4.5rem] md:mt-0 md:aspect-auto md:w-auto"
+      >
         <div className="pitch-fade absolute inset-0 border-2 border-white/25" />
         <div className="pitch-center absolute inset-y-0 left-1/2 border-l-2 border-white/25" />
         <PitchCanvas onGoal={setGoals} />
@@ -121,23 +125,23 @@ export const HeroSection = () => {
       )}
 
       <div ref={contentRef} className="relative mx-auto w-full max-w-6xl">
-        <p className="hero-rise mb-16 text-base text-white/85 md:mb-20" style={{ "--d": "0.3s" }}>
+        <p className="hero-rise mb-10 text-sm text-white/85 md:mb-20 md:text-base" style={{ "--d": "0.3s" }}>
           {t.tagline1}
         </p>
 
-        <h1 className="mb-10 flex flex-wrap gap-x-8 gap-y-10 font-display text-[clamp(3.2rem,11vw,8.5rem)] font-extrabold leading-none tracking-tight">
+        <h1 className="mb-7 flex flex-wrap gap-x-4 gap-y-8 font-display text-[clamp(2.4rem,10vw,8.5rem)] md:mb-10 md:gap-x-8 md:gap-y-10 font-extrabold leading-none tracking-tight">
           <Detection cls="data" conf={0.97} delay={0.8} tone={{ border: "border-signal", bg: "bg-signal" }}>Xavi</Detection>
           <Detection cls="cloud" conf={0.94} delay={1.05} tone={{ border: "border-ice", bg: "bg-ice" }}>Algarra</Detection>
         </h1>
 
-        <p className="hero-rise mb-9 max-w-xl text-lg leading-relaxed text-white/90" style={{ "--d": "1.6s" }}>
+        <p className="hero-rise mb-6 max-w-xl text-[0.95rem] leading-relaxed text-white/90 max-md:[@media(max-height:680px)]:hidden md:mb-9 md:text-lg" style={{ "--d": "1.6s" }}>
           {t.description}
         </p>
 
-        <div className="hero-rise flex flex-wrap items-center gap-3" style={{ "--d": "1.75s" }}>
+        <div className="hero-rise flex flex-wrap items-center gap-2 md:gap-3" style={{ "--d": "1.75s" }}>
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 bg-white px-5 py-3 font-semibold text-[#12201a] transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-2 bg-white px-4 py-2.5 text-sm font-semibold md:px-5 md:py-3 md:text-base text-[#12201a] transition-opacity hover:opacity-90"
           >
             {t.button}
             <ArrowDown className="h-4 w-4" />
@@ -145,7 +149,7 @@ export const HeroSection = () => {
           <a
             href={CV_BY_LANG[language] || CV_EN}
             download
-            className="inline-flex items-center gap-2 border border-white/60 px-5 py-3 font-semibold transition-colors hover:bg-white hover:text-[#12201a]"
+            className="inline-flex items-center gap-2 border border-white/60 px-4 py-2.5 text-sm font-semibold md:px-5 md:py-3 md:text-base transition-colors hover:bg-white hover:text-[#12201a]"
           >
             <Download className="h-4 w-4" />
             {t.ctaCV}
@@ -155,7 +159,7 @@ export const HeroSection = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="p-3 text-white/80 transition-colors hover:text-white"
+            className="p-2.5 text-white/80 transition-colors hover:text-white md:p-3"
           >
             <Github className="h-5 w-5" />
           </a>
@@ -164,7 +168,7 @@ export const HeroSection = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="p-3 text-white/80 transition-colors hover:text-white"
+            className="p-2.5 text-white/80 transition-colors hover:text-white md:p-3"
           >
             <Linkedin className="h-5 w-5" />
           </a>
