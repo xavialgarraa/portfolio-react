@@ -473,7 +473,7 @@ const ALL_PROJECTS = [
     links: {
       github: null,
       demo: null,
-      website: "https://laresacadeportiva.com",
+      instagram: "https://www.instagram.com/laresacadeportiva_",
     },
     i18n: {
       ca: {

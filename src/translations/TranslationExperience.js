@@ -24,6 +24,19 @@ export const translationsExperience = {
         tags: ["OBS", "Uno Overlays", "Adobe Premiere", "Live Broadcast"],
       },
       {
+        role: "Comentarista esportiu",
+        company: "Hoquei patins i bàsquet",
+        period: "",
+        duration: "Hoquei · Bàsquet",
+        description:
+          "Narració en directe de partits d'hoquei patins (Eurockey i CH Lloret) i de bàsquet (Lloret). En el bàsquet, a més, realitzo l'emissió i produeixo els grafismes en directe.",
+        tags: ["Live Commentary", "OBS", "Uno Overlays", "Live Broadcast"],
+        links: [
+          { label: "Veure una retransmissió d'hoquei", href: "https://www.youtube.com/live/neOOq13DiRg" },
+          { label: "Veure una retransmissió de bàsquet", href: "https://www.youtube.com/live/3DE_rvk263E" },
+        ],
+      },
+      {
         role: "IT Support Engineering Intern",
         company: "CPNL",
         period: "Set 2025 – Feb 2026",
@@ -69,6 +82,19 @@ export const translationsExperience = {
         tags: ["OBS", "Uno Overlays", "Adobe Premiere", "Live Broadcast"],
       },
       {
+        role: "Comentarista deportivo",
+        company: "Hockey patines y baloncesto",
+        period: "",
+        duration: "Hockey · Baloncesto",
+        description:
+          "Narración en directo de partidos de hockey patines (Eurockey y CH Lloret) y de baloncesto (Lloret). En el baloncesto, además, realizo la emisión y produzco los grafismos en directo.",
+        tags: ["Live Commentary", "OBS", "Uno Overlays", "Live Broadcast"],
+        links: [
+          { label: "Ver una retransmisión de hockey", href: "https://www.youtube.com/live/neOOq13DiRg" },
+          { label: "Ver una retransmisión de baloncesto", href: "https://www.youtube.com/live/3DE_rvk263E" },
+        ],
+      },
+      {
         role: "IT Support Engineering Intern",
         company: "CPNL",
         period: "Sep 2025 – Feb 2026",
@@ -112,6 +138,19 @@ export const translationsExperience = {
         description:
           "Live football broadcasting, real-time on-air graphics with OBS and Uno Overlays, and video editing with Adobe Premiere.",
         tags: ["OBS", "Uno Overlays", "Adobe Premiere", "Live Broadcast"],
+      },
+      {
+        role: "Sports Commentator",
+        company: "Roller hockey & basketball",
+        period: "",
+        duration: "Hockey · Basketball",
+        description:
+          "Live commentary for roller hockey (Eurockey and CH Lloret) and basketball (Lloret) matches. On the basketball broadcasts I also direct the production and run the on-air graphics.",
+        tags: ["Live Commentary", "OBS", "Uno Overlays", "Live Broadcast"],
+        links: [
+          { label: "Watch a hockey broadcast", href: "https://www.youtube.com/live/neOOq13DiRg" },
+          { label: "Watch a basketball broadcast", href: "https://www.youtube.com/live/3DE_rvk263E" },
+        ],
       },
       {
         role: "IT Support Engineering Intern",

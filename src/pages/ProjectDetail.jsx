@@ -1,6 +1,7 @@
-import { useRef } from "react";
+import { useCallback, useRef, useState } from "react";
+import { Lightbox } from "../components/Lightbox";
 import { Link, Navigate, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Github, ExternalLink, Quote } from "lucide-react";
+import { ArrowLeft, ArrowRight, Github, ExternalLink, Instagram, Quote } from "lucide-react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { useLanguage } from "../context/LanguageContext";
@@ -23,6 +24,8 @@ export const ProjectDetail = () => {
   const t = translationsProjects[language];
   const project = getProjectById(id);
   const mainRef = useRef(null);
+  const [zoom, setZoom] = useState(null); // null | "cover" | índice de galería
+  const closeZoom = useCallback(() => setZoom(null), []);
   // todo lo que queda bajo el pliegue aparece al llegar a ello
   useRevealTargets(mainRef, ":scope > div:nth-of-type(2) > *:not(header), :scope > nav", id);
 
@@ -33,19 +36,20 @@ export const ProjectDetail = () => {
   const wrapW = "max-w-5xl";
   const image = PROJECT_IMAGES[project.id];
   const media = PROJECT_MEDIA[project.id];
+  const zoomImages = zoom === "cover" ? [image] : media?.gallery || [];
+  const zoomIndex = zoom === "cover" ? 0 : zoom;
 
   const index = projects.findIndex((p) => p.id === project.id);
   const prevProject = projects[(index - 1 + projects.length) % projects.length];
   const nextProject = projects[(index + 1) % projects.length];
 
-  const primaryLink =
-    project.links?.demo || project.links?.website
-      ? {
-          href: project.links.demo || project.links.website,
-          Icon: ExternalLink,
-          label: project.links.demo ? t.linkDemo : t.linkWebsite,
-        }
-      : null;
+  const primaryLink = project.links?.demo
+    ? { href: project.links.demo, Icon: ExternalLink, label: t.linkDemo }
+    : project.links?.website
+      ? { href: project.links.website, Icon: ExternalLink, label: t.linkWebsite }
+      : project.links?.instagram
+        ? { href: project.links.instagram, Icon: Instagram, label: t.linkInstagram }
+        : null;
   const secondaryLinks = [
     project.links?.github && {
       href: project.links.github,
@@ -118,9 +122,14 @@ export const ProjectDetail = () => {
           </header>
 
           {image && !project.illustration && (
-            <div className="rise-in flex w-full justify-center overflow-hidden rounded-xl border border-border bg-card" style={{ "--d": "0.3s" }}>
+            <button
+              type="button"
+              onClick={() => setZoom("cover")}
+              className="rise-in flex w-full cursor-zoom-in justify-center overflow-hidden rounded-xl border border-border bg-card"
+              style={{ "--d": "0.3s" }}
+            >
               <img src={image} alt="" className="block h-auto max-h-[38rem] w-auto max-w-full object-contain" />
-            </div>
+            </button>
           )}
 
           {project.illustration && (
@@ -167,9 +176,12 @@ export const ProjectDetail = () => {
               </h2>
               <div data-gallery className={`grid grid-cols-2 gap-3 ${media.gallery.length % 3 === 0 ? "md:grid-cols-3" : ""}`}>
                 {media.gallery.map((src, i) => (
-                  <div
+                  <button
+                    type="button"
                     key={i}
-                    className="aspect-[16/10] overflow-hidden rounded-lg border border-border bg-card"
+                    onClick={() => setZoom(i)}
+                    aria-label={`${t.galleryLabel} ${i + 1}`}
+                    className="aspect-[16/10] cursor-zoom-in overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-primary/60"
                   >
                     <img
                       src={src}
@@ -177,7 +189,7 @@ export const ProjectDetail = () => {
                       loading="lazy"
                       className="h-full w-full object-contain"
                     />
-                  </div>
+                  </button>
                 ))}
               </div>
             </section>
@@ -280,6 +292,12 @@ export const ProjectDetail = () => {
       </main>
 
       <Footer />
+      <Lightbox
+        images={zoomImages}
+        index={zoomIndex}
+        onClose={closeZoom}
+        onIndex={setZoom}
+      />
     </div>
   );
 };
