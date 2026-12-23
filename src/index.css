@@ -141,6 +141,16 @@
     scroll-behavior: smooth;
   }
 
+  /* Al saltar a una sección (#about…) la barra fija (3.5rem) no tapa el título en móvil. */
+  section[id]:not(#hero) {
+    scroll-margin-top: 3.5rem;
+  }
+  @media (min-width: 768px) {
+    section[id]:not(#hero) {
+      scroll-margin-top: 0;
+    }
+  }
+
   body {
     font-family: var(--font-sans);
   }
