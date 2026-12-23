@@ -1,5 +1,5 @@
-import { Suspense, lazy, useRef } from "react";
-import { Maximize } from "lucide-react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
+import { Maximize, Minimize } from "lucide-react";
 
 import { MonitoringIllustration } from "./MonitoringIllustration";
 
@@ -111,23 +111,58 @@ const DashboardEmbed = () => (
   />
 );
 
-const FullscreenButton = ({ target }) => (
+/**
+ * Ampliar una ilustración. Primero se intenta la pantalla completa nativa; si el navegador
+ * no la ofrece para elementos sueltos (iPhone/Safari) o la rechaza, la figura se amplía
+ * sobre la propia página (clase figure-pseudo). Se cierra con el botón o con Esc.
+ */
+const useExpand = (ref) => {
+  const [pseudo, setPseudo] = useState(false);
+
+  useEffect(() => {
+    if (!pseudo) return;
+    const onKey = (e) => { if (e.key === "Escape") setPseudo(false); };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
+  }, [pseudo]);
+
+  const toggle = async () => {
+    const el = ref.current;
+    if (!el) return;
+    if (pseudo) { setPseudo(false); return; }
+    if (document.fullscreenElement) { await document.exitFullscreen?.(); return; }
+    const request = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!request) { setPseudo(true); return; }
+    try {
+      await request.call(el);
+    } catch {
+      setPseudo(true);
+    }
+  };
+  return { pseudo, toggle };
+};
+
+const FullscreenButton = ({ expanded, onToggle }) => (
   <button
     type="button"
-    aria-label="Full screen"
-    onClick={() => target.current?.requestFullscreen?.()}
+    aria-label={expanded ? "Close full screen" : "Full screen"}
+    onClick={onToggle}
     className="absolute right-2 top-2 z-10 rounded-md bg-black/55 p-1.5 text-white backdrop-blur transition-colors hover:bg-black/75"
   >
-    <Maximize size={16} />
+    {expanded ? <Minimize size={16} /> : <Maximize size={16} />}
   </button>
 );
 
 const Figure = ({ kind, language }) => {
   const ref = useRef(null);
+  const { pseudo, toggle } = useExpand(ref);
+  const figClass = `figure-fs relative overflow-hidden rounded-xl border border-border${pseudo ? " figure-pseudo" : ""}`;
   if (kind === "dashboard") {
     return (
-      <figure ref={ref} className="figure-fs relative overflow-hidden rounded-xl border border-border">
-        <FullscreenButton target={ref} />
+      <figure ref={ref} className={figClass}>
+        <FullscreenButton expanded={pseudo} onToggle={toggle} />
         <DashboardEmbed />
         <figcaption className="border-t border-border px-3 py-1.5 text-[11px] uppercase tracking-wider text-muted-foreground">
           {DASH_CAPTION[language]}
@@ -138,8 +173,8 @@ const Figure = ({ kind, language }) => {
   const Kind = KINDS[kind];
   if (!Kind) return null;
   return (
-    <figure ref={ref} className="figure-fs relative overflow-hidden rounded-xl border border-border">
-      <FullscreenButton target={ref} />
+    <figure ref={ref} className={figClass}>
+      <FullscreenButton expanded={pseudo} onToggle={toggle} />
       {kind === "map" ? (
         <MapLive language={language} />
       ) : kind === "pipeline" ? (
