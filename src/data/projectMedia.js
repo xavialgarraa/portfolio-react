@@ -12,6 +12,7 @@ import VictorSoMobileHome from "../assets/projects/victorso/mobile-home.webp";
 import VictorSoMobileProducto from "../assets/projects/victorso/mobile-producto.webp";
 import VictorSoDemoVideo from "../assets/projects/victorso/demo-flow.mp4";
 
+import CommentaryEntrevista from "../assets/projects/commentary/entrevista.webp";
 import CommentaryCabina from "../assets/projects/commentary/cabina.webp";
 
 import AssessoriaIncidencias from "../assets/projects/assessoria-vinas/incidencias.jpg";
@@ -21,7 +22,7 @@ import AssessoriaComunidad from "../assets/projects/assessoria-vinas/comunidad.j
 import AssessoriaDemoVideo from "../assets/projects/assessoria-vinas/demo-flow.mp4";
 
 export const PROJECT_MEDIA = {
-  "sports-commentary": { gallery: [CommentaryCabina] },
+  "sports-commentary": { gallery: [CommentaryCabina, CommentaryEntrevista] },
   "victorso-shopify-storefront": {
     gallery: [
       VictorSoCategoria,

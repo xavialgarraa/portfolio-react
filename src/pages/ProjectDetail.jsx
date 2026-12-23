@@ -37,6 +37,7 @@ export const ProjectDetail = () => {
   const image = PROJECT_IMAGES[project.id];
   const media = PROJECT_MEDIA[project.id];
   const zoomImages = zoom === "cover" ? [image] : media?.gallery || [];
+  const few = (media?.gallery?.length || 0) <= 2;
   const zoomIndex = zoom === "cover" ? 0 : zoom;
 
   const index = projects.findIndex((p) => p.id === project.id);
@@ -176,20 +177,20 @@ export const ProjectDetail = () => {
               <h2 className="font-display font-bold text-sm uppercase tracking-wider text-primary mb-3">
                 {t.galleryLabel}
               </h2>
-              <div data-gallery className={`grid gap-3 ${media.gallery.length === 1 ? "max-w-xs grid-cols-1" : `grid-cols-2 ${media.gallery.length % 3 === 0 ? "md:grid-cols-3" : ""}`}`}>
+              <div data-gallery className={few ? "flex flex-wrap gap-3" : `grid grid-cols-2 gap-3 ${media.gallery.length % 3 === 0 ? "md:grid-cols-3" : ""}`}>
                 {media.gallery.map((src, i) => (
                   <button
                     type="button"
                     key={i}
                     onClick={() => setZoom(i)}
                     aria-label={`${t.galleryLabel} ${i + 1}`}
-                    className={`${media.gallery.length === 1 ? "aspect-[3/4]" : "aspect-[16/10]"} cursor-zoom-in overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-primary/60`}
+                    className={`${few ? "h-64 md:h-80" : "aspect-[16/10]"} cursor-zoom-in overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-primary/60`}
                   >
                     <img
                       src={src}
                       alt=""
                       loading="lazy"
-                      className="h-full w-full object-contain"
+                      className={few ? "h-full w-auto" : "h-full w-full object-contain"}
                     />
                   </button>
                 ))}
