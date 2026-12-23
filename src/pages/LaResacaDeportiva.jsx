@@ -275,7 +275,7 @@ function Footer() {
       <p>&copy; 2025 La Resaca Deportiva · Jorge & Xavi Algarra · Lloret de Mar</p>
       <div className="mt-3 flex justify-center gap-4">
         <a href="https://www.youtube.com/@laresacadeportiva" target="_blank"><Youtube className="w-5 h-5" /></a>
-        <a href="https://www.instagram.com/laresacadeportiva_" target="_blank"><Instagram className="w-5 h-5" /></a>
+        <a href="https://www.instagram.com/resacadeportiva_" target="_blank"><Instagram className="w-5 h-5" /></a>
       </div>
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

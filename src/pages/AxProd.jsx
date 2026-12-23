@@ -143,14 +143,14 @@ export const AxProd = () => {
           <p className="text-muted-foreground mt-2">Experiència en futbol i hoquei patins. Estil àgil i tècnic amb coneixement del joc i passió per comunicar.</p>
         </div>
         <div className="bg-card border border-border rounded-lg p-6 shadow-sm">
-          <a href="https://www.instagram.com/laresacadeportiva_" target="_blank" rel="noopener noreferrer">
+          <a href="https://www.instagram.com/resacadeportiva_" target="_blank" rel="noopener noreferrer">
             <h3 className="font-semibold text-lg text-lime-600 hover:underline">La Resaca Deportiva</h3>
           </a>
           <p className="text-muted-foreground mt-2">Canal de contingut esportiu local. Resums esportius de la setmana, entrevistes y més.</p>
           <div className="flex items-center gap-2 mt-3">
 
             <a
-              href="https://www.instagram.com/laresacadeportiva_" // reemplaza por tu enlace real
+              href="https://www.instagram.com/resacadeportiva_" // reemplaza por tu enlace real
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary hover:text-primary/80 transition"

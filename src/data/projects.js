@@ -520,7 +520,7 @@ const ALL_PROJECTS = [
     links: {
       github: null,
       demo: null,
-      instagram: "https://www.instagram.com/laresacadeportiva_",
+      instagram: "https://www.instagram.com/resacadeportiva_",
     },
     i18n: {
       ca: {
