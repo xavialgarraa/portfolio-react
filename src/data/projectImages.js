@@ -7,7 +7,7 @@ import KaraokeImg from "../assets/projects/karaoke.jpg";
 import ResacaImg from "../assets/projects/laresaca.jpg";
 import VictorSoHome from "../assets/projects/victorso/home.webp";
 import AssessoriaDashboard from "../assets/projects/assessoria-vinas/dashboard.jpg";
-import PalcoImg from "../assets/projects/palco.jpg";
+import PalcoImg from "../assets/projects/palco.webp";
 import SdgDashboardCover from "../assets/projects/sdg/dashboard-cover.svg";
 import SdgMapCover from "../assets/projects/sdg/map-cover.svg";
 import UpfCover from "../assets/projects/sdg/upf-cover.svg";
