@@ -90,7 +90,7 @@ export const ProjectDetail = () => {
                   {t.statusInProgress}
                 </span>
               )}
-              <span className="text-muted-foreground">{project.year}</span>
+              <span className="text-muted-foreground">{String(project.year).replace("present", t.yearPresent)}</span>
             </div>
             <h1 className="rise-in section-title text-3xl md:text-5xl" style={{ "--d": "0.1s" }}>{d.title}</h1>
             <p className="rise-in text-muted-foreground text-lg" style={{ "--d": "0.17s" }}>{d.summary}</p>

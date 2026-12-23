@@ -468,7 +468,7 @@ const ALL_PROJECTS = [
     category: "broadcast",
     featured: false,
     status: "completed",
-    year: "2021-2025",
+    year: "2021-present",
     stack: ["Live Commentary", "OBS", "Uno Overlays", "Live Direction", "YouTube"],
     video: "https://www.youtube.com/embed/neOOq13DiRg",
     links: {
