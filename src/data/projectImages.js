@@ -2,7 +2,6 @@
 // rejilla (ProjectCard) como la página de detalle (ProjectDetail) usen
 // la misma imagen. Proyectos sin entrada aquí no muestran imagen.
 
-import CommentaryImg from "../assets/projects/commentary/entrevista.webp";
 import VeoImg from "../assets/projects/veo.jpg";
 import KaraokeImg from "../assets/projects/karaoke.jpg";
 import ResacaImg from "../assets/projects/laresaca.jpg";
@@ -17,7 +16,6 @@ import SdgMonitoringCover from "../assets/projects/sdg/monitoring-cover.svg";
 export const PROJECT_IMAGES = {
   "veo-tactical-analysis": VeoImg,
   "custom-karaoke": KaraokeImg,
-  "sports-commentary": CommentaryImg,
   "la-resaca-deportiva": ResacaImg,
   "victorso-shopify-storefront": VictorSoHome,
   "assessoria-vinas-management": AssessoriaDashboard,
