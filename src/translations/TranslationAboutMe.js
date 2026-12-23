@@ -3,7 +3,7 @@ export const translationsAboutMe = {
     heading: "Sobre mi",
     subtitle: "Analyst a SDG Group · Enginyer informàtic per la UPF",
     paragraph1:
-      "Sóc Xavi, enginyer informàtic per la Universitat Pompeu Fabra (Barcelona) i Analyst a SDG Group, on treballo amb Azure i Power BI en un projecte de client del sector públic. Em moc a la intersecció entre dades, cloud i visió per computador — una combinació que ve de compaginar la carrera amb quatre anys treballant com a operador de grafismes i realitzador per a Fitel Televisió.",
+      "Xavi, enginyer informàtic per la Universitat Pompeu Fabra (Barcelona) i Analyst a SDG Group, on treballo amb Azure i Power BI en un projecte de client del sector públic. Em moc a la intersecció entre dades, cloud i visió per computador — una combinació que ve de compaginar la carrera amb quatre anys treballant com a operador de grafismes i realitzador per a Fitel Televisió.",
     paragraph2:
       "El meu TFG ha estat una pipeline completa d'IA aplicada a l'anàlisi tàctica del futbol amateur (nota 8,9/10). Gaudeixo especialment amb projectes on puc pensar en el problema abans que en la tecnologia, i construir coses que resolguin necessitats reals d'usuaris reals.",
     contact: "Contacta amb mi",
