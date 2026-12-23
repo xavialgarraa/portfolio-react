@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { PROJECT_IMAGES } from "../data/projectImages";
+import { PROJECT_IMAGES, PROJECT_THUMBS } from "../data/projectImages";
 
 /**
  * Fila de proyecto. Al pasar el ratón se enmarca con una caja de detección
@@ -7,7 +7,7 @@ import { PROJECT_IMAGES } from "../data/projectImages";
  */
 export const ProjectCard = ({ project, language, t }) => {
   const d = project.i18n[language];
-  const image = PROJECT_IMAGES[project.id];
+  const image = PROJECT_THUMBS[project.id] || PROJECT_IMAGES[project.id];
   const year = String(project.year).slice(0, 4);
   const inProgress = project.status === "in-progress";
 

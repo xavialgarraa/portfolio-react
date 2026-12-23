@@ -2,6 +2,7 @@
 // rejilla (ProjectCard) como la página de detalle (ProjectDetail) usen
 // la misma imagen. Proyectos sin entrada aquí no muestran imagen.
 
+import CommentaryThumb from "../assets/projects/commentary/entrevista.webp";
 import VeoImg from "../assets/projects/veo.jpg";
 import KaraokeImg from "../assets/projects/karaoke.jpg";
 import ResacaImg from "../assets/projects/laresaca.jpg";
@@ -24,4 +25,9 @@ export const PROJECT_IMAGES = {
   "sdg-interactive-maps": SdgMapCover,
   "sdg-azure-monitoring": SdgMonitoringCover,
   "upf-university-projects": UpfCover,
+};
+
+// Miniaturas solo para la lista de proyectos (sin portada en la página de detalle).
+export const PROJECT_THUMBS = {
+  "sports-commentary": CommentaryThumb,
 };
