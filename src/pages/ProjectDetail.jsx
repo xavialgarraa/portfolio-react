@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import { Lightbox } from "../components/Lightbox";
 import { Link, Navigate, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Github, ExternalLink, Instagram, Quote } from "lucide-react";
+import { ArrowLeft, ArrowRight, Github, ExternalLink, Instagram, Quote, Youtube } from "lucide-react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { useLanguage } from "../context/LanguageContext";
@@ -51,6 +51,8 @@ export const ProjectDetail = () => {
         ? { href: project.links.instagram, Icon: Instagram, label: t.linkInstagram }
         : null;
   const secondaryLinks = [
+    project.links?.youtubeHockey && { href: project.links.youtubeHockey, Icon: Youtube, label: t.linkHockey },
+    project.links?.youtubeBasket && { href: project.links.youtubeBasket, Icon: Youtube, label: t.linkBasket },
     project.links?.github && {
       href: project.links.github,
       Icon: Github,

@@ -464,6 +464,53 @@ const ALL_PROJECTS = [
     },
   },
   {
+    id: "sports-commentary",
+    category: "broadcast",
+    featured: false,
+    status: "completed",
+    year: "2021-2025",
+    stack: ["Narración en directo", "OBS", "Uno Overlays", "Realización", "YouTube"],
+    video: "https://www.youtube.com/embed/neOOq13DiRg",
+    links: {
+      github: null,
+      demo: null,
+      youtubeHockey: "https://www.youtube.com/live/neOOq13DiRg",
+      youtubeBasket: "https://www.youtube.com/live/3DE_rvk263E",
+    },
+    i18n: {
+      ca: {
+        title: "Comentarista esportiu en directe",
+        summary:
+          "Narració en directe d'hoquei patins (Eurockey i CH Lloret) i de bàsquet (Lloret); en bàsquet també realització i grafismes.",
+        problem:
+          "Les retransmissions esportives locals demanen narrar el joc amb ritme i, alhora, sostenir una producció en directe amb pocs mitjans.",
+        solution:
+          "Narració de partits d'hoquei patins amb Eurockey i el CH Lloret i de bàsquet a Lloret. En les emissions de bàsquet, a més, porto la realització i els grafismes en temps real amb OBS i Uno Overlays.",
+        result: "Emissions en directe a YouTube, amb narració, realització i grafisme integrats.",
+      },
+      es: {
+        title: "Comentarista deportivo en directo",
+        summary:
+          "Narración en directo de hockey patines (Eurockey y CH Lloret) y de baloncesto (Lloret); en baloncesto también realización y grafismos.",
+        problem:
+          "Las retransmisiones deportivas locales piden narrar el juego con ritmo y, a la vez, sostener una producción en directo con pocos medios.",
+        solution:
+          "Narración de partidos de hockey patines con Eurockey y el CH Lloret y de baloncesto en Lloret. En las emisiones de baloncesto, además, llevo la realización y los grafismos en tiempo real con OBS y Uno Overlays.",
+        result: "Emisiones en directo en YouTube, con narración, realización y grafismo integrados.",
+      },
+      en: {
+        title: "Live sports commentator",
+        summary:
+          "Live commentary for roller hockey (Eurockey and CH Lloret) and basketball (Lloret); on basketball I also direct and run the graphics.",
+        problem:
+          "Local sports broadcasts need paced, engaging commentary while a small crew keeps a live production running.",
+        solution:
+          "Commentary on roller hockey matches for Eurockey and CH Lloret and on basketball in Lloret. On the basketball broadcasts I also direct the production and run real-time graphics with OBS and Uno Overlays.",
+        result: "Live YouTube broadcasts with commentary, direction and on-air graphics integrated.",
+      },
+    },
+  },
+  {
     id: "la-resaca-deportiva",
     category: "broadcast",
     featured: false,
