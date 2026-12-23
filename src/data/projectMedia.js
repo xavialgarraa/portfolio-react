@@ -4,12 +4,12 @@
 // ffmpeg, ~93% más ligeros a igual calidad visual) y se reproducen con
 // autoplay+loop+muted, igual que un GIF pero sin el peso de descarga.
 
-import VictorSoCategoria from "../assets/projects/victorso/categoria.jpg";
-import VictorSoProducto from "../assets/projects/victorso/producto.jpg";
-import VictorSoCarrito from "../assets/projects/victorso/carrito.jpg";
-import VictorSoCheckout from "../assets/projects/victorso/checkout.jpg";
-import VictorSoMobileHome from "../assets/projects/victorso/mobile-home.jpg";
-import VictorSoMobileProducto from "../assets/projects/victorso/mobile-producto.jpg";
+import VictorSoCategoria from "../assets/projects/victorso/categoria.webp";
+import VictorSoProducto from "../assets/projects/victorso/producto.webp";
+import VictorSoCarrito from "../assets/projects/victorso/carrito.webp";
+import VictorSoCheckout from "../assets/projects/victorso/checkout.webp";
+import VictorSoMobileHome from "../assets/projects/victorso/mobile-home.webp";
+import VictorSoMobileProducto from "../assets/projects/victorso/mobile-producto.webp";
 import VictorSoDemoVideo from "../assets/projects/victorso/demo-flow.mp4";
 
 import AssessoriaIncidencias from "../assets/projects/assessoria-vinas/incidencias.jpg";

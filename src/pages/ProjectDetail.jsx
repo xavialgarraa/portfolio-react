@@ -118,8 +118,8 @@ export const ProjectDetail = () => {
           </header>
 
           {image && !project.illustration && (
-            <div className="rise-in aspect-[16/7] w-full overflow-hidden rounded-xl border border-border" style={{ "--d": "0.3s" }}>
-              <img src={image} alt="" className="h-full w-full object-cover object-top" />
+            <div className="rise-in flex w-full justify-center overflow-hidden rounded-xl border border-border bg-card" style={{ "--d": "0.3s" }}>
+              <img src={image} alt="" className="block h-auto max-h-[38rem] w-auto max-w-full object-contain" />
             </div>
           )}
 
@@ -169,13 +169,13 @@ export const ProjectDetail = () => {
                 {media.gallery.map((src, i) => (
                   <div
                     key={i}
-                    className="aspect-[4/3] overflow-hidden rounded-lg border border-border"
+                    className="aspect-[16/10] overflow-hidden rounded-lg border border-border bg-card"
                   >
                     <img
                       src={src}
                       alt=""
                       loading="lazy"
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-contain"
                     />
                   </div>
                 ))}
