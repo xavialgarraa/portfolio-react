@@ -470,6 +470,7 @@ const ALL_PROJECTS = [
     status: "completed",
     year: "2021-2025",
     stack: ["Live Commentary", "OBS", "Uno Overlays", "Live Direction", "YouTube"],
+    video: "https://www.youtube.com/embed/neOOq13DiRg",
     links: {
       github: null,
       demo: null,
