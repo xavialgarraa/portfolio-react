@@ -6,7 +6,7 @@ import { Section } from "./Section";
 import { Reveal } from "./Reveal";
 
 const FIELD =
-  "w-full rounded-sm border border-border bg-card px-4 py-2.5 text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary";
+  "w-full rounded-sm border border-border bg-card px-4 py-2.5 transition-[border-color,box-shadow] duration-200 text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary";
 
 const SOCIALS = [
   { href: "https://www.linkedin.com/in/xavialgarra/", label: "LinkedIn", icon: <Linkedin className="h-4 w-4" /> },
@@ -36,22 +36,22 @@ export const Contact = () => {
             method="POST"
             className="space-y-5"
           >
-            <div className="flex flex-col gap-2">
-              <label htmlFor="name" className="text-sm font-medium text-muted-foreground">
+            <div className="group flex flex-col gap-2">
+              <label htmlFor="name" className="text-sm font-medium text-muted-foreground transition-colors group-focus-within:text-primary">
                 {t.form.name}
               </label>
               <input id="name" type="text" name="name" required placeholder={t.form.namePlaceholder} className={FIELD} />
             </div>
 
-            <div className="flex flex-col gap-2">
-              <label htmlFor="email" className="text-sm font-medium text-muted-foreground">
+            <div className="group flex flex-col gap-2">
+              <label htmlFor="email" className="text-sm font-medium text-muted-foreground transition-colors group-focus-within:text-primary">
                 {t.form.email}
               </label>
               <input id="email" type="email" name="email" required placeholder={t.form.emailPlaceholder} className={FIELD} />
             </div>
 
-            <div className="flex flex-col gap-2">
-              <label htmlFor="message" className="text-sm font-medium text-muted-foreground">
+            <div className="group flex flex-col gap-2">
+              <label htmlFor="message" className="text-sm font-medium text-muted-foreground transition-colors group-focus-within:text-primary">
                 {t.form.message}
               </label>
               <textarea
@@ -66,14 +66,14 @@ export const Contact = () => {
               />
             </div>
 
-            <button type="submit" className="cosmic-button inline-flex items-center gap-2">
-              {t.form.submit} <Send className="h-4 w-4" />
+            <button type="submit" className="cosmic-button group inline-flex items-center gap-2">
+              {t.form.submit} <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </button>
           </Reveal>
 
           <Reveal delay={140} className="space-y-8">
             <div>
-              <p className="mb-2 text-sm font-medium text-muted-foreground">
+              <p className="mb-2 text-sm font-medium text-muted-foreground transition-colors group-focus-within:text-primary">
                 {t.direct.text}
               </p>
               <a

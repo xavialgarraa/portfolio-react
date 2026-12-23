@@ -270,10 +270,10 @@
     content: "";
     position: absolute;
     left: 0;
-    bottom: -4px;
-    height: 1px;
+    bottom: -6px;
+    height: 2px;
     width: 100%;
-    background: hsl(var(--primary));
+    background: #fff;
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
@@ -433,7 +433,18 @@
   100% { opacity: 0; }
 }
 
+/* Menú: marca la sección que estás viendo (scrollspy) */
+.nav-link[data-active="true"]::after { transform: scaleX(1); }
+
+/* Elementos de una lista que entran uno a uno cuando su bloque aparece */
+.rv.in .stag > * { animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--n, 0) * 70ms + 200ms) both; }
+.stagger.in > *, .rv.in .stagger > * { animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--n, 0) * 100ms) both; }
+.stagger > :nth-child(2) { --n: 1; } .stagger > :nth-child(3) { --n: 2; }
+.stagger > :nth-child(4) { --n: 3; } .stagger > :nth-child(5) { --n: 4; }
+.stagger > :nth-child(6) { --n: 5; } .stagger > :nth-child(7) { --n: 6; }
+
 @media (prefers-reduced-motion: reduce) {
+  .stag > *, .stagger > * { animation: none !important; }
   .rv, .rv.in, .rv-wipe.rv, .rv-wipe.rv.in { opacity: 1; transform: none; clip-path: none; transition: none; }
   .rise-in, .row-enter, .page-enter, .det-brk { animation: none; }
   .det-brk { display: none; }

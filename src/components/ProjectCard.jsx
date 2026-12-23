@@ -23,10 +23,10 @@ export const ProjectCard = ({ project, language, t }) => {
         {t.categories[project.category]}
       </span>
 
-      <span className="pt-1 text-sm tabular-nums text-muted-foreground">{year}</span>
+      <span className="pt-1 text-sm tabular-nums text-muted-foreground transition-colors duration-300 group-hover:text-primary">{year}</span>
 
       <div className="min-w-0">
-        <h3 className="text-xl font-bold leading-snug md:text-2xl">
+        <h3 className="text-xl font-bold leading-snug transition-transform duration-300 ease-out group-hover:translate-x-1.5 md:text-2xl">
           {d.title}
           {inProgress && (
             <span className="ml-3 align-middle rounded-sm bg-foreground/10 px-1.5 py-0.5 text-xs font-medium text-muted-foreground">

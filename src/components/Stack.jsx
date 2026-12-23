@@ -17,7 +17,14 @@ export const Stack = () => {
             className="grid grid-cols-1 gap-1 border-t border-border py-5 first:border-t-0 first:pt-0 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-8"
           >
             <dt className="text-sm font-semibold text-muted-foreground">{t.groupLabels[group.key]}</dt>
-            <dd className="text-xl font-medium">{group.items.join(", ")}</dd>
+            <dd className="stag flex flex-wrap gap-x-2 text-xl font-medium">
+              {group.items.map((item, j) => (
+                <span key={item} style={{ "--n": j }}>
+                  {item}
+                  {j < group.items.length - 1 ? "," : ""}
+                </span>
+              ))}
+            </dd>
           </Reveal>
         ))}
       </dl>

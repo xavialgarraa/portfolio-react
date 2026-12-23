@@ -141,17 +141,17 @@ export const HeroSection = () => {
         <div className="hero-rise flex flex-wrap items-center gap-2 md:gap-3" style={{ "--d": "1.75s" }}>
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 bg-white px-4 py-2.5 text-sm font-semibold md:px-5 md:py-3 md:text-base text-[#12201a] transition-opacity hover:opacity-90"
+            className="group inline-flex items-center gap-2 bg-white px-4 py-2.5 text-sm font-semibold md:px-5 md:py-3 md:text-base text-[#12201a] transition-opacity hover:opacity-90"
           >
             {t.button}
-            <ArrowDown className="h-4 w-4" />
+            <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-1" />
           </a>
           <a
             href={CV_BY_LANG[language] || CV_EN}
             download
-            className="inline-flex items-center gap-2 border border-white/60 px-4 py-2.5 text-sm font-semibold md:px-5 md:py-3 md:text-base transition-colors hover:bg-white hover:text-[#12201a]"
+            className="group inline-flex items-center gap-2 border border-white/60 px-4 py-2.5 text-sm font-semibold md:px-5 md:py-3 md:text-base transition-colors hover:bg-white hover:text-[#12201a]"
           >
-            <Download className="h-4 w-4" />
+            <Download className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
             {t.ctaCV}
           </a>
           <a

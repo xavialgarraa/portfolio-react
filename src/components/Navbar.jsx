@@ -11,6 +11,7 @@ const SELECT =
 export const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [active, setActive] = useState("");
   const { language, changeLanguage } = useLanguage();
 
   useEffect(() => {
@@ -30,14 +31,28 @@ export const Navbar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // scrollspy: la sección que cruza el centro de la pantalla queda marcada en el menú
+  useEffect(() => {
+    const els = ["hero", "about", "projects", "experience", "stack", "contact"]
+      .map((i) => document.getElementById(i))
+      .filter(Boolean);
+    if (!els.length) return;
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id === "hero" ? "" : e.target.id); }),
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
   const t = translations[language];
   const base = import.meta.env.BASE_URL;
   const navItems = [
-    { name: t.about, href: `${base}#about` },
-    { name: t.projects, href: `${base}#projects` },
-    { name: t.experience, href: `${base}#experience` },
-    { name: t.stack, href: `${base}#stack` },
-    { name: t.contact, href: `${base}#contact` },
+    { id: "about", name: t.about, href: `${base}#about` },
+    { id: "projects", name: t.projects, href: `${base}#projects` },
+    { id: "experience", name: t.experience, href: `${base}#experience` },
+    { id: "stack", name: t.stack, href: `${base}#stack` },
+    { id: "contact", name: t.contact, href: `${base}#contact` },
   ];
 
   const langSelect = (
@@ -67,7 +82,12 @@ export const Navbar = () => {
 
         <div className="hidden items-center gap-7 md:flex">
           {navItems.map((item) => (
-            <a key={item.name} href={item.href} className="nav-link text-white/85 transition-colors hover:text-white">
+            <a
+              key={item.name}
+              href={item.href}
+              data-active={active === item.id}
+              className="nav-link text-white/85 transition-colors hover:text-white data-[active=true]:text-white"
+            >
               {item.name}
             </a>
           ))}

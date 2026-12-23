@@ -183,7 +183,7 @@ export const ProjectDetail = () => {
             </section>
           )}
 
-          <section className="space-y-8">
+          <section className="stagger space-y-8">
             {STEPS.map((step, i) => (
               <div key={step.key} className="flex gap-4">
                 <span className="w-10 shrink-0 font-display font-bold text-2xl text-primary/40">
@@ -204,7 +204,7 @@ export const ProjectDetail = () => {
               <h2 className="font-display font-bold text-sm uppercase tracking-wider text-primary mb-4">
                 {t.processLabel}
               </h2>
-              <ol className="space-y-4 border-l border-border pl-5">
+              <ol className="stagger space-y-4 border-l border-border pl-5">
                 {d.process.map((step, i) => (
                   <li key={i} className="relative">
                     <span className="absolute -left-[27px] top-1 h-2.5 w-2.5 rounded-full bg-primary" />
