@@ -117,16 +117,22 @@ export const PitchCanvas = ({ onGoal }) => {
       mouse.x = x; mouse.y = y;
     };
     const onLeave = () => { mouse.x = -999; mouse.y = -999; };
-    // En táctil, deslizar el dedo hace scroll y apenas genera movimientos: un toque patea el balón
+    // En táctil no hay «el cursor salió»: la última posición del dedo se quedaba guardada y,
+    // si el balón estaba cerca, contaba como un toque continuo y los jugadores no se iban nunca.
+    // Por eso se borra al levantar el dedo (con un instante de margen para que un toque patee).
     let tapTimer = 0;
+    const clearTouch = (delay) => {
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { onLeave(); mouse.touch = false; }, delay);
+    };
     const onDown = (e) => {
       if (e.pointerType !== "touch") return;
       const r = canvas.getBoundingClientRect();
       mouse.x = e.clientX - r.left - NET; mouse.y = e.clientY - r.top;
       mouse.vx = 0; mouse.vy = 0; mouse.touch = true;
-      clearTimeout(tapTimer);
-      tapTimer = setTimeout(() => { onLeave(); mouse.touch = false; }, 150);
+      clearTouch(2000); // por si nunca llega el «up»
     };
+    const onUp = (e) => { if (e.pointerType === "touch") clearTouch(140); };
 
     const label = (text, x, y, color, alpha) => {
       ctx.font = '11px "Spline Sans Mono", ui-monospace, monospace';
@@ -513,6 +519,8 @@ export const PitchCanvas = ({ onGoal }) => {
     ro.observe(canvas.parentElement);
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
+    window.addEventListener("pointerup", onUp, { passive: true });
+    window.addEventListener("pointercancel", onUp, { passive: true });
     window.addEventListener("blur", onLeave);
     document.addEventListener("pointerleave", onLeave);
     let io;
@@ -531,6 +539,8 @@ export const PitchCanvas = ({ onGoal }) => {
       io?.disconnect();
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
       clearTimeout(tapTimer);
       window.removeEventListener("blur", onLeave);
       document.removeEventListener("pointerleave", onLeave);
