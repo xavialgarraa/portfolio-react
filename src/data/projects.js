@@ -469,8 +469,7 @@ const ALL_PROJECTS = [
     featured: false,
     status: "completed",
     year: "2021-2025",
-    stack: ["Narración en directo", "OBS", "Uno Overlays", "Realización", "YouTube"],
-    video: "https://www.youtube.com/embed/neOOq13DiRg",
+    stack: ["Live Commentary", "OBS", "Uno Overlays", "Live Direction", "YouTube"],
     links: {
       github: null,
       demo: null,
