@@ -4,6 +4,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { projects } from "../data/projects";
 import { ProjectCard } from "./ProjectCard";
 import { Section } from "./Section";
+import { Reveal } from "./Reveal";
 
 const CATEGORIES = ["data-cloud", "cv-ml", "software", "broadcast"];
 
@@ -11,6 +12,7 @@ export const Projects = () => {
   const { language } = useLanguage();
   const t = translationsProjects[language];
   const [activeCategory, setActiveCategory] = useState("all");
+  const [touched, setTouched] = useState(false);
 
   const filtered = useMemo(
     () =>
@@ -24,7 +26,7 @@ export const Projects = () => {
     <button
       key={key}
       type="button"
-      onClick={() => setActiveCategory(key)}
+      onClick={() => { setActiveCategory(key); setTouched(true); }}
       aria-pressed={activeCategory === key}
       className={`border-b-2 pb-1 text-sm font-medium transition-colors ${
         activeCategory === key
@@ -44,8 +46,14 @@ export const Projects = () => {
       </div>
 
       <div className="border-t border-border pt-2">
-        {filtered.map((project) => (
-          <ProjectCard key={project.id} project={project} language={language} t={t} />
+        {filtered.map((project, i) => (
+          <Reveal
+            key={project.id}
+            delay={Math.min(i, 5) * 70}
+            className={touched && i < 6 ? "row-enter" : ""}
+          >
+            <ProjectCard project={project} language={language} t={t} />
+          </Reveal>
         ))}
       </div>
     </Section>

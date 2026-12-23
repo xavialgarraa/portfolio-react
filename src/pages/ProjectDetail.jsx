@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Github, ExternalLink, Quote } from "lucide-react";
 import { Navbar } from "../components/Navbar";
@@ -8,6 +9,7 @@ import { projects, getProjectById } from "../data/projects";
 import { PROJECT_IMAGES } from "../data/projectImages";
 import { PROJECT_MEDIA } from "../data/projectMedia";
 import { ProjectIllustration } from "../components/ProjectIllustration";
+import { useRevealTargets } from "../lib/useReveal";
 
 const STEPS = [
   { key: "problem", label: "problemLabel" },
@@ -20,6 +22,9 @@ export const ProjectDetail = () => {
   const { language } = useLanguage();
   const t = translationsProjects[language];
   const project = getProjectById(id);
+  const mainRef = useRef(null);
+  // todo lo que queda bajo el pliegue aparece al llegar a ello
+  useRevealTargets(mainRef, ":scope > div:nth-of-type(2) > *:not(header), :scope > nav", id);
 
   if (!project) return <Navigate to="/" replace />;
 
@@ -55,11 +60,11 @@ export const ProjectDetail = () => {
   ].filter(Boolean);
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div key={project.id} className="page-enter min-h-screen bg-background text-foreground overflow-x-hidden">
       <Navbar />
 
-      <main className="pt-28 pb-24">
-        <div className={`${wrapW} mx-auto px-6 mb-6`}>
+      <main ref={mainRef} className="pt-28 pb-24">
+        <div className={`${wrapW} mx-auto px-6 mb-6 rise-in`}>
           <Link
             to="/#projects"
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
@@ -71,7 +76,7 @@ export const ProjectDetail = () => {
 
         <div className={`${wrapW} mx-auto px-6 space-y-12`}>
           <header className="space-y-4">
-            <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-wider">
+            <div className="rise-in flex items-center gap-3 text-xs font-mono uppercase tracking-wider" style={{ "--d": "0.05s" }}>
               <span className="text-primary">{t.categories[project.category]}</span>
               {project.status === "in-progress" && (
                 <span className="rounded border border-border px-2 py-0.5 text-muted-foreground">
@@ -80,11 +85,11 @@ export const ProjectDetail = () => {
               )}
               <span className="text-muted-foreground">{project.year}</span>
             </div>
-            <h1 className="section-title text-3xl md:text-5xl">{d.title}</h1>
-            <p className="text-muted-foreground text-lg">{d.summary}</p>
+            <h1 className="rise-in section-title text-3xl md:text-5xl" style={{ "--d": "0.1s" }}>{d.title}</h1>
+            <p className="rise-in text-muted-foreground text-lg" style={{ "--d": "0.17s" }}>{d.summary}</p>
 
             {(primaryLink || secondaryLinks.length > 0) && (
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="rise-in flex flex-wrap items-center gap-3 pt-2" style={{ "--d": "0.24s" }}>
                 {primaryLink && (
                   <a
                     href={primaryLink.href}
@@ -113,13 +118,15 @@ export const ProjectDetail = () => {
           </header>
 
           {image && !project.illustration && (
-            <div className="aspect-[16/7] w-full overflow-hidden rounded-xl border border-border">
+            <div className="rise-in aspect-[16/7] w-full overflow-hidden rounded-xl border border-border" style={{ "--d": "0.3s" }}>
               <img src={image} alt="" className="h-full w-full object-cover object-top" />
             </div>
           )}
 
           {project.illustration && (
-            <ProjectIllustration kind={project.illustration} language={language} />
+            <div className="rise-in" style={{ "--d": "0.3s" }}>
+              <ProjectIllustration kind={project.illustration} language={language} />
+            </div>
           )}
 
           {(media?.clip || project.video) && (

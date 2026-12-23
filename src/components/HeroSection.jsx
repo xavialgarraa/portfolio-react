@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDown, Download, Github, Linkedin } from "lucide-react";
 import CV_CA from "../assets/cv-ca.pdf";
 import CV_ES from "../assets/cv-es.pdf";
@@ -74,6 +74,25 @@ export const HeroSection = () => {
   const { language } = useLanguage();
   const t = translationshero[language];
   const [goals, setGoals] = useState(0);
+  const contentRef = useRef(null);
+
+  // profundidad: al bajar, el contenido del hero sube y se desvanece
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const el = contentRef.current;
+        if (!el) return;
+        const p = Math.min(1, window.scrollY / 520);
+        el.style.transform = `translate3d(0, ${p * -40}px, 0)`;
+        el.style.opacity = String(1 - p * 0.9);
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
+  }, []);
   const egg = EGG[language] || EGG.es;
 
   return (
@@ -101,7 +120,7 @@ export const HeroSection = () => {
         </p>
       )}
 
-      <div className="relative mx-auto w-full max-w-6xl">
+      <div ref={contentRef} className="relative mx-auto w-full max-w-6xl">
         <p className="hero-rise mb-16 text-base text-white/85 md:mb-20" style={{ "--d": "0.3s" }}>
           {t.tagline1}
         </p>

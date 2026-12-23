@@ -5,6 +5,7 @@ import Foto from "../assets/xavi.jpg";
 import { translationsAboutMe } from "../translations/TranslationAboutMe";
 import { useLanguage } from "../context/LanguageContext";
 import { Section } from "./Section";
+import { Reveal } from "./Reveal";
 
 const CV_BY_LANG = { ca: CV_CA, es: CV_ES, en: CV_EN };
 
@@ -17,10 +18,10 @@ export const AboutMe = () => {
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.5fr_1fr]">
         <div className="space-y-5">
           <h3 className="text-2xl font-bold">{t.subtitle}</h3>
-          <p className="text-lg leading-relaxed text-muted-foreground">{t.paragraph1}</p>
-          <p className="text-lg leading-relaxed text-muted-foreground">{t.paragraph2}</p>
+          <Reveal as="p" className="text-lg leading-relaxed text-muted-foreground">{t.paragraph1}</Reveal>
+          <Reveal as="p" delay={90} className="text-lg leading-relaxed text-muted-foreground">{t.paragraph2}</Reveal>
 
-          <div className="flex flex-col gap-3 pt-3 sm:flex-row">
+          <Reveal delay={180} className="flex flex-col gap-3 pt-3 sm:flex-row">
             <a href="#contact" className="cosmic-button text-center">
               {t.contact}
             </a>
@@ -30,12 +31,12 @@ export const AboutMe = () => {
             >
               {t.downloadCV}
             </a>
-          </div>
+          </Reveal>
         </div>
 
-        <div className="aspect-[4/5] w-full max-w-xs overflow-hidden border border-border">
+        <Reveal variant="wipe" delay={120} className="aspect-[4/5] w-full max-w-xs overflow-hidden border border-border">
           <img src={Foto} alt="Xavi Algarra" loading="lazy" className="h-full w-full object-cover object-top" />
-        </div>
+        </Reveal>
       </div>
     </Section>
   );

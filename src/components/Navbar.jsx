@@ -10,12 +10,24 @@ const SELECT =
 
 export const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [progress, setProgress] = useState(0);
   const { language, changeLanguage } = useLanguage();
 
   useEffect(() => {
     const storedLang = localStorage.getItem("lang");
     if (storedLang) changeLanguage(storedLang);
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const d = document.documentElement;
+      const max = d.scrollHeight - d.clientHeight;
+      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const t = translations[language];
@@ -43,6 +55,11 @@ export const Navbar = () => {
 
   return (
     <nav className="fixed top-0 z-40 w-full border-b border-white/15 bg-pitch text-white">
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 h-[2px] w-full origin-left bg-white/80"
+        style={{ transform: `scaleX(${progress})` }}
+      />
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
         <a href={`${base}#hero`} className="font-display text-lg font-bold">
           Xavi Algarra

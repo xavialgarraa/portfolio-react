@@ -1,6 +1,7 @@
 import { translationsExperience } from "../translations/TranslationExperience";
 import { useLanguage } from "../context/LanguageContext";
 import { Section } from "./Section";
+import { Reveal } from "./Reveal";
 
 export const Experience = () => {
   const { language } = useLanguage();
@@ -10,8 +11,10 @@ export const Experience = () => {
     <Section id="experience" title={t.heading} description={t.description}>
       <ol>
         {t.items.map((item, idx) => (
-          <li
+          <Reveal
+            as="li"
             key={idx}
+            delay={Math.min(idx, 4) * 80}
             className="grid grid-cols-1 gap-x-8 gap-y-1 border-t border-border py-7 first:border-t-0 first:pt-0 md:grid-cols-[10rem_minmax(0,1fr)]"
           >
             <div className="text-sm text-muted-foreground">
@@ -29,7 +32,7 @@ export const Experience = () => {
                 <p className="mt-3 text-sm text-muted-foreground/80">{item.tags.join(", ")}</p>
               )}
             </div>
-          </li>
+          </Reveal>
         ))}
       </ol>
     </Section>

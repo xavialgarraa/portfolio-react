@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { translationsContact } from "../translations/TranslationContact";
 import { Section } from "./Section";
+import { Reveal } from "./Reveal";
 
 const FIELD =
   "w-full rounded-sm border border-border bg-card px-4 py-2.5 text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary";
@@ -29,7 +30,8 @@ export const Contact = () => {
     <Section id="contact" title={t.heading} description={t.intro}>
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.4fr_1fr]">
-          <form
+          <Reveal
+            as="form"
             action="https://formspree.io/f/mrbkovvn"
             method="POST"
             className="space-y-5"
@@ -67,9 +69,9 @@ export const Contact = () => {
             <button type="submit" className="cosmic-button inline-flex items-center gap-2">
               {t.form.submit} <Send className="h-4 w-4" />
             </button>
-          </form>
+          </Reveal>
 
-          <div className="space-y-8">
+          <Reveal delay={140} className="space-y-8">
             <div>
               <p className="mb-2 text-sm font-medium text-muted-foreground">
                 {t.direct.text}
@@ -97,7 +99,7 @@ export const Contact = () => {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </div>
     </Section>
   );

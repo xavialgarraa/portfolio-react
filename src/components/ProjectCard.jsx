@@ -40,7 +40,7 @@ export const ProjectCard = ({ project, language, t }) => {
 
       {image && (
         <div className="col-start-2 aspect-[4/3] w-32 overflow-hidden border border-border md:col-start-3 md:w-full">
-          <img src={image} alt="" loading="lazy" className="h-full w-full object-cover" />
+          <img src={image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]" />
         </div>
       )}
     </Link>

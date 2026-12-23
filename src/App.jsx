@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useLayoutEffect } from 'react';
+import { BrowserRouter, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 import { Home } from "./pages/Home";
 import { LanguageProvider } from "./context/LanguageContext";
 import { GlobalLightbox } from "./components/GlobalLightbox";
@@ -22,6 +22,22 @@ const NoticiaForm = lazy(() =>
 );
 
 
+// React Router no reinicia el scroll al navegar: sin esto, un proyecto se abría a la
+// altura (o al final) de la página anterior. Se sube arriba salvo al volver atrás
+// (el navegador restaura la posición) o al ir a un ancla (#seccion).
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+  const type = useNavigationType();
+  useLayoutEffect(() => {
+    if (hash || type === "POP") return;
+    const root = document.documentElement;
+    root.style.scrollBehavior = "auto"; // el CSS global es smooth: aquí queremos un salto
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = "";
+  }, [pathname, hash, type]);
+  return null;
+}
+
 function App() {
   // Cuando el navegador restaura la página desde el bfcache (p.ej. al
   // volver atrás en móvil), React no vuelve a montar nada: el DOM se
@@ -42,6 +58,7 @@ function App() {
   return (
     <LanguageProvider>
       <BrowserRouter basename="/portfolio-react">
+        <ScrollManager />
         <GlobalLightbox />
         <Suspense fallback={<div className="min-h-screen bg-background" />}>
           <Routes>
