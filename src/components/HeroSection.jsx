@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, Download, Github, Linkedin } from "lucide-react";
-import CV_CA from "../assets/cv-ca.pdf";
-import CV_ES from "../assets/cv-es.pdf";
-import CV_EN from "../assets/cv-en.pdf";
+import { cvFor } from "../data/cv";
 import { useLanguage } from "../context/LanguageContext";
 import { translationshero } from "../translations/TranslationHero";
 import { PitchCanvas } from "./PitchCanvas";
@@ -12,8 +10,6 @@ const EGG = {
   es: { win: "Hat-trick. ¿Hablamos?" },
   en: { win: "Hat-trick. Shall we talk?" },
 };
-
-const CV_BY_LANG = { ca: CV_CA, es: CV_ES, en: CV_EN };
 
 /** Sube de 0 a `to` cuando empieza la animación; con movimiento reducido muestra el valor final. */
 const useCountUp = (to, delayMs, durationMs = 700) => {
@@ -147,8 +143,8 @@ export const HeroSection = () => {
             <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-1" />
           </a>
           <a
-            href={CV_BY_LANG[language] || CV_EN}
-            download
+            href={cvFor(language).href}
+            download={cvFor(language).filename}
             className="group inline-flex items-center gap-2 border border-white/60 px-4 py-2.5 text-sm font-semibold md:px-5 md:py-3 md:text-base transition-colors hover:bg-white hover:text-[#12201a]"
           >
             <Download className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />

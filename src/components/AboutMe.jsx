@@ -1,13 +1,9 @@
-import CV_CA from "../assets/cv-ca.pdf";
-import CV_ES from "../assets/cv-es.pdf";
-import CV_EN from "../assets/cv-en.pdf";
+import { cvFor } from "../data/cv";
 import Foto from "../assets/orla.jpg";
 import { translationsAboutMe } from "../translations/TranslationAboutMe";
 import { useLanguage } from "../context/LanguageContext";
 import { Section } from "./Section";
 import { Reveal } from "./Reveal";
-
-const CV_BY_LANG = { ca: CV_CA, es: CV_ES, en: CV_EN };
 
 export const AboutMe = () => {
   const { language } = useLanguage();
@@ -26,7 +22,8 @@ export const AboutMe = () => {
               {t.contact}
             </a>
             <a
-              href={CV_BY_LANG[language] || CV_EN}
+              href={cvFor(language).href}
+              download={cvFor(language).filename}
               className="rounded-sm border border-foreground px-5 py-2.5 text-center font-semibold transition-colors hover:bg-foreground hover:text-background"
             >
               {t.downloadCV}
