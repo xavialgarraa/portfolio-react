@@ -1,7 +1,7 @@
 import CV_CA from "../assets/cv-ca.pdf";
 import CV_ES from "../assets/cv-es.pdf";
 import CV_EN from "../assets/cv-en.pdf";
-import Foto from "../assets/xavi.jpg";
+import Foto from "../assets/orla.jpg";
 import { translationsAboutMe } from "../translations/TranslationAboutMe";
 import { useLanguage } from "../context/LanguageContext";
 import { Section } from "./Section";
@@ -35,7 +35,7 @@ export const AboutMe = () => {
         </div>
 
         <Reveal variant="wipe" delay={120} className="aspect-[4/5] w-full max-w-xs overflow-hidden border border-border">
-          <img src={Foto} alt="Xavi Algarra" loading="lazy" className="h-full w-full object-cover object-top" />
+          <img src={Foto} alt="Xavi Algarra, graduación UPF" loading="lazy" className="h-full w-full object-cover object-top" />
         </Reveal>
       </div>
     </Section>
