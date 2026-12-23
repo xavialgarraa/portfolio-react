@@ -95,13 +95,17 @@ export const Navbar = () => {
           {langSelect}
         </div>
 
-        <button
-          onClick={() => setIsMenuOpen((prev) => !prev)}
-          className="z-50 p-2 text-white md:hidden"
-          aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
-        >
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* Móvil: el selector de idioma queda siempre visible, fuera del menú */}
+        <div className="relative z-50 flex items-center gap-2 md:hidden">
+          {langSelect}
+          <button
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            className="p-2 text-white"
+            aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
+          >
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
 
         <div
           className={cn(
@@ -123,7 +127,6 @@ export const Navbar = () => {
             ))}
             <div className="flex items-center gap-4 pt-2">
               <ThemeToggle className="text-white" onClickOutside={() => setIsMenuOpen(false)} />
-              {langSelect}
             </div>
           </div>
         </div>
